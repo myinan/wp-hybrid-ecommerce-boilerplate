@@ -1,0 +1,56 @@
+// 1. Import Core Sass tools using the Vite Alias
+@use "@core/scss/base/variables" as *;
+@use "@core/scss/base/mixins" as *;
+@use "@core/scss/common/components/buttons" as *;
+
+.theme-custom-promo {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  // overflow: hidden is CRUCIAL here because this acts as the wrapper for the ripple mixin
+  overflow: hidden;
+
+  // 2. Apply the Core Hover/Ripple Mixin!
+  // Arg 1: The class of the image to scale
+  // Arg 2: The wrapper that contains the overflow (we use '&' to target .theme-custom-promo itself)
+  @include image-hover-scale-ripple(".theme-custom-promo__bg", "&");
+
+  &__bg {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 100%;
+    height: 150%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.6); // Darken image for text readability
+
+    // Note: The mixin automatically applies 'transition: transform 0.8s' and 'will-change' to this element!
+
+    will-change: transform;
+    transform-origin: top center;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-text-inverted);
+  }
+
+  &__title {
+    // Use core typography variables
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__btn {
+    @include component-btn-primary;
+  }
+}

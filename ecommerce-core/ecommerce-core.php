@@ -4,7 +4,7 @@
  * Plugin Name: Ecommerce Core
  * Description: Core business logic, APIs, and React application for the Ecommerce ecosystem.
  * Version: 1.1.2
- * Author: bir2uc_myinan
+ * Author: myinan
  * Text Domain: ecommerce-core
  */
 
@@ -25,22 +25,6 @@ if (file_exists(ECOMMERCE_CORE_DIR . 'vendor/autoload.php')) {
     echo '<div class="error"><p>Ecommerce Core Plugin: Composer autoloader not found. Please run "composer install" in the plugin directory.</p></div>';
   });
 }
-
-// --- Private Plugin Updater ---
-use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
-
-// Initialize the Update Checker ONLY if the library is loaded and the token is defined in custom-config
-if (class_exists('YahnisElsts\PluginUpdateChecker\v5\PucFactory') && defined('ECOMMERCE_CORE_UPDATE_TOKEN') && ECOMMERCE_CORE_UPDATE_TOKEN !== '') {
-
-  $update_server_url = 'https://update.birikiuc.net/core/meta.php?token=' . urlencode(ECOMMERCE_CORE_UPDATE_TOKEN);
-
-  $myUpdateChecker = PucFactory::buildUpdateChecker(
-    $update_server_url,
-    __FILE__,
-    'ecommerce-core'
-  );
-}
-// ------------------------------
 
 // 1. Load the Core initialization
 if (file_exists(ECOMMERCE_CORE_DIR . 'app/Core/init.php')) {

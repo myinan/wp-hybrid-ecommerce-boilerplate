@@ -1,0 +1,16 @@
+{
+    "name": "myinan/client-theme",
+    "description": "Custom Client Theme",
+    "type": "wordpress-theme",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "ClientTheme\\": "app/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

@@ -1,0 +1,112 @@
+# A reusable, environment-driven WordPress development setup.
+# Uses a custom build to include the PhpRedis extension for performance.
+#
+# Configuration is loaded from the sibling .env file.
+
+services:
+  db:
+    # Updated to match production version
+    image: mariadb:10.4
+    container_name: ${COMPOSE_PROJECT_NAME}_db
+    restart: always
+    volumes:
+      - db_data:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    # Helps with large imports during development
+    command: --max_allowed_packet=64M
+
+  wordpress:
+    depends_on:
+      - db
+      - redis
+    # Use 'build' to use the Dockerfile that installs PhpRedis
+    build: .
+    container_name: ${COMPOSE_PROJECT_NAME}_wordpress
+    restart: always
+    ports:
+      # The host port is defined in the .env file
+      - "${WP_PORT:-1050}:80"
+    volumes:
+      # Mounts the local 'wordpress' folder for theme/plugin development
+      - ./wordpress:/var/www/html
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WP_ENV: ${WP_ENV:-development} # Controls PHP Debugging / Caching     
+      # Controls whether Ecommerce Core loads from localhost:1090 or /dist/
+      CORE_ASSET_MODE: ${CORE_ASSET_MODE:-development}   
+      # Controls whether Client Theme loads from localhost:1091 or /dist/
+      THEME_ASSET_MODE: ${THEME_ASSET_MODE:-development} 
+      NODE_ENV: ${NODE_ENV:-development}
+      VITE_CORE_PORT: ${VITE_CORE_PORT:-1090}
+      VITE_THEME_PORT: ${VITE_THEME_PORT:-1091}
+      # Tell WordPress where the Redis server is (matches service name below)
+      WP_REDIS_HOST: redis
+      # This disables the default "visit-triggered" cron, improving performance
+      # and preventing the loopback error.
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'DISABLE_WP_CRON', true );
+    # This is important for development! It makes WordPress files owned by
+    # your user on the host machine, preventing permission errors.
+    user: "${UID:-1000}:${GID:-1000}"
+
+  # --- Cron Trigger ---
+  # This container wakes up every 60 seconds and curls the WordPress container
+  # internally on port 80.
+  wp-cron:
+    image: alpine:latest
+    container_name: ${COMPOSE_PROJECT_NAME}_cron
+    depends_on:
+      - wordpress
+    command: >
+      /bin/sh -c "
+      apk add --no-cache curl &&
+      while true; do
+        echo 'Triggering WP-Cron...'
+        curl -s -o /dev/null http://wordpress/wp-cron.php
+        sleep 60
+      done
+      "
+
+  redis:
+    image: redis:alpine
+    container_name: ${COMPOSE_PROJECT_NAME}_redis
+    restart: always
+    ports:
+      # Expose Redis to host for debugging (optional)
+      - "${REDIS_PORT:-4090}:6379"
+    volumes:
+      - redis_data:/data
+
+  phpmyadmin:
+    depends_on:
+      - db
+    image: phpmyadmin/phpmyadmin
+    container_name: ${COMPOSE_PROJECT_NAME}_phpmyadmin
+    restart: always
+    ports:
+      - "${PMA_PORT:-1060}:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+
+  mailhog:
+    image: mailhog/mailhog
+    container_name: ${COMPOSE_PROJECT_NAME}_mailhog
+    restart: always
+    ports:
+      - "${MH_SMTP_PORT:-1070}:1025" # SMTP Port
+      - "${MH_UI_PORT:-1080}:8025" # Web UI Port
+
+# Define the named volume for the database
+# Docker Compose will automatically prepend the project name, creating a
+# unique volume for each project (e.g., 'my_project_db_data').
+volumes:
+  db_data: {}
+  redis_data: {}
