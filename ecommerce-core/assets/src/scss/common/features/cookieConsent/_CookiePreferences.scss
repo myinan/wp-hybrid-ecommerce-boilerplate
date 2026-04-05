@@ -1,0 +1,159 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.cookie-preferences {
+  font-family: var(--font-family-primary);
+
+  &__description {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "6");
+    line-height: map-get($line-heights, "loose");
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "4");
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  // --- Actions Footer ---
+  &__actions {
+    margin-top: map-get($spacing, "6");
+    padding-top: map-get($spacing, "6");
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  // --- Save Button ---
+  &__save-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: map-get($spacing, "3") map-get($spacing, "6");
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border: 1px solid var(--color-primary);
+    border-radius: map-get($border-radius, "md");
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    &:hover {
+      background-color: var(--color-primary-interactive);
+      border-color: var(--color-primary-interactive);
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+
+  // --- Preference Item (Row) ---
+  .cookie-preference-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: map-get($spacing, "4");
+    background-color: var(--color-background-muted);
+    border-radius: map-get($border-radius, "md");
+    border: 1px solid var(--color-border-light);
+
+    &__info {
+      padding-right: map-get($spacing, "4");
+    }
+
+    &__title {
+      display: block;
+      font-weight: map-get($font-weights, "bold");
+      color: var(--color-text-primary);
+      margin-bottom: map-get($spacing, "1");
+      font-size: map-get($font-sizes, "base");
+    }
+
+    &__desc {
+      font-size: map-get($font-sizes, "xs");
+      color: var(--color-text-muted);
+      line-height: 1.3;
+      display: block;
+    }
+
+    &__control {
+      flex-shrink: 0;
+    }
+  }
+
+  // --- Toggle Switch (Scoped to this component) ---
+  .toggle-label {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    cursor: pointer;
+  }
+
+  .toggle-switch {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .toggle-slider {
+      background-color: var(--color-success);
+    }
+
+    &:checked + .toggle-slider:before {
+      transform: translateX(22px);
+    }
+
+    // Focus state for accessibility
+    &:focus-visible + .toggle-slider {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    // Disabled state styling (for Necessary cookies)
+    &[disabled] {
+      + .toggle-slider {
+        background-color: var(
+          --color-primary
+        ); // Using primary to show "active but locked"
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      // Keep the knob position for checked+disabled
+      &:checked + .toggle-slider:before {
+        transform: translateX(22px);
+      }
+    }
+  }
+
+  .toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-border); // Grey by default (off)
+    transition: 0.3s;
+    border-radius: 34px;
+
+    &:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+  }
+}

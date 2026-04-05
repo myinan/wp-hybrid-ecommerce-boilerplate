@@ -1,0 +1,72 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-checklist {
+  margin-bottom: map-get($spacing, "8");
+  background-color: var(--color-background-light);
+  padding: map-get($spacing, "8");
+  border-radius: map-get($border-radius, "lg");
+  border: 1px solid var(--color-border-light);
+  font-family: var(--font-family-primary);
+
+  &__header {
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "2") 0;
+    color: var(--color-text-primary);
+  }
+
+  &__paragraph {
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    p {
+      margin: 0;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "8");
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: map-get($spacing, "3");
+    margin-bottom: map-get($spacing, "3");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    color: var(--color-primary);
+    margin-top: 0.15em; // Optical alignment with text
+
+    // Ensure the stroke is visible since the SVG uses stroke
+    stroke-width: 2;
+  }
+
+  &__text {
+    flex: 1;
+  }
+}

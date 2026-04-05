@@ -1,0 +1,115 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+// Prevent body scroll when the offcanvas is open
+body.multipanel-offcanvas-open {
+  overflow: hidden;
+}
+
+// Set the z-index for the offcanvas wrapper
+.multipanel-offcanvas-wrapper {
+  z-index: map-get($z-indexes, "multipanel-offcanvas-wrapper");
+}
+
+.multipanel-offcanvas {
+  // --- Panel Sizing ---
+  &__panel {
+    width: 450px;
+
+    @include respond-down-to("sm") {
+      width: 100%;
+    }
+  }
+
+  // --- Header & Tabs ---
+  &__header {
+    display: grid;
+    grid-template-columns: 1fr auto; // Tabs take available space, button takes its own width
+    align-items: center;
+    padding: 0;
+
+    button {
+      border-radius: 0; // Override border-radius for header buttons
+    }
+  }
+
+  &__tabs {
+    display: flex;
+    // No flex-grow needed, the grid's `1fr` handles it
+  }
+
+  &__tab {
+    flex: 1;
+    padding: map-get($spacing, "4");
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    @include flex-center;
+    gap: map-get($spacing, "2");
+
+    @include interactive-states {
+      &:not(.is-active) {
+        background-color: var(--color-background-muted);
+        color: var(--color-text-primary);
+      }
+    }
+
+    &.is-active {
+      color: var(--color-primary-interactive);
+      border-bottom-color: var(--color-primary-interactive);
+      font-weight: map-get($font-weights, "semibold");
+      cursor: default;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+
+      @media only screen and (max-width: 425px) {
+        width: 15px;
+        height: 15px;
+      }
+
+      @include respond-down-to("2xs") {
+        display: none;
+      }
+    }
+  }
+
+  &__close-btn {
+    position: static;
+    padding: map-get($spacing, "4");
+  }
+
+  // --- Body & Panel Content ---
+  &__body {
+    padding: 0; // Remove padding from the body itself
+    display: flex;
+    flex-direction: column;
+
+    // --- FIX START ---
+    // We override the inherited 'overflow-y: auto' from .offcanvas-body here.
+    // This forces the scroll responsibility down to the children (the specific panels),
+    // allowing headers and footers inside those panels to remain sticky.
+    overflow-y: hidden;
+    // --- FIX END ---
+  }
+
+  &__panel-content {
+    flex-grow: 1;
+    display: flex; // This allows panels to fill the height
+    flex-direction: column;
+
+    // Ensure the inner panels don't overflow efficiently without scrollbars on the wrapper
+    min-height: 0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

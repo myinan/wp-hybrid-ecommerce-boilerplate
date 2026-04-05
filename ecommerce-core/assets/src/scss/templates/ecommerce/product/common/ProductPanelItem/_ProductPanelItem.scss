@@ -1,0 +1,131 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.product-panel-item {
+  position: relative; // Parent context for absolute positioning
+  display: flex; // The main li is now the flex container
+  gap: map-get($spacing, "4");
+  padding: map-get($spacing, "4");
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-background-muted);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  // Top Actions Wrapper (Wishlist & Compare)
+  &__top-actions {
+    position: absolute;
+    top: map-get($spacing, "3");
+    right: map-get($spacing, "6");
+    z-index: 2; // Above other content
+    display: flex;
+    gap: map-get($spacing, "2");
+  }
+
+  // Shared style for toggle buttons in this context
+  &__toggle-btn {
+    width: 28px;
+    height: 28px;
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  // Image
+  &__image {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+
+    a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--color-border-light);
+      border-radius: map-get($border-radius, "md");
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  // Content Wrapper
+  &__content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; // Space out details and actions
+    min-width: 0; // for text-overflow
+  }
+
+  // Details (Name, Price, Stock)
+  &__details {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: map-get($spacing, "2");
+    // Increased padding to prevent name overlapping with absolute positioned actions (approx 90px needed)
+    padding-right: 90px;
+  }
+
+  &__name {
+    width: fit-content;
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "sm");
+    margin-bottom: map-get($spacing, "1");
+    @include truncate-lines(2);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    // Brighten on hover of parent
+    .panel-saved-for-later-item:hover & {
+      color: var(--color-text-primary);
+    }
+
+    &:hover {
+      color: var(--color-primary) !important;
+    }
+  }
+
+  // Contextual override for ProductPriceDisplay
+  &__price {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "1");
+  }
+
+  &__stock-status {
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "medium");
+
+    &.is-in-stock {
+      color: var(--color-success);
+    }
+    &.is-out-of-stock {
+      color: var(--color-danger);
+    }
+  }
+
+  // Contextual Actions (CardActions override)
+  &__actions {
+    .product-card__actions {
+      margin-top: 0; // Override default margin
+    }
+
+    .product-card__button {
+      height: 32px; // Smaller buttons for this context
+      font-size: map-get($font-sizes, "xs");
+    }
+
+    .product-card__button-group {
+      gap: map-get($spacing, "2");
+    }
+  }
+}

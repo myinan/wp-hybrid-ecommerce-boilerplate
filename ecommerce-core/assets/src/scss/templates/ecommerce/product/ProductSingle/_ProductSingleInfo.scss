@@ -1,0 +1,106 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Import the shared info components' styles, as they are used here
+@use "../common/ProductInfo/ProductInfoGallery";
+@use "../common/ProductInfo/ProductInfoDetails/ProductInfoDetails";
+
+.product-single__info-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: map-get($spacing, "12");
+  align-items: flex-start;
+
+  @include respond-down-to("lg") {
+    grid-template-columns: 1fr;
+    gap: map-get($spacing, "8");
+  }
+
+  // --- Contextual Styling for Child Components ---
+  // Apply specific responsive adjustments to reused components
+  // when they are inside the single product page grid.
+  .product-info-gallery {
+    width: 100%;
+    max-width: 700px;
+
+    @include respond-down-to("xl") {
+      max-width: 650px;
+    }
+
+    @include respond-down-to("lg") {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    @include respond-down-to("md") {
+      max-width: 500px;
+    }
+
+    @include respond-down-to("sm") {
+      max-width: 450px;
+    }
+
+    @include respond-down-to("xs") {
+      max-width: 350px;
+    }
+
+    @include respond-down-to("2xs") {
+      max-width: 325px;
+    }
+  }
+
+  .product-info-details {
+    &__price {
+      @include respond-down-to("sm") {
+        // Adjust font sizes for smaller screens, similar to the modal
+        &--sale,
+        &--base {
+          font-size: map-get($font-sizes, "base");
+        }
+        &--regular {
+          font-size: map-get($font-sizes, "xs");
+        }
+      }
+    }
+
+    &__purchase-actions {
+      // Adjust the grid for quantity input and add-to-cart button.
+      // Values are slightly more generous than the modal due to more available space.
+      grid-template-columns: 160px 1fr;
+
+      @include respond-down-to("lg") {
+        grid-template-columns: 140px 1fr;
+      }
+
+      @include respond-down-to("xs") {
+        grid-template-columns: 120px 1fr;
+      }
+
+      @include respond-down-to("2xs") {
+        grid-template-columns: 1fr; // Stack them on the smallest screens
+      }
+    }
+  }
+}
+
+.info-grid__skeleton {
+  .product-info__gallery {
+    aspect-ratio: 3/4;
+  }
+}
+
+.info-grid__message {
+  @include flex(center, center, column);
+  min-height: 40vh;
+  text-align: center;
+  h2 {
+    font-size: map-get($font-sizes, "2xl");
+    margin-bottom: map-get($spacing, "2");
+  }
+  p {
+    color: var(--color-text-secondary);
+  }
+  &--error {
+    color: var(--color-danger);
+  }
+}

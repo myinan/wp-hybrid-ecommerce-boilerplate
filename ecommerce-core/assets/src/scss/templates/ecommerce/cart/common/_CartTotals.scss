@@ -1,0 +1,270 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.cart-totals {
+  // --- Collapsible Content Wrapper ---
+  &__collapsible-content {
+    display: flex;
+    flex-direction: column;
+    // Smooth transitions for collapse/expand
+    transition:
+      max-height 0.4s ease-out,
+      opacity 0.3s ease-out,
+      margin-bottom 0.4s ease-out;
+    overflow: hidden;
+  }
+
+  // --- Wrapper for detail actions buttons ---
+  &__details-actions {
+    display: none; // Hidden by default, shown in panel context
+    justify-content: space-between; // Pushes buttons to either side
+    align-items: center;
+    padding-bottom: map-get($spacing, "3");
+    margin-bottom: map-get($spacing, "3");
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  // Generic button for this area
+  &__action-btn,
+  &__toggle {
+    @include flex-center;
+    gap: map-get($spacing, "2");
+    padding: map-get($spacing, "1") map-get($spacing, "3");
+    background: none;
+    border: none;
+    border-radius: map-get($border-radius, "md");
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      background-color: var(--color-background-muted);
+    }
+  }
+
+  &__toggle {
+    .icon {
+      font-size: map-get($font-sizes, "base");
+      transition: transform 0.3s ease;
+    }
+  }
+
+  // --- Context: Page (Default Boxed Style) ---
+  &--page {
+    background-color: var(--color-background-light);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    padding: map-get($spacing, "6");
+  }
+
+  // --- Context: Panel (Clean Style for Sidebar) ---
+  &--panel {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+
+    // Show the actions wrapper
+    .cart-totals__details-actions {
+      display: flex;
+    }
+
+    // Adjust row spacing
+    .cart-totals__row {
+      padding: map-get($spacing, "2") 0;
+      font-size: map-get($font-sizes, "sm");
+    }
+
+    // Adjust total spacing
+    .cart-totals__total {
+      padding: map-get($spacing, "3") 0;
+      font-size: map-get($font-sizes, "base");
+      // No border on total row
+    }
+
+    // --- Collapsed State Logic for Panel ---
+    &.is-collapsed {
+      .cart-totals__collapsible-content {
+        max-height: 0;
+        opacity: 0;
+        margin-bottom: 0; // Remove margin when collapsed
+      }
+
+      .cart-totals__toggle .icon {
+        transform: rotate(0deg); // Points down (default chevron-down)
+      }
+    }
+
+    // --- Expanded State Logic for Panel ---
+    &:not(.is-collapsed) {
+      .cart-totals__collapsible-content {
+        max-height: 500px; // Large enough to reveal all content
+        opacity: 1;
+        margin-bottom: map-get($spacing, "2"); // Add space when expanded
+      }
+
+      .cart-totals__toggle .icon {
+        transform: rotate(180deg); // Points up (chevron-up)
+      }
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "2xl");
+    margin: 0 0 map-get($spacing, "6") 0;
+    padding-bottom: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  // A common class for all rows before the final total
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    padding: map-get($spacing, "3") 0;
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border-light);
+
+    // Style for discount amounts
+    .is-discount {
+      color: var(--color-success);
+    }
+
+    // Style for free shipping status
+    .is-success {
+      color: var(--color-success);
+      font-weight: map-get($font-weights, "semibold");
+    }
+  }
+
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    padding: map-get($spacing, "4") 0;
+    font-weight: map-get($font-weights, "bold");
+    font-size: map-get($font-sizes, "lg");
+    color: var(--color-text-primary);
+  }
+
+  &__actions {
+    display: flex;
+    gap: map-get($spacing, "3");
+    margin-top: map-get($spacing, "4");
+
+    @include respond-down-to("2xs") {
+      flex-direction: column;
+    }
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: map-get($spacing, "2");
+    width: 100%;
+    text-align: center;
+    padding: map-get($spacing, "3") map-get($spacing, "4");
+    border-radius: map-get($border-radius, "md");
+    font-weight: map-get($font-weights, "semibold");
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+
+    .icon {
+      // Default size, will be used in the 'panel' context
+      width: 25px;
+      height: 25px;
+    }
+
+    // --- Contextual override for the page ---
+    // This creates a more specific selector: .cart-totals--page .cart-totals__btn .icon
+    .cart-totals--page & .icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    &--primary {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    &--secondary {
+      background-color: var(--color-on-primary);
+      color: var(--color-primary);
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// Applied Coupons Styles
+.applied-coupons {
+  padding-bottom: map-get($spacing, "4");
+  margin-bottom: map-get($spacing, "4");
+  border-bottom: 1px solid var(--color-border-light);
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "2");
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+    padding: map-get($spacing, "2") map-get($spacing, "3");
+    border-radius: map-get($border-radius, "md");
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  &__code {
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-success);
+    text-transform: uppercase;
+    i {
+      margin-right: map-get($spacing, "2");
+    }
+  }
+
+  &__discount {
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-success);
+  }
+
+  &__remove {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: map-get($font-sizes, "lg");
+    line-height: 1;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    width: 24px;
+    height: 24px;
+    @include flex-center;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    .loader {
+      width: 16px;
+      height: 16px;
+      border-width: 2px;
+    }
+  }
+}

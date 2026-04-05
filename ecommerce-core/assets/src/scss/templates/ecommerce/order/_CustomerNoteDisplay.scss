@@ -1,0 +1,32 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+// --- Customer Note Display ---
+.customer-note-display {
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "6");
+  margin-bottom: map-get($spacing, "8");
+
+  &__title {
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "3") 0;
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+
+    .icon {
+      color: var(--color-text-secondary);
+    }
+  }
+
+  &__content {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    white-space: pre-wrap; // Preserve line breaks
+  }
+}

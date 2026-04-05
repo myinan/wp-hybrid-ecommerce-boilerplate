@@ -1,0 +1,35 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+// Import sub-component styles.
+@use "./ProductHeader";
+@use "./ProductPriceDetails";
+@use "./ProductShortDescription";
+@use "./ProductAttributes";
+@use "./ProductActions";
+@use "./ProductMeta";
+@use "./GroupedProduct/GroupedProductContent";
+@use "./PromoDisclaimer";
+
+// Add styles for the main container and the action buttons
+.product-info-details {
+  position: relative; // Needed for the absolute positioning of the actions wrapper
+
+  // Wrapper for the top-right action buttons (Wishlist & Compare)
+  &__top-actions {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 2; // Above other content but below modals
+    display: flex;
+    gap: map-get($spacing, "2");
+  }
+
+  // Ensure the toggle buttons themselves have consistent sizing/styling within this context if needed.
+  // The base styles come from their respective components (WishlistToggleButton, CompareToggleButton).
+  &__wishlist-toggle,
+  &__compare-toggle {
+    // Optional: Specific overrides for this context can go here.
+    // For now, the component defaults work well.
+  }
+}

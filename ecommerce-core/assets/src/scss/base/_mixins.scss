@@ -1,0 +1,360 @@
+@use "./variables" as *;
+
+/*
+  ==============================================
+  MEDIA QUERY MIXINS (Desktop-First)
+  ==============================================
+*/
+
+/**
+ * Desktop-First respond-down-to mixin.
+ * Applies styles for screens *up to* the specified breakpoint width.
+ *
+ * @param {string} $key - The name of the breakpoint from the $breakpoints map (e.g., "lg", "md").
+ *
+ * @example
+ * .element {
+ *   // Base styles for desktop and larger
+ *   display: grid;
+ *   grid-template-columns: 1fr 1fr 1fr;
+ *
+ *   // On large screens (1024px) and smaller...
+ *   @include respond-down-to("lg") {
+ *     grid-template-columns: 1fr 1fr;
+ *   }
+ *
+ *   // On medium screens (768px) and smaller...
+ *   @include respond-down-to("md") {
+ *     grid-template-columns: 1fr;
+ *   }
+ * }
+ */
+@mixin respond-down-to($key) {
+  $breakpoint-value: map-get($breakpoints, $key);
+
+  @if $breakpoint-value {
+    @media screen and (max-width: $breakpoint-value) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint '#{$key}' not found in $breakpoints map.";
+  }
+}
+
+/**
+ * Applies styles *from* a specific breakpoint *and up* (min-width).
+ * Useful for rare cases in a desktop-first workflow, like applying a style only
+ * on the very largest screens.
+ *
+ * @param {string} $key - The name of the breakpoint from the $breakpoints map.
+ *
+ * @example
+ * .container {
+ *   max-width: 1240px;
+ *
+ *   @include respond-up-from("xl") {
+ *      max-width: 1440px; // Widen the container only on extra-large screens
+ *   }
+ * }
+ */
+@mixin respond-up-from($key) {
+  $breakpoint-value: map-get($breakpoints, $key);
+
+  @if $breakpoint-value {
+    // Add 1px to prevent overlap with max-width queries
+    @media screen and (min-width: #{$breakpoint-value + 1px}) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint '#{$key}' not found in $breakpoints map.";
+  }
+}
+
+/*
+  ==============================================
+  CONTAINER QUERY MIXINS (Token-based)
+  ==============================================
+*/
+
+/**
+ * Applies styles for containers with a maximum width.
+ * @param {String | Number} $value - A key from the $container-breakpoints map (e.g., "sm") or a pixel value.
+ */
+@mixin cq-down($value) {
+  $width: $value;
+  @if type-of($value) == "string" {
+    @if map-has-key($container-breakpoints, $value) {
+      $width: map-get($container-breakpoints, $value);
+    } @else {
+      @warn "Container breakpoint '#{$value}' not found in $container-breakpoints map.";
+    }
+  }
+
+  @container (max-width: #{$width}) {
+    @content;
+  }
+}
+
+/**
+ * Applies styles for containers with a minimum width.
+ * @param {String | Number} $value - A key from the $container-breakpoints map (e.g., "sm") or a pixel value.
+ *
+ * @example
+ * .card {
+ *   // Base (narrow) styles
+ *   flex-direction: column;
+ *
+ *   // When the container is 'sm' (640px) or wider, switch to horizontal
+ *   @include cq-up("sm") {
+ *     flex-direction: row;
+ *   }
+ * }
+ */
+@mixin cq-up($value) {
+  $width: $value;
+  @if type-of($value) == "string" {
+    @if map-has-key($container-breakpoints, $value) {
+      $width: map-get($container-breakpoints, $value);
+    } @else {
+      @warn "Container breakpoint '#{$value}' not found in $container-breakpoints map.";
+    }
+  }
+
+  @container (min-width: #{$width}) {
+    @content;
+  }
+}
+
+/*
+  ==============================================
+  UTILITY MIXINS
+  ==============================================
+*/
+
+/**
+ * A flexible mixin for common flexbox properties.
+ */
+@mixin flex($justify: center, $align: center, $direction: row) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+}
+
+/**
+ * A simple shortcut for centering flex items.
+ */
+@mixin flex-center {
+  @include flex(center, center);
+}
+
+/**
+ * A mixin to make an element fill its parent container.
+ */
+@mixin fill-parent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/**
+ * Applies styles for hover, active, and focus states with best practices.
+ * - :hover is wrapped in a media query to prevent "sticky hover" on touch devices.
+ * - :active provides instant feedback on tap/click.
+ * - :focus-visible provides a clear outline for keyboard navigators without affecting mouse users.
+ *
+ * @example
+ * .button {
+ *   background-color: var(--button-primary-background);
+ *   @include interactive-states {
+ *     background-color: var(--button-primary-background-hover);
+ *   }
+ * }
+ */
+@mixin interactive-states {
+  // 1. Hover state for mouse users
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  // 2. Active state for tap/click feedback
+  &:active {
+    @content;
+  }
+
+  // 3. Focus state for keyboard accessibility
+  &:focus-visible {
+    @content;
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/**
+ * A mixin to style placeholder text in input fields consistently across browsers.
+ *
+ * @example
+ * .my-input {
+ *   @include placeholder {
+ *     color: var(--color-text-muted);
+ *     font-style: italic;
+ *   }
+ * }
+ */
+@mixin placeholder {
+  &::placeholder {
+    // Standard
+    @content;
+  }
+  &::-webkit-input-placeholder {
+    // WebKit, Blink, Edge
+    @content;
+  }
+  &::-moz-placeholder {
+    // Firefox
+    @content;
+  }
+  &:-ms-input-placeholder {
+    // Internet Explorer 10-11
+    @content;
+  }
+  &::-ms-input-placeholder {
+    // Microsoft Edge
+    @content;
+  }
+}
+
+/**
+ * A mixin for truncating text with an ellipsis after a certain number of lines.
+ * Requires the element to have `display: -webkit-box`.
+ *
+ * @param {Integer} $lines - The number of lines to show before truncating.
+ *
+ * @example
+ * .card__title {
+ *   @include truncate-lines(2);
+ * }
+ */
+@mixin truncate-lines($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/**
+ * A mixin to apply a consistent focus ring style, primarily for accessibility.
+ * This is a more targeted version of what's inside `interactive-states`.
+ *
+ * @example
+ * .custom-component {
+ *   &:focus-visible {
+ *     @include focus-ring;
+ *   }
+ * }
+ */
+@mixin focus-ring($offset: 2px) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: $offset;
+  border-radius: map-get(
+    $border-radius,
+    "md"
+  ); // Optional: apply a radius to the outline
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/**
+ * image-hover-scale-ripple
+ *
+ * Enhanced hover effect:
+ * 1. Scales the image.
+ * 2. Triggers a diagonal ripple/shimmer from the center towards corners.
+ *
+ * @param {String} $image-selector - The class of the image to scale.
+ * @param {String} $wrapper-selector - The class of the container (must have overflow: hidden).
+ * @param {Number} $scale - Scale factor (default: 1.05).
+ */
+@mixin image-hover-scale-ripple(
+  $image-selector,
+  $wrapper-selector,
+  $scale: 1.05
+) {
+  // Setup the image transition
+  #{$image-selector} {
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform;
+  }
+
+  // Setup the ripple container
+  #{$wrapper-selector} {
+    position: relative;
+    overflow: hidden;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150%; // Large enough to cover corners when rotated
+      height: 150%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%) scale(0) rotate(45deg);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      #{$image-selector} {
+        transform: scale($scale);
+      }
+
+      #{$wrapper-selector}::after {
+        animation: imageRipple 0.8s ease-out forwards;
+      }
+    }
+  }
+}
+
+/**
+ * swiper-pagination-pill
+ * Centralized styling for the theme's custom pill-shaped pagination.
+ *
+ * @param {Color} $color - The base color for the pagination bullets.
+ */
+@mixin swiper-pagination-pill($color: var(--color-primary)) {
+  .swiper-pagination-bullet {
+    height: 6px;
+    width: 24px;
+    border-radius: map-get($border-radius, "full");
+    background-color: color-mix(in srgb, #{$color} 30%, transparent);
+    opacity: 1;
+    margin: 0 4px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &-active {
+      background-color: #{$color} !important;
+      width: 40px;
+      transform: none; // Reset inherited swiper scales
+    }
+
+    @media (hover: hover) {
+      &:hover:not(&-active) {
+        background-color: color-mix(in srgb, #{$color} 60%, transparent);
+        width: 30px;
+      }
+    }
+  }
+}

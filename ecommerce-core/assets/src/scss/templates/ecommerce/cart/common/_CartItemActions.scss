@@ -1,0 +1,139 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.cart-item-actions {
+  // Styles for the 'page' context (general padding reset)
+  &--page {
+    padding-top: 0;
+  }
+
+  &__container {
+    display: flex;
+    // Default alignment, overridden by modifiers below
+    justify-content: flex-start;
+    align-items: center;
+    gap: map-get($spacing, "4");
+
+    // The panel actions should be slightly smaller and default layout
+    &--panel {
+      justify-content: flex-start;
+      // Reset margins in panel context as layout is handled differently
+      margin-top: 0;
+      gap: map-get($spacing, "3");
+    }
+  }
+
+  // --- PLACEMENT MODIFIERS ---
+
+  // 1. Top Placement (Wishlist, Remove)
+  &--top {
+    margin-bottom: map-get($spacing, "4");
+    padding-bottom: map-get($spacing, "3");
+    border-bottom: 1px solid var(--color-border-light);
+
+    // Context: Cart Page
+    &.cart-item-actions--page .cart-item-actions__container {
+      // Default (Desktop): Align Start (Left)
+      justify-content: flex-start;
+
+      // Mobile (MD and below): Align End (Right)
+      @include respond-down-to("md") {
+        justify-content: flex-end;
+      }
+    }
+
+    // Context: Cart Panel (Offcanvas)
+    &.cart-item-actions--panel {
+      // Reset spacing/borders for panel context
+      margin-bottom: map-get($spacing, "2");
+      padding-bottom: 0;
+      border-bottom: none;
+
+      .cart-item-actions__container {
+        // Always align End (Right) in panel
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  // 2. Bottom Placement (Save for Later, Compare)
+  &--bottom {
+    margin-top: map-get($spacing, "6");
+    padding-top: map-get($spacing, "3");
+    border-top: 1px solid var(--color-border-light);
+
+    .cart-item-actions__container {
+      justify-content: flex-start;
+    }
+
+    // Context: Cart Panel (Offcanvas)
+    &.cart-item-actions--panel {
+      // Adjust spacing for panel context
+      margin-top: map-get($spacing, "3");
+      padding-top: 0;
+      border-top: none;
+    }
+  }
+
+  // --- BUTTON STYLES ---
+
+  &__button {
+    // --- NEW LINK-LIKE STYLES ---
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: map-get($spacing, "1");
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+    transition: color 0.2s ease;
+
+    @include respond-down-to("md") {
+      padding: map-get($spacing, "0");
+      gap: map-get($spacing, "1");
+    }
+
+    .icon {
+      font-size: map-get($font-sizes, "base");
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--color-primary);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    // Contextual styles for smaller panel buttons
+    .cart-item-actions--panel & {
+      font-size: map-get($font-sizes, "xs");
+      gap: map-get($spacing, "1");
+
+      .icon {
+        font-size: map-get($font-sizes, "sm");
+      }
+    }
+
+    // Modifier for the "Remove" button
+    &--remove {
+      &:hover:not(:disabled) {
+        color: var(--color-danger);
+      }
+    }
+
+    // Modifier for the "Compare" button
+    &--compare {
+      &.is-active {
+        color: var(--color-info);
+      }
+      &:hover:not(:disabled) {
+        color: var(--color-info);
+      }
+    }
+  }
+}

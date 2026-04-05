@@ -1,0 +1,54 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.breadcrumbs {
+  margin-bottom: map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-muted);
+    font-weight: map-get($font-weights, "medium");
+
+    &.is-active {
+      color: var(--color-text-primary);
+      font-weight: map-get($font-weights, "semibold");
+    }
+
+    &.is-future {
+      opacity: 0.5;
+    }
+  }
+
+  &__link {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  }
+
+  &__text {
+    // Inherits color from parent __item
+  }
+
+  &__separator {
+    margin: 0 map-get($spacing, "3");
+    color: var(--color-text-muted);
+    font-size: 0.9em;
+  }
+}

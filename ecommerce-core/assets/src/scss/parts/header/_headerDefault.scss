@@ -1,0 +1,329 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+@use "./UserActions";
+
+// SCOPED: All styles here only apply if .site-header--default exists
+.site-header--default {
+  position: sticky;
+  top: 0;
+  z-index: map-get($z-indexes, "sticky-header");
+
+  // Since we nested, we reference the child using & (parent selector)
+  // This compiles to .site-header--default .site-header__main
+  .site-header__main {
+    background-color: var(--color-background);
+    box-shadow: map-get($shadows, "md");
+
+    .site-header__container {
+      max-width: map-get($sizing, "container-wide");
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 auto;
+      padding-top: map-get($spacing, "3");
+
+      @include respond-down-to("sm") {
+        min-height: 50px;
+        padding: 0 map-get($spacing, "3");
+      }
+    }
+  }
+
+  .site-header__logo {
+    flex-shrink: 0;
+    margin-right: map-get($spacing, "8");
+    // Ensure the link or wrapper doesn't collapse
+    display: flex;
+    align-items: center;
+
+    img {
+      // --- 1. RASTER DEFAULT (JPG/PNG/WEBP) ---
+      // For raster images, we use max-height. This ensures that if a user uploads
+      // a small logo (e.g. 40px tall), we don't force-stretch it to 60px (which causes blur).
+      width: auto;
+      height: auto; // Respect intrinsic aspect ratio
+      max-height: 60px; // Constraint for large raster images
+      max-width: 150px; // Constraint for horizontal space
+      object-fit: contain;
+      transition: transform 0.3s ease;
+
+      // --- 2. SVG OVERRIDE (Smart Selector) ---
+      // We target images where the src contains ".svg".
+      // We force a fixed height because SVGs often lack intrinsic dimensions and
+      // will collapse to 0x0 if only 'max-height' is used.
+      &[src*=".svg"] {
+        height: 60px;
+        max-height: none; // Unset the constraint so 'height' takes priority
+      }
+
+      @include respond-down-to("lg") {
+        max-height: 50px;
+        max-width: 120px;
+
+        &[src*=".svg"] {
+          height: 50px;
+        }
+      }
+
+      @include respond-down-to("sm") {
+        max-height: 40px;
+        max-width: 100px;
+
+        &[src*=".svg"] {
+          height: 40px;
+        }
+      }
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    .site-title {
+      font-size: map-get($font-sizes, "2xl");
+      font-weight: map-get($font-weights, "bold");
+    }
+  }
+
+  // The .header-actions wrapper handles the layout of its direct children.
+  .header-actions {
+    @include flex(flex-end, center);
+    gap: map-get($spacing, "4");
+    margin-left: map-get($spacing, "6");
+
+    @include respond-down-to("lg") {
+      margin-left: auto;
+    }
+
+    // Hide specific user actions on small screens, keeping only search
+    .user-actions {
+      @include respond-down-to("sm") {
+        // Hide Separators
+        .user-actions__separator {
+          display: none;
+        }
+
+        // Hide Cart, Wishlist, Compare, Profile
+        .user-actions__cart,
+        .user-actions__wishlist,
+        .user-actions__compare,
+        .user-actions__user-profile {
+          display: none;
+        }
+
+        // The generic .user-actions__link (Search) remains visible
+      }
+    }
+  }
+
+  // Wrapper for mobile-only action buttons (User + Menu)
+  .header-actions__mobile {
+    display: none; // Hidden on desktop
+
+    @include respond-down-to("xl") {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+
+      .user-profile-link {
+        display: none;
+      }
+    }
+
+    @include respond-down-to("sm") {
+      .user-profile-link {
+        display: inline-block;
+      }
+    }
+  }
+
+  // Shared styles for the mobile action buttons
+  .user-profile-link,
+  .mobile-menu-toggle {
+    @include flex-center;
+    background: none;
+    border: none;
+    font-size: map-get($font-sizes, "2xl");
+    cursor: pointer;
+    padding: map-get($spacing, "2");
+    color: var(--color-text-primary);
+  }
+
+  // Specific style for user link to ensure it behaves like a button
+  .user-profile-link {
+    text-decoration: none;
+  }
+
+  // --- Desktop Navigation Scoped ---
+  .desktop-navigation {
+    flex-grow: 1;
+    @include flex(center, center);
+    font-size: map-get($font-sizes, "base");
+
+    @include respond-down-to("xl") {
+      display: none;
+    }
+
+    &__list {
+      display: flex;
+      gap: map-get($spacing, "6");
+
+      // --- Shared Link Styles ---
+      .menu-item {
+        position: relative; // Essential for dropdown positioning
+        padding-bottom: map-get(
+          $spacing,
+          "4"
+        ); // Increase hit area towards bottom for bridge
+        margin-bottom: -#{map-get($spacing, "4")}; // Negative margin to compensate layout
+      }
+
+      .menu-item > a {
+        display: flex;
+        align-items: center;
+        gap: map-get($spacing, "2");
+        padding: map-get($spacing, "2") 0; // Added vertical padding to links for better hit area
+        color: var(--color-text-primary);
+        font-weight: map-get($font-weights, "medium");
+        border-bottom: 2px solid transparent;
+        transition:
+          color 0.2s ease,
+          border-color 0.2s ease;
+
+        // Ensure link itself doesn't have the padding used for hit area
+        position: relative;
+        z-index: 2;
+      }
+
+      .desktop-navigation__submenu-indicator {
+        transition: transform 0.2s ease;
+      }
+
+      // --- Top Level (Depth 0) Logic ---
+      .menu-item--depth-0 {
+        // Highlight Parent/Ancestor/Self at Top Level
+        &:hover > a,
+        &.current-menu-item > a,
+        &.current-menu-parent > a,
+        &.current-menu-ancestor > a {
+          color: var(--color-primary);
+          border-bottom-color: var(--color-primary);
+        }
+
+        // Rotate arrow UP on hover for top level
+        &:hover > a .desktop-navigation__submenu-indicator {
+          transform: rotate(180deg);
+        }
+      }
+
+      // --- Submenu Items (Depth 1 & 2) Active State ---
+      // This ensures the specific child link (e.g., "Blog Post 2") is highlighted
+      // We use :not(.menu-item--depth-0) to target everything inside dropdowns
+      .menu-item:not(.menu-item--depth-0) {
+        // Reset the hit area hacks for sub-items
+        padding-bottom: 0;
+        margin-bottom: 0;
+
+        &.current-menu-item > a {
+          color: var(--color-primary);
+          font-weight: map-get($font-weights, "semibold");
+          background-color: var(
+            --color-background-muted
+          ); // Optional: slight bg highlight
+        }
+      }
+
+      // --- Submenu (Level 1 & 2) Shared Styles ---
+      .sub-menu {
+        position: absolute;
+        background-color: var(--color-background);
+        box-shadow: map-get($shadows, "lg");
+        border-radius: 0 0 map-get($border-radius, "md")
+          map-get($border-radius, "md");
+        min-width: 220px;
+        padding: map-get($spacing, "2");
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.2s ease,
+          visibility 0.2s ease;
+        z-index: 10;
+
+        // Bridge to prevent mouse gap
+        &::before {
+          content: "";
+          position: absolute;
+          top: -10px; // Extend upwards
+          left: 0;
+          width: 100%;
+          height: 10px;
+          background: transparent;
+        }
+
+        li a {
+          padding: map-get($spacing, "2") map-get($spacing, "4");
+          border-bottom: none;
+          white-space: nowrap;
+          justify-content: space-between; // Push arrow to the right
+
+          &:hover {
+            background-color: var(--color-background-light);
+          }
+        }
+      }
+
+      // --- Level 1 Dropdown (Appears BELOW parent) ---
+      .sub-menu--level-1 {
+        top: 100%; // Start exactly at bottom of parent li
+        left: 0;
+        margin-top: 0; // Remove any margin that creates gaps
+      }
+
+      // Show Level 1 on Top Level Hover
+      .menu-item--depth-0:hover > .sub-menu--level-1 {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      // --- Level 2 Dropdown (Appears RIGHT of parent) ---
+      .sub-menu--level-2 {
+        top: 0;
+        left: 100%; // Position to the right
+        margin-top: -5px; // Slight visual alignment
+        margin-left: 0;
+        border-radius: map-get(
+          $border-radius,
+          "md"
+        ); // Full radius for side menu
+
+        // Bridge for side menu
+        &::before {
+          top: 0;
+          left: -10px;
+          width: 10px;
+          height: 100%;
+        }
+      }
+
+      // Show Level 2 on Level 1 Hover
+      .menu-item--depth-1:hover > .sub-menu--level-2 {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      // --- Nested Arrow Logic (Depth 1) ---
+      .menu-item--depth-1 {
+        // Rotate arrow -90deg (point right) by default
+        > a .desktop-navigation__submenu-indicator {
+          transform: rotate(-90deg);
+        }
+
+        // Keep pointing right on hover (or could translate slightly)
+        &:hover > a .desktop-navigation__submenu-indicator {
+          transform: rotate(-90deg);
+        }
+      }
+    }
+  }
+}

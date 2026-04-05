@@ -1,0 +1,109 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.seller-info-page {
+  font-family: var(--font-family-primary);
+  min-height: 60vh;
+  margin: map-get($spacing, "12") auto;
+
+  &__container {
+    max-width: map-get($sizing, "container-narrow");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "10");
+    color: var(--color-text-primary);
+    text-align: center;
+  }
+
+  &__card {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  &__header {
+    background-color: var(--color-surface-secondary);
+    padding: map-get($spacing, "8");
+    text-align: center;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  &__company-name {
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    margin: 0;
+  }
+
+  &__body {
+    padding: map-get($spacing, "8");
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "8");
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+      gap: map-get($spacing, "6");
+      padding: map-get($spacing, "6");
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: map-get($spacing, "4");
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-background-muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: map-get($font-sizes, "xl");
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+
+    p,
+    a {
+      font-size: map-get($font-sizes, "base");
+      color: var(--color-text-primary);
+      line-height: map-get($line-heights, "normal");
+      margin: 0;
+    }
+
+    a {
+      transition: color 0.2s ease;
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  &__label {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: map-get($spacing, "1");
+  }
+}

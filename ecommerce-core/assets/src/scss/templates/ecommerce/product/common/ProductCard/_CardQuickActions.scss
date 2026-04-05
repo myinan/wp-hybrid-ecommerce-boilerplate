@@ -1,0 +1,108 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+@use "../../../../../common/components";
+
+.product-card {
+  &__quick-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: map-get($spacing, "2");
+    padding: map-get($spacing, "1") map-get($spacing, "2");
+    // Updated: Use OKLCH for consistent dark semi-transparent backgrounds
+    background-color: oklch(0% 0 0 / 0.6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: oklch(0% 0 0 / 0.8);
+    }
+  }
+
+  // This is the shared class for BOTH the wishlist and quick view buttons.
+  // It ensures they are consistent in size, color, and hover effects.
+  &__action-btn {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: map-get($font-sizes, "lg");
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    @include flex-center;
+    transition:
+      background-color 0.3s ease,
+      transform 0.3s ease,
+      color 0.3s ease;
+
+    // This hover effect applies to BOTH buttons.
+    &:hover {
+      // Updated: Perceptually consistent 20% white highlight
+      background-color: oklch(100% 0 0 / 0.2);
+      transform: scale(1.05);
+    }
+
+    svg {
+      font-size: 1.25rem;
+    }
+
+    // --- START: CONTEXTUAL OVERRIDE ---
+    &.wishlist-toggle-button {
+      background-color: transparent;
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      box-shadow: none;
+      transition: all 0.2s ease;
+      backdrop-filter: none;
+
+      @include interactive-states {
+        background-color: oklch(100% 0 0 / 0.2);
+        color: #ffffff;
+        transform: scale(1.05);
+      }
+
+      &.is-active {
+        color: var(--color-danger);
+        &:hover {
+          // Updated: Lighten the danger color perceptually for hover
+          color: oklch(from var(--color-danger) #{"calc(l + 0.1)"} c h);
+        }
+      }
+    }
+
+    &.compare-toggle-button {
+      background-color: transparent;
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      box-shadow: none;
+      transition: all 0.2s ease;
+      backdrop-filter: none;
+
+      @include interactive-states {
+        background-color: oklch(100% 0 0 / 0.2);
+        color: #ffffff;
+        transform: scale(1.05);
+      }
+
+      &.is-active {
+        color: var(--color-info);
+        &:hover {
+          // Updated: Lighten the info color perceptually for hover
+          color: oklch(from var(--color-info) #{"calc(l + 0.1)"} c h);
+        }
+      }
+    }
+    // --- END: CONTEXTUAL OVERRIDE ---
+  }
+}

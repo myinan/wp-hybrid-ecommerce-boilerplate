@@ -1,0 +1,105 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.full-w-img {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-background-muted);
+
+  // --- Animation Mixin ---
+  // Applies scale and ripple effect on hover
+  @include image-hover-scale-ripple(
+    ".full-w-img__image",
+    ".full-w-img__wrapper"
+  );
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    // Desktop: 21:9 aspect ratio
+    aspect-ratio: 21 / 9;
+    overflow: hidden; // Required for the ripple effect
+
+    @include respond-down-to("md") {
+      // Mobile: Switch to a taller ratio
+      aspect-ratio: 16 / 9;
+    }
+
+    @include respond-down-to("sm") {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  &__picture {
+    width: 100%;
+    height: 100%;
+    display: block;
+    // Ensure it's behind the overlay and button
+    position: relative;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+
+    &.lazyloaded {
+      opacity: 1;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Subtle gradient to make white button pop
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      oklch(0% 0 0 / 0.2) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  // --- Button Style (Matching Twin Content) ---
+  &__link {
+    position: absolute;
+    bottom: map-get($spacing, "10");
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+
+    display: inline-block;
+    padding: map-get($spacing, "4") map-get($spacing, "10");
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-weight: map-get($font-weights, "semibold");
+    font-size: map-get($font-sizes, "sm");
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: map-get($border-radius, "sm");
+    box-shadow: map-get($shadows, "md");
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    white-space: nowrap;
+
+    @include respond-down-to("sm") {
+      bottom: map-get($spacing, "6");
+      padding: map-get($spacing, "3") map-get($spacing, "8");
+    }
+
+    &:hover {
+      // Ensure we keep the X centering while moving Y up
+      transform: translateX(-50%) translateY(-5px);
+      box-shadow: map-get($shadows, "lg");
+    }
+  }
+}

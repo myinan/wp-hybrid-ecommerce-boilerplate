@@ -1,0 +1,90 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../components/buttons";
+
+// Prevent background scroll when modal is open
+body.global-modal-open {
+  overflow: hidden;
+}
+
+.global-modal-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: map-get($z-indexes, "global-modal-wrapper");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: map-get($spacing, "4");
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.global-modal {
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Use OKLCH for a perceptually consistent 60% transparent black
+    background-color: oklch(0% 0 0 / 0.6);
+    cursor: pointer;
+  }
+
+  &__panel {
+    position: relative;
+    width: 800px;
+    max-width: 95vw;
+    max-height: 80vh;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: map-get($shadows, "xl");
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+
+    .is-open & {
+      transform: scale(1);
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    border-bottom: 1px solid var(--color-border-light);
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0;
+  }
+
+  &__close-btn {
+    @include buttons.component-btn-close;
+  }
+
+  &__body {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: map-get($spacing, "8");
+  }
+}

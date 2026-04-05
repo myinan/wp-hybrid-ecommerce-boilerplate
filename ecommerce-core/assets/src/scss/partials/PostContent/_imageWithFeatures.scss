@@ -1,0 +1,104 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-image-features {
+  margin-bottom: map-get($spacing, "8");
+  font-family: var(--font-family-primary);
+
+  &__header {
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "2") 0;
+    color: var(--color-text-primary);
+  }
+
+  &__paragraph {
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    p {
+      margin: 0;
+    }
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "8");
+    align-items: center;
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__image-wrapper {
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  &__features-list {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "6");
+  }
+
+  &__feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: map-get($spacing, "4");
+  }
+
+  &__feature-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // Controls the size of the SVG inside via em units
+    font-size: map-get($font-sizes, "base");
+
+    .icon {
+      // Ensure the SVG inherits the white color from parent
+      color: currentColor;
+      // Optical adjustment: SVG strokes sometimes look smaller than solid icons
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  &__feature-text {
+    flex-grow: 1;
+  }
+
+  &__feature-title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "1") 0;
+    color: var(--color-text-primary);
+  }
+
+  &__feature-description {
+    margin: 0;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+  }
+}

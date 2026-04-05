@@ -1,0 +1,193 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.our-services {
+  padding: map-get($spacing, "16") 0;
+  background-color: var(--color-background-light);
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: map-get($spacing, "8");
+    margin-bottom: map-get($spacing, "12");
+
+    @include respond-down-to("md") {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  &__headings {
+    flex-grow: 1;
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: map-get($spacing, "2");
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0;
+    color: var(--color-text-primary);
+    line-height: map-get($line-heights, "tight");
+    max-width: 600px;
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  &__button {
+    @include components.component-btn-secondary;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: map-get($spacing, "8");
+  }
+}
+
+// Service Card Styling with Flip Effect
+.service-card {
+  background-color: transparent;
+  perspective: 1000px;
+  min-height: 350px;
+  font-family: var(--font-family-primary);
+
+  &__flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  &:hover &__flipper {
+    transform: rotateY(180deg);
+  }
+
+  &__front,
+  &__back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__front {
+    background-color: var(--card-background);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  &__back {
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    transform: rotateY(180deg);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(oklch(0% 0 0 / 0.5), oklch(0% 0 0 / 0.6));
+    z-index: 2;
+  }
+
+  &__content {
+    padding: map-get($spacing, "8") map-get($spacing, "6");
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    &--back {
+      position: relative;
+      z-index: 3;
+    }
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "4") 0;
+    line-height: map-get($line-heights, "tight");
+  }
+
+  &__front &__title {
+    color: var(--color-text-primary);
+  }
+
+  &__description {
+    color: var(--color-text-secondary);
+    flex-grow: 1;
+  }
+
+  &__link {
+    margin-top: auto;
+    font-weight: map-get($font-weights, "semibold");
+    text-decoration: none;
+
+    i {
+      margin-left: map-get($spacing, "2");
+      transition: transform 0.2s ease;
+    }
+
+    &:hover i {
+      transform: translateX(5px);
+    }
+  }
+
+  &__front &__link {
+    color: var(--color-text-link);
+    &:hover {
+      color: var(--color-text-link-hover);
+    }
+  }
+
+  &__back &__title,
+  &__back &__link {
+    color: var(--color-on-secondary);
+  }
+
+  &__back &__link:hover {
+    opacity: 0.8;
+  }
+}

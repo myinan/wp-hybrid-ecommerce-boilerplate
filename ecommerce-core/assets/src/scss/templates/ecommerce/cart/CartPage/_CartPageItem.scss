@@ -1,0 +1,181 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+// The wrapper for a full cart item (main content + actions row)
+.cart-page-item-wrapper {
+  // --- NEW CARD STYLES ---
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: map-get($border-radius, "lg");
+  box-shadow: var(--card-shadow);
+  padding: map-get($spacing, "6");
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+  }
+  // --- END NEW CARD STYLES ---
+}
+
+// The main content grid for a cart item
+.cart-page-item {
+  display: grid;
+  // Define columns for desktop: Product, Price, Qty, Total
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  align-items: center;
+  gap: map-get($spacing, "4");
+
+  // On mobile, switch to a more complex grid layout
+  @include respond-down-to("md") {
+    grid-template-columns: 1fr; // Single column layout for mobile
+    grid-template-areas:
+      "product"
+      "price"
+      "quantity"
+      "total";
+    gap: map-get($spacing, "3");
+  }
+
+  // --- CELL STYLES ---
+
+  &__cell {
+    // Mobile-first styles for label display
+    @include respond-down-to("md") {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: map-get($spacing, "2") 0;
+      border-bottom: 1px dotted var(--color-border-light);
+
+      &:last-of-type {
+        border-bottom: none;
+      }
+
+      &::before {
+        content: attr(data-label);
+        font-weight: map-get($font-weights, "semibold");
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: map-get($spacing, "4");
+    padding: 0; // REMOVED padding from here
+
+    @include respond-down-to("md") {
+      grid-area: product;
+      padding-bottom: map-get($spacing, "4");
+      border-bottom: none;
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &__image-link {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "md");
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "1");
+  }
+
+  &__name {
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "base");
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__meta {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-muted);
+  }
+
+  &__price,
+  &__line-total {
+    text-align: right;
+
+    @include respond-down-to("md") {
+      text-align: left;
+    }
+  }
+
+  &__price {
+    @include respond-down-to("md") {
+      grid-area: price;
+    }
+  }
+
+  &__line-total {
+    @include respond-down-to("md") {
+      grid-area: total;
+    }
+  }
+
+  &__quantity {
+    @include respond-down-to("md") {
+      grid-area: quantity;
+    }
+  }
+
+  &__quantity-control {
+    width: 120px;
+    margin-left: auto;
+    margin-right: 0;
+
+    .quantity-control__input {
+      height: 40px;
+    }
+    .quantity-control__button {
+      height: 40px;
+    }
+
+    @include respond-down-to("lg") {
+      width: 100px;
+    }
+
+    @include respond-down-to("md") {
+      margin-left: auto;
+    }
+  }
+}
+
+// --- Promo Badge Style ---
+.cart-item-promo-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: map-get($font-weights, "bold");
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-info);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  width: fit-content;
+  background: linear-gradient(135deg, var(--color-info) 0%, oklch(from var(--color-info) 40% c h) 100%);
+}

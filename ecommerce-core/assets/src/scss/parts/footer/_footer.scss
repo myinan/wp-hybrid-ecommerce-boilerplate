@@ -1,0 +1,11 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// Import Global Floating Elements (Rendered in footer, but position fixed)
+@use "./FixedActions";
+@use "./MobileBottomNav";
+@use "./SettingsPopup";
+
+// Import Layout Variants
+@use "./footerDefault";
+// Future: @use "./footerMinimal";

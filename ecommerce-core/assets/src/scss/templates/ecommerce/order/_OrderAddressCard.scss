@@ -1,0 +1,18 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.order-page__details-card {
+  h3 {
+    font-size: map-get($font-sizes, "lg");
+    margin-bottom: map-get($spacing, "4");
+    padding-bottom: map-get($spacing, "2");
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  address {
+    font-style: normal;
+    font-size: map-get($font-sizes, "sm");
+    line-height: map-get($line-heights, "normal");
+    color: var(--color-text-secondary);
+  }
+}

@@ -1,0 +1,69 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  // Use dynamic colors with fallbacks to variables
+  background-color: var(--marquee-bg, var(--color-background));
+  border: none;
+  padding: map-get($spacing, "8") 0;
+  font-family: var(--font-family-primary);
+
+  // Remove to display the component in smaller viewports
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "4") 0;
+  }
+
+  &__wrapper {
+    display: flex;
+    width: max-content;
+  }
+
+  &__content {
+    display: flex;
+    white-space: nowrap;
+    animation: marqueeScroll 40s linear infinite;
+    will-change: transform;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: 0 map-get($spacing, "8");
+    gap: map-get($spacing, "4");
+  }
+
+  &__icon {
+    // Apply dynamic text color to the icon
+    color: var(--marquee-color, var(--color-primary));
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+
+    .icon {
+      fill: currentColor;
+    }
+  }
+
+  &__text {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "medium");
+    // Apply dynamic text color to the text
+    color: var(--marquee-color, var(--color-text-primary));
+    letter-spacing: 0.02em;
+  }
+}

@@ -1,0 +1,73 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.products-grid-wrapper {
+  position: relative; // Needed for the overlay
+  background-color: transparent;
+  border: none;
+  padding: 0;
+
+  &__loader-overlay {
+    // Use the new mixin with a specific z-index from our variables
+    @include components.loader-overlay-mixin(
+      map-get($z-indexes, "products-grid-wrapper-overlay")
+    );
+    border-radius: map-get($border-radius, "lg");
+  }
+
+  &__message {
+    @include flex(center, center, column);
+    min-height: 250px;
+    padding: map-get($spacing, "8");
+    border: 1px dashed var(--color-border);
+    border-radius: map-get($border-radius, "lg");
+    text-align: center;
+    font-size: map-get($font-sizes, "lg");
+    color: var(--color-text-secondary);
+    gap: map-get($spacing, "4"); // Add gap between icon and text
+
+    // Style the icon component
+    .products-grid-wrapper__icon {
+      font-size: map-get($font-sizes, "4xl");
+      margin-bottom: map-get($spacing, "2");
+    }
+
+    // Modifier for info state (no products)
+    &--info {
+      background-color: var(--color-background-light);
+      .products-grid-wrapper__icon {
+        color: var(--color-text-muted);
+      }
+    }
+
+    // Modifier for error state
+    &--error {
+      background-color: color-mix(in srgb, var(--color-danger) 5%, transparent);
+      border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+      color: color-mix(in srgb, var(--color-danger) 90%, black);
+
+      .products-grid-wrapper__icon {
+        color: var(--color-danger);
+      }
+    }
+  }
+}
+
+.products-grid {
+  display: grid;
+  // This is now the default (grid) view
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: map-get($spacing, "8");
+
+  @include respond-down-to("sm") {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: map-get($spacing, "4");
+  }
+}
+
+// When the parent has .view-list, switch to a single column layout
+.view-list .products-grid {
+  grid-template-columns: 1fr;
+  gap: map-get($spacing, "4");
+}

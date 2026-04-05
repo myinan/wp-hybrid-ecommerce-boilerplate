@@ -1,0 +1,64 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-gallery {
+  margin-bottom: map-get($spacing, "8");
+  font-family: var(--font-family-primary);
+
+  // Wrapper for Swiper
+  &__slider {
+    width: 100%;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden; // Clip corners
+    background-color: var(--color-background-muted);
+    border: 1px solid var(--color-border-light);
+
+    // Add padding bottom for pagination dots
+    padding-bottom: map-get($spacing, "10") !important;
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #000; // Letterboxing background
+  }
+
+  &__image {
+    max-width: 100%;
+    max-height: 600px; // Prevent overly tall portrait images
+    height: auto;
+    object-fit: contain; // Ensure full image is visible
+  }
+
+  &__caption {
+    text-align: center;
+    padding: map-get($spacing, "2") map-get($spacing, "4");
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  // --- Swiper Overrides ---
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: var(--color-primary);
+
+    &::after {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    background: var(--color-text-muted);
+    opacity: 0.5;
+
+    &-active {
+      opacity: 1;
+      background: var(--color-primary);
+    }
+  }
+}

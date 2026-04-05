@@ -1,0 +1,79 @@
+/*
+  ==============================================
+  GLOBAL KEYFRAMES
+  Centralized animation definitions used throughout the theme.
+  ==============================================
+*/
+
+/**
+ * Full Rotate
+ * Used for: Loaders, spinners
+ */
+@keyframes fullRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/**
+ * Progress
+ * Used for: Toaster progress bars, loading indicators
+ */
+@keyframes progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+/**
+ * Fade In Up
+ * Used for: Mobile menu tab panes, general reveal animations
+ * Simple vertical slide up from 5px down.
+ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/**
+ * Image Ripple
+ * A diagonal shimmer/ripple that expands from the center.
+ */
+@keyframes imageRipple {
+  0% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5) rotate(45deg);
+  }
+}
+
+/**
+ * Hero Slide Up
+ * Used for: Hero Slider content staggering.
+ * Larger movement range (40px) for dramatic effect.
+ */
+@keyframes heroSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

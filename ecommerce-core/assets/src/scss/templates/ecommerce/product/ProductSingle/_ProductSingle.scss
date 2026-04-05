@@ -1,0 +1,22 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Import sub-component styles
+@use "Breadcrumbs";
+@use "ProductSingleInfo";
+@use "ProductSingleTabs";
+
+.product-single {
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-wide");
+    margin: map-get($spacing, "12") auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("lg") {
+      margin: map-get($spacing, "6") auto;
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+}

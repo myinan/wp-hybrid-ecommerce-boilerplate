@@ -1,0 +1,144 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.featured-products-slider {
+  padding: map-get($spacing, "10") 0;
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "8") 0;
+  }
+
+  .fps-header {
+    text-align: center;
+    margin-bottom: map-get($spacing, "8");
+
+    background-color: var(--color-primary);
+    padding: map-get($spacing, "8") map-get($spacing, "4");
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: var(--card-shadow);
+
+    @include respond-down-to("md") {
+      margin-bottom: map-get($spacing, "6");
+      padding: map-get($spacing, "6") map-get($spacing, "4");
+    }
+
+    @include respond-down-to("sm") {
+      margin-bottom: map-get($spacing, "3");
+      padding: map-get($spacing, "3") map-get($spacing, "2");
+    }
+  }
+
+  .fps-title {
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-on-primary);
+    margin-bottom: 0;
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "base");
+    }
+  }
+
+  .fps-subtitle {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-on-primary);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: map-get($spacing, "2");
+    font-weight: map-get($font-weights, "semibold");
+  }
+
+  .fps-tabs {
+    display: flex;
+    justify-content: center;
+    gap: map-get($spacing, "4");
+    flex-wrap: wrap;
+    margin-bottom: map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      gap: map-get($spacing, "3");
+      margin-bottom: map-get($spacing, "4");
+    }
+  }
+
+  .fps-tab {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: map-get($spacing, "2");
+    letter-spacing: 1px;
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "xs");
+    }
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+
+    &.is-active {
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-primary);
+    }
+  }
+
+  .fps-container {
+    max-width: map-get($sizing, "container-extralarge");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  .fps-content {
+    transition: opacity 0.3s ease;
+
+    &.is-loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  }
+
+  .fps-grid-skeleton {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 30px;
+
+    @include respond-down-to("lg") {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @include respond-down-to("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-down-to("xs") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .fps-swiper {
+    padding-bottom: 50px !important;
+
+    @include respond-down-to("sm") {
+      padding-bottom: 40px !important;
+    }
+
+    // Use the centralized pill mixin
+    @include swiper-pagination-pill;
+  }
+
+  .fps-empty {
+    text-align: center;
+    color: var(--color-text-secondary);
+    padding: map-get($spacing, "8");
+  }
+}

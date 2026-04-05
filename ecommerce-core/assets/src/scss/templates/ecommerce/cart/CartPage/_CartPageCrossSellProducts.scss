@@ -1,0 +1,31 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Contextual overrides for the Related Products component when used as Cross Sells in the Cart
+.cart-page-crossell-products {
+  // --- CSS FIX FOR SWIPER ---
+  // 1. Force width to be relative to parent
+  width: 100%;
+  // 2. Explicitly prevent overflowing. This creates a block formatting context
+  // that Swiper needs to calculate size correctly.
+  max-width: 100%;
+  overflow: hidden;
+  // --------------------------
+
+  .related-products {
+    // Reset layout to match "Saved for Later" container styling
+    margin-top: map-get($spacing, "12");
+    padding-top: map-get($spacing, "8");
+    border-top: 1px solid var(--color-border-light);
+
+    &__title {
+      // Override big centered title to match "Saved for Later" title styling
+      font-family: var(--font-family-primary);
+      font-size: map-get($font-sizes, "xl");
+      font-weight: map-get($font-weights, "bold");
+      color: var(--color-text-primary);
+      text-align: left;
+      margin-bottom: map-get($spacing, "6");
+    }
+  }
+}

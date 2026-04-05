@@ -1,0 +1,91 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+// Import all the sub-component styles
+@use "./CardImage";
+@use "./CardBadges";
+@use "./CardContent";
+@use "./CardActions";
+@use "./CardQuickActions";
+
+// --- Base Block Styles (.product-card) ---
+// These are the shared styles for both grid and list views.
+.product-card {
+  display: flex;
+  position: relative; // Establish a stacking context for the entire card
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background-color: var(--card-background);
+
+  // --- BORDERLESS HOVER STYLE ---
+  border: none; // No border
+  border-radius: map-get($border-radius, "md");
+  // Default state: Subtle shadow for separation from background
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+
+  // --- Mobile Actions Wrapper (Wishlist + Compare) ---
+  &__mobile-actions {
+    position: absolute;
+    top: map-get($spacing, "3");
+    right: map-get($spacing, "3");
+    z-index: 3;
+    display: flex;
+    gap: map-get($spacing, "2");
+  }
+
+  // --- START: VIEWPORT-SPECIFIC HOVER LOGIC ---
+  @media (hover: hover) and (min-width: 1025px) {
+    &:has(.product-card__image--secondary):hover {
+      .product-card__image--primary {
+        opacity: 0;
+      }
+      .product-card__image--secondary {
+        opacity: 1;
+      }
+    }
+
+    &:hover {
+      // Lift effect
+      transform: translateY(-8px);
+      // Enhanced shadow creates the "floating" illusion
+      box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+      // Ensure z-index bump so the shadow overlaps neighbors correctly
+      z-index: 2;
+
+      .product-card__quick-actions {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+      .product-card__badge--out-of-stock {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    // Hide the mobile toggle buttons on hover-capable large screens
+    .product-card__mobile-actions {
+      display: none;
+    }
+  }
+  // --- END: VIEWPORT-SPECIFIC HOVER LOGIC ---
+
+  // --- MODIFIER: Grid View ---
+  &--grid {
+    flex-direction: column;
+  }
+
+  // --- MODIFIER: List View ---
+  &--list {
+    flex-direction: row;
+    align-items: center;
+  }
+}

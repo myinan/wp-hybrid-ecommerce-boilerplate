@@ -1,0 +1,116 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.checkout-progress {
+  margin-bottom: map-get($spacing, "10");
+  font-family: var(--font-family-primary);
+
+  &__track {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    max-width: 600px; // Limit width to keep steps relatively close
+    margin: 0 auto;
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    flex: 1; // Allow steps to distribute space
+    z-index: 1; // Ensure content sits above the connecting line
+
+    // The connecting line logic
+    &:not(:last-child) {
+      // Use a pseudo-element on the step to draw the line to the NEXT step
+      &::after {
+        content: "";
+        position: absolute;
+        top: 20px; // Half of the circle height (40px)
+        left: 50%; // Start from center of this step
+        width: 100%; // Stretch to center of next step
+        height: 2px;
+        background-color: var(--color-border-light);
+        z-index: -1; // Put behind the circles
+        transition: background-color 0.3s ease;
+      }
+    }
+
+    // Completed State styles
+    &.is-completed {
+      &:not(:last-child)::after {
+        background-color: var(
+          --color-success
+        ); // Green line for completed segments
+      }
+
+      .checkout-progress__icon-wrapper {
+        background-color: var(--color-success);
+        border-color: var(--color-success);
+        color: var(--color-on-success);
+      }
+
+      .checkout-progress__label {
+        color: var(--color-success);
+        font-weight: map-get($font-weights, "medium");
+      }
+    }
+
+    // Active State styles
+    &.is-active {
+      .checkout-progress__icon-wrapper {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-on-primary);
+        transform: scale(1.1); // Slight pop
+        box-shadow:
+          0 0 0 4px var(--color-background),
+          0 0 0 6px color-mix(in srgb, var(--color-primary) 20%, transparent);
+      }
+
+      .checkout-progress__label {
+        color: var(--color-text-primary);
+        font-weight: map-get($font-weights, "bold");
+      }
+    }
+  }
+
+  &__icon-wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-background);
+    border: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: map-get($font-sizes, "lg");
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  &__label {
+    margin-top: map-get($spacing, "3");
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-muted);
+    transition: color 0.3s ease;
+    text-align: center;
+
+    // Hide labels on very small screens if needed, or keep them
+    @include respond-down-to("2xs") {
+      font-size: map-get($font-sizes, "xs");
+    }
+  }
+
+  // Helper to hide the visually redundant line div from the TSX map
+  &__line {
+    display: none;
+  }
+}

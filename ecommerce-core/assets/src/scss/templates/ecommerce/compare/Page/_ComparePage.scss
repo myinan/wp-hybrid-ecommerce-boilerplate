@@ -1,0 +1,38 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// --- Main Container ---
+.compare-page {
+  max-width: map-get($sizing, "container-wide");
+  margin: map-get($spacing, "12") auto;
+  padding: 0 map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+  min-height: 60vh;
+
+  @include respond-down-to("lg") {
+    padding: 0 map-get($spacing, "2");
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "8");
+    color: var(--color-text-primary);
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  // Empty state layout wrapper
+  &--empty {
+    display: flex;
+    flex-direction: column;
+
+    // Center the empty state component vertically
+    .empty-state {
+      margin: auto;
+      width: 100%;
+    }
+  }
+}

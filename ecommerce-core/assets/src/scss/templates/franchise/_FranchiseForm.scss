@@ -1,0 +1,58 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.ff-form {
+  @extend %form-card-base;
+
+  &__header {
+    @extend %form-header;
+  }
+
+  &__title {
+    @extend %form-title;
+  }
+
+  &__fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0; // Spacing handled by ff-field margins
+  }
+
+  &__row {
+    @include components.form-grid(2);
+  }
+
+  &__honeypot {
+    @extend %form-honeypot;
+  }
+
+  &__alert--error {
+    @extend %form-alert-error;
+  }
+
+  &__submit {
+    @include components.component-btn-primary;
+    width: 100%;
+    margin-top: map-get($spacing, "4");
+  }
+}
+
+.ff-field {
+  @extend %form-field-base;
+
+  &__input {
+    @extend %form-input-base;
+  }
+
+  &__error {
+    @extend %form-validation-error;
+  }
+}
+
+.ff-success-state {
+  @extend %form-success-state;
+}

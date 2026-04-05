@@ -1,0 +1,80 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.profile-sidebar {
+  @include respond-down-to("md") {
+    margin-bottom: map-get($spacing, "8");
+  }
+}
+
+.profile-nav {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  overflow: hidden;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "3");
+    width: 100%;
+    text-align: left;
+    padding: map-get($spacing, "4") map-get($spacing, "5");
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    font-weight: map-get($font-weights, "medium");
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .icon {
+      font-size: 1.2em;
+      color: var(--color-text-muted);
+    }
+
+    &:hover {
+      background-color: var(--color-background-muted);
+      color: var(--color-primary);
+      .icon {
+        color: var(--color-primary);
+      }
+    }
+
+    &.is-active {
+      background-color: color-mix(
+        in srgb,
+        var(--color-primary) 5%,
+        transparent
+      );
+      color: var(--color-primary);
+      font-weight: map-get($font-weights, "semibold");
+      border-left: 3px solid var(--color-primary);
+
+      .icon {
+        color: var(--color-primary);
+      }
+    }
+
+    &--logout {
+      color: var(--color-danger);
+      &:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--color-danger) 5%,
+          transparent
+        );
+        color: var(--color-danger);
+        .icon {
+          color: var(--color-danger);
+        }
+      }
+    }
+  }
+}

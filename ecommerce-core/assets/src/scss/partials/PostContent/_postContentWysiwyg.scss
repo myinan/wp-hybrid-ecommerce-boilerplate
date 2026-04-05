@@ -1,0 +1,102 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-wysiwyg {
+  margin-bottom: map-get($spacing, "8");
+  font-family: var(--font-family-primary);
+  color: var(--color-text-secondary);
+  line-height: map-get($line-heights, "loose");
+
+  // Typographic Elements
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-secondary);
+    color: var(--color-text-primary);
+    font-weight: map-get($font-weights, "semibold");
+    line-height: map-get($line-heights, "tight");
+    margin-top: map-get($spacing, "8");
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  h1 {
+    font-size: map-get($font-sizes, "4xl");
+  }
+  h2 {
+    font-size: map-get($font-sizes, "3xl");
+  }
+  h3 {
+    font-size: map-get($font-sizes, "2xl");
+  }
+  h4 {
+    font-size: map-get($font-sizes, "xl");
+  }
+  h5 {
+    font-size: map-get($font-sizes, "lg");
+  }
+  h6 {
+    font-size: map-get($font-sizes, "base");
+  }
+
+  p {
+    margin-bottom: map-get($spacing, "5");
+  }
+
+  a {
+    color: var(--color-text-link);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+    &:hover {
+      color: var(--color-text-link-hover);
+    }
+  }
+
+  ul,
+  ol {
+    padding-left: map-get($spacing, "6");
+    margin-bottom: map-get($spacing, "5");
+    li {
+      margin-bottom: map-get($spacing, "2");
+    }
+  }
+  ul {
+    list-style-type: disc;
+  }
+  ol {
+    list-style-type: decimal;
+  }
+
+  strong,
+  b {
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+  }
+  em,
+  i {
+    font-style: italic;
+  }
+
+  blockquote {
+    border-left: 4px solid var(--color-primary);
+    padding-left: map-get($spacing, "6");
+    margin: map-get($spacing, "6") 0;
+    font-style: italic;
+    color: var(--color-text-secondary);
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--color-border-light);
+    margin: map-get($spacing, "8") 0;
+  }
+
+  > *:last-child {
+    margin-bottom: 0;
+  }
+}

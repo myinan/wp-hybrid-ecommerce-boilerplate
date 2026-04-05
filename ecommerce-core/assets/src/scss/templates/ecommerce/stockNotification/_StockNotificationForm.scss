@@ -1,0 +1,61 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components";
+
+.stock-notification-form {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacing, "6");
+
+  // --- Info Box (Icon + Text) ---
+  &__info {
+    display: flex;
+    align-items: flex-start;
+    gap: map-get($spacing, "4");
+    padding: map-get($spacing, "4");
+    background-color: var(--color-background-muted);
+    border-radius: map-get($border-radius, "md");
+    border: 1px solid var(--color-border-light);
+
+    .icon {
+      flex-shrink: 0;
+      color: var(--color-primary);
+      font-size: map-get($font-sizes, "xl");
+      margin-top: 2px;
+    }
+
+    p {
+      margin: 0;
+      font-size: map-get($font-sizes, "base");
+      color: var(--color-text-secondary);
+      line-height: map-get($line-heights, "normal");
+    }
+  }
+
+  // --- Form Container ---
+  // Reusing basic form structures, but ensuring specific layout here
+  .form-card {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "4");
+  }
+
+  // Submit Button
+  .button {
+    @include components.component-btn-primary;
+    width: 100%;
+    justify-content: center;
+    height: 48px;
+    font-size: map-get($font-sizes, "base");
+
+    .loader-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid currentColor;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: fullRotate 1s linear infinite;
+    }
+  }
+}

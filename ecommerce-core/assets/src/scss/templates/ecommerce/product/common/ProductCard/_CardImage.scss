@@ -1,0 +1,44 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.product-card {
+  // --- Common Elements ---
+  &__image-wrapper {
+    position: relative;
+    background-color: var(--color-background-light);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+    &--secondary {
+      opacity: 0;
+    }
+  }
+
+  // --- Grid View Specific Image Styles ---
+  &--grid &__image-wrapper {
+    aspect-ratio: 4 / 5;
+  }
+
+  // --- List View Specific Image Styles ---
+  &--list &__image-wrapper {
+    width: 250px;
+    aspect-ratio: 4 / 5;
+    @include respond-down-to("md") {
+      width: 200px;
+    }
+    @include respond-down-to("sm") {
+      width: 150px;
+    }
+  }
+}

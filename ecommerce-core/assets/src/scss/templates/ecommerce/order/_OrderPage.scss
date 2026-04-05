@@ -1,0 +1,145 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components";
+
+// Import Sub-Components
+@use "./OrderPageSkeleton";
+@use "./OrderHeader";
+@use "./OrderSummary";
+@use "./OrderEmailForm";
+@use "./OrderAddressCard";
+@use "./OrderItemsSummary";
+@use "./OrderBacsDetails";
+@use "./OrderTotals";
+@use "./OrderActions";
+@use "./OrderAgreementsSnapshot";
+@use "./CustomerNoteDisplay";
+
+.order-page {
+  max-width: map-get($sizing, "container-standard");
+  margin: map-get($spacing, "12") auto;
+  padding: 0 map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+
+  // Ensure minimum height for vertical centering in loading/error states
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @include respond-down-to("lg") {
+    padding: 0 map-get($spacing, "4");
+  }
+
+  // --- Details Grid Wrapper (Addresses) ---
+  &__details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "6");
+    margin-bottom: map-get($spacing, "8");
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.order-page__delivery-estimate {
+  margin-bottom: map-get($spacing, "8");
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border-light);
+
+  .delivery-estimate__date {
+    color: var(--color-success);
+  }
+
+  // Hide the disclaimer on the final order page as dates were captured at checkout
+  .delivery-estimate__disclaimer {
+    display: none;
+  }
+}
+
+// --- Print-Specific Styles ---
+@media print {
+  /* ==================================================
+   * 1. PAGE SETUP
+   * ================================================== */
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background-color: #fff !important;
+    color: #000 !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  /* ==================================================
+   * 2. HIDE NON-ESSENTIAL / INTERACTIVE UI
+   * ================================================== */
+  .site-header,
+  .top-bar,
+  .site-footer,
+  .mobile-bottom-nav,
+  .fixed-actions-left,
+  .fixed-actions-right,
+  .page-banner,
+  .order-page__actions,
+  .order-page__bacs-details__copy-btn,
+  .admin-bar,
+  button,
+  input,
+  textarea,
+  select,
+  .icon,
+  .order-page__agreements {
+    display: none !important;
+  }
+
+  /* ==================================================
+   * 3. LAYOUT RESET
+   * ================================================== */
+  .page-wrapper,
+  .page-content,
+  .order-page,
+  .order-page__container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .order-page {
+    padding: 0 1rem !important;
+    min-height: auto !important;
+    display: block !important;
+  }
+
+  /* ==================================================
+   * 4. PAGE BREAK CONTROL
+   * ================================================== */
+  .order-page__header,
+  .order-page__summary,
+  .order-page__bacs-details,
+  .order-page__items-summary,
+  .order-page__details-grid,
+  .order-page__totals {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+
+  .order-page__details-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* ==================================================
+   * 5. LINKS & COLOR NORMALIZATION
+   * ================================================== */
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+}

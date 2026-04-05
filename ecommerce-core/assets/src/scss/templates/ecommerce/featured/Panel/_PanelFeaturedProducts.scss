@@ -1,0 +1,34 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.panel-featured-products {
+  margin-top: map-get($spacing, "6");
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm"); // Unified font size
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted); // Unified color
+    text-transform: uppercase; // Unified transform
+    letter-spacing: 0.05em;
+    margin: 0 0 map-get($spacing, "3") 0;
+    padding-left: map-get($spacing, "6");
+    text-align: left;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+
+    .product-panel-item {
+      padding: map-get($spacing, "6") map-get($spacing, "6");
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}

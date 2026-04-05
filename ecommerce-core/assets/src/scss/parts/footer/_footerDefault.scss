@@ -1,0 +1,246 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// SCOPED: Styles for the Default Footer Variant
+.site-footer--default {
+  background-color: var(--color-footer-background);
+  color: var(--color-footer-text-primary);
+  padding: map-get($spacing, "16") map-get($spacing, "8") map-get($spacing, "6")
+    map-get($spacing, "8");
+  font-family: var(--font-family-primary);
+  font-size: map-get($font-sizes, "sm");
+
+  a {
+    color: var(--color-footer-text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    &:hover {
+      color: var(--color-footer-link-interactive);
+    }
+  }
+
+  // Use parent selector & nesting for internal elements
+  .site-footer__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+  }
+
+  .site-footer__top {
+    display: grid;
+    // 5 columns on desktop, with the first and last being slightly wider
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.5fr;
+    gap: map-get($spacing, "10");
+    padding-bottom: map-get($spacing, "12");
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-border) 40%, transparent);
+
+    @include respond-down-to("xl") {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @include respond-down-to("lg") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+      text-align: left;
+    }
+  }
+
+  .site-footer__widget {
+    .widget-title {
+      font-family: var(--font-family-secondary);
+      font-size: map-get($font-sizes, "lg");
+      font-weight: map-get($font-weights, "bold");
+      color: var(--color-footer-text-heading);
+      margin-bottom: map-get($spacing, "6");
+      text-transform: capitalize;
+    }
+
+    p {
+      line-height: map-get($line-heights, "loose");
+    }
+  }
+
+  .site-footer__logo-link {
+    display: flex; // Changed to flex for better alignment
+    align-items: center;
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  .site-footer__logo-image {
+    // --- 1. RASTER DEFAULT (JPG/PNG/WEBP) ---
+    // Standard responsive logic for raster images
+    width: auto;
+    height: auto; // Respect intrinsic aspect ratio
+    max-height: 50px; // Constraint for the footer context
+    max-width: 180px; // Constraint for horizontal space
+    object-fit: contain;
+    transition: transform 0.3s ease;
+
+    // --- 2. SVG OVERRIDE (Smart Selector) ---
+    // Force height for SVGs to prevent 0x0 rendering
+    &[src*=".svg"] {
+      height: 50px;
+      max-height: none; // Unset the constraint so 'height' takes priority
+    }
+
+    @include respond-down-to("lg") {
+      max-height: 45px;
+      max-width: 150px;
+
+      &[src*=".svg"] {
+        height: 45px;
+      }
+    }
+
+    @include respond-down-to("sm") {
+      max-height: 40px;
+      max-width: 120px;
+
+      &[src*=".svg"] {
+        height: 40px;
+      }
+    }
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  // --- Updated: Styling for WYSIWYG Content ---
+  .site-footer__about-text {
+    margin-bottom: map-get($spacing, "6");
+
+    p {
+      margin-bottom: map-get($spacing, "4");
+      line-height: map-get($line-heights, "loose");
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    // Ensure links inside the about text inherit footer hover styles
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  .site-footer__bottom {
+    padding-top: map-get($spacing, "6");
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: map-get($spacing, "4");
+    font-size: map-get($font-sizes, "xs");
+
+    @include respond-down-to("md") {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .site-footer__credits {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+    }
+
+    .site-footer__credits-label {
+      opacity: 0.8;
+    }
+
+    .site-footer__credits-logo {
+      height: 25px; // Keep it subtle
+      width: auto;
+      display: block;
+      filter: grayscale(1) brightness(2); // Optional: makes logo match footer text color
+      transition: filter 0.3s ease;
+
+      &:hover {
+        filter: none;
+      }
+    }
+  }
+
+  .site-footer__copyright {
+    margin: 0;
+  }
+
+  // --- Scoped Component Styles for this footer ---
+
+  // Social Links List
+  .social-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: map-get($spacing, "3");
+
+    @include respond-down-to("md") {
+      justify-content: center;
+    }
+
+    a {
+      @include flex-center;
+      width: 36px;
+      height: 36px;
+      background-color: color-mix(
+        in srgb,
+        var(--color-footer-text-primary) 20%,
+        transparent
+      );
+      border-radius: 50%;
+      color: var(--color-footer-text-heading);
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+      .icon {
+        width: 18px; // Adjust size for social icons
+        height: 18px;
+      }
+
+      .icon-youtube-filled,
+      .icon-facebook-filled {
+        width: 25px;
+        height: 25px;
+      }
+
+      &:hover {
+        background-color: var(--color-footer-background);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  // Navigation & Contact Lists
+  .footer-nav,
+  .contact-info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: map-get($spacing, "3");
+    }
+  }
+
+  // Contact Info Items
+  .contact-info__item {
+    display: flex;
+    align-items: flex-start;
+    gap: map-get($spacing, "3");
+
+    @include respond-down-to("md") {
+      text-align: left;
+    }
+
+    .icon {
+      color: var(--color-footer-text-primary);
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "comingSoon": {
+    "title": "ÇOK YAKINDA!"
+  },
+  "header": {
+    "noc": {
+      "onlineSupport": "Destek için"
+    }
+  },
+  "mobileMenuOffcanvas": {
+    "tabMenu": "Menü",
+    "tabCategories": "Kategoriler",
+    "contactTitle": "İletişim",
+    "followUsTitle": "Bizi Takip Edin",
+    "allCategoryProducts": "Tüm {{categoryName}} Ürünleri"
+  },
+  "mobileMenu": {
+    "shopping": "Alışveriş",
+    "corporate": "Kurumsal",
+    "legal": "Yasal"
+  },
+  "footer": {
+    "softwareAndDesignBy": "Yazılım ve Tasarım :",
+    "discoverTitle": "Site Haritası",
+    "contactTitle": "Mağaza Bilgileri",
+    "quickLinksTitle": "Hızlı Bağlantılar",
+    "shopLinksTitle": "Mağaza",
+    "legalLinksTitle": "Yasal",
+    "locationLabel": "Konum:",
+    "phoneLabel": "Telefon:",
+    "emailLabel": "E-posta:"
+  },
+  "404Page": {
+    "title": "Hay Aksi! Sayfa Bulunamadı.",
+    "message": "Aradığınız sayfa kaldırılmış, adı değiştirilmiş veya geçici olarak kullanılamıyor olabilir.",
+    "buttonText": "Ana Sayfaya Git"
+  },
+  "comingSoonPage": {
+    "title": "Çok Yakında Yayındayız!",
+    "message": "Web sitemiz şu anda yapım aşamasındadır. Size yeni ve heyecan verici bir deneyim sunmak için çok çalışıyoruz. Lütfen daha sonra tekrar kontrol edin!"
+  },
+  "contactPage": {
+    "title": "Bize Ulaşın",
+    "infoTitle": "İletişim Bilgileri",
+    "addressLabel": "Adresimiz",
+    "phoneLabel": "Telefon",
+    "emailLabel": "E-posta",
+    "mapTitle": "Adresimiz"
+  },
+  "archiveList": {
+    "service": {
+      "title": "Hizmetlerimizi İnceleyin",
+      "buttonText": "Detayları Görüntüle"
+    },
+    "project": {
+      "title": "Projelerimizi Keşfedin",
+      "buttonText": "Detayları Görüntüle"
+    },
+    "post": {
+      "title": "Çalışmalarımızı Keşfedin",
+      "buttonText": "Devamını Oku"
+    },
+    "noItemsFound": "Gösterilecek öğe bulunamadı."
+  },
+  "postSidebar": {
+    "recentPosts": "Son Yazılar",
+    "otherProjects": "Diğer Projeler",
+    "otherServices": "Diğer Hizmetler"
+  },
+  "email": {
+    "passwordReset": {
+      "subject": "{{siteName}} Şifre Sıfırlama İsteği",
+      "heading": "Şifre Sıfırlama",
+      "message": "<p><strong>{{username}}</strong> kullanıcı adına sahip hesap için şifre sıfırlama talebi aldık.</p><p>Aşağıdaki bağlantıya tıklayarak şifrenizi sıfırlayabilirsiniz:</p><p><a href='{{resetUrl}}' style='background-color: #22c55e; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;'>Şifremi Sıfırla</a></p>",
+      "ignore": "Eğer bu isteği siz yapmadıysanız, bu e-postayı görmezden gelebilirsiniz. Hesabınızda herhangi bir değişiklik yapılmamıştır."
+    }
+  }
+}

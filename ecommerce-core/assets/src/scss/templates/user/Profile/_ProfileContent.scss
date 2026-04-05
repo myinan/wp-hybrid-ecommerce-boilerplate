@@ -1,0 +1,396 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components" as components;
+
+.profile-content {
+  min-width: 0; // Fix grid overflow
+
+  // Loading state container
+  &__loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+  }
+}
+
+// --- Shared Section Title ---
+.profile-section-title {
+  font-size: map-get($font-sizes, "2xl");
+  font-weight: map-get($font-weights, "bold");
+  margin-bottom: map-get($spacing, "6");
+  padding-bottom: map-get($spacing, "4");
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+}
+
+// --- Dashboard Home (Welcome Screen) ---
+.dashboard-welcome {
+  background-color: var(--color-surface-secondary);
+  padding: map-get($spacing, "8");
+  border-radius: map-get($border-radius, "lg");
+  border: 1px solid var(--color-border-light);
+
+  &__title {
+    margin-bottom: map-get($spacing, "2");
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+  }
+
+  &__intro {
+    line-height: map-get($line-heights, "normal");
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  // --- Action Cards Grid ---
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: map-get($spacing, "4");
+  }
+
+  &__action-card {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "4");
+    padding: map-get($spacing, "5");
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "md");
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+
+    &:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+      box-shadow: map-get($shadows, "md");
+
+      .dashboard-welcome__arrow {
+        color: var(--color-primary);
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  &__icon-wrapper {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-background-muted);
+    color: var(--color-primary);
+    @include flex-center;
+    font-size: map-get($font-sizes, "lg");
+  }
+
+  &__action-text {
+    flex-grow: 1;
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-primary);
+    line-height: 1.3;
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+    font-size: map-get($font-sizes, "sm");
+    transition: all 0.2s ease;
+  }
+}
+
+// --- Styles for the Address Tab Container ---
+.profile-addresses-tab {
+  &__nav {
+    display: flex;
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__tab-btn {
+    background: none;
+    border: none;
+    padding: map-get($spacing, "3") map-get($spacing, "4");
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+      color: var(--color-primary);
+    }
+
+    &.is-active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      font-weight: map-get($font-weights, "semibold");
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+      color: var(--color-text-muted);
+    }
+  }
+
+  // The toggle is now inside the billing form, but we can keep its
+  // specific styles here for clarity.
+  .ship-to-different-address-toggle {
+    margin-top: 0;
+    margin-bottom: 0; // Remove bottom margin when inside footer
+  }
+}
+
+// --- Address Forms ---
+.profile-address-form {
+  background-color: var(--color-surface-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "6");
+  margin-bottom: map-get($spacing, "8");
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "4");
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "6");
+    padding-bottom: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+  }
+
+  // Override standard checkout section titles to fit this context
+  .checkout-form__section-title {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    margin-top: map-get($spacing, "2");
+  }
+
+  // Ensure grid layouts from checkout components fallback gracefully
+  .checkout-form__grid {
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__footer {
+    margin-top: map-get($spacing, "6");
+    padding-top: map-get($spacing, "6");
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; // Allow wrapping on small screens
+    gap: map-get($spacing, "4");
+  }
+
+  &__submit-btn {
+    @include components.component-btn-primary; // Apply the primary button mixin
+    min-width: 150px;
+    margin-left: auto; // Push to the right
+
+    @include respond-down-to("sm") {
+      width: 100%;
+      order: 1; // Move button below checkbox on mobile
+    }
+  }
+}
+
+// --- ORDERS TAB STYLES ---
+
+.orders-tab {
+  &--empty {
+    .empty-state {
+      text-align: center;
+      padding: map-get($spacing, "8");
+      background-color: var(--color-surface-secondary);
+      border-radius: map-get($border-radius, "lg");
+      border: 1px solid var(--color-border-light);
+
+      &__icon {
+        font-size: map-get($font-sizes, "4xl");
+        color: var(--color-text-muted);
+        margin-bottom: map-get($spacing, "4");
+      }
+
+      &__text {
+        color: var(--color-text-secondary);
+        margin-bottom: map-get($spacing, "6");
+        font-size: map-get($font-sizes, "base");
+      }
+
+      .button {
+        @include components.component-btn-primary;
+      }
+    }
+  }
+
+  .orders-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+  }
+
+  .orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; // Ensure table doesn't squish on small screens (scrolls instead)
+
+    th,
+    td {
+      padding: map-get($spacing, "4");
+      text-align: left;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    th {
+      background-color: var(--color-surface-secondary);
+      font-weight: map-get($font-weights, "semibold");
+      color: var(--color-text-primary);
+      text-transform: uppercase;
+      font-size: map-get($font-sizes, "xs");
+      letter-spacing: 0.05em;
+    }
+
+    td {
+      font-size: map-get($font-sizes, "sm");
+      color: var(--color-text-secondary);
+    }
+
+    // --- Added Style for Clickable Rows ---
+    &__row--clickable {
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: var(--color-background-muted);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+        background-color: var(--color-background-muted);
+      }
+    }
+
+    .order-number {
+      font-weight: map-get($font-weights, "bold");
+      color: var(--color-text-primary);
+      transition: color 0.2s ease;
+
+      // Ensure link color changes on row hover too if desired
+      .orders-table__row--clickable:hover & {
+        color: var(--color-primary);
+      }
+    }
+
+    .item-count {
+      color: var(--color-text-muted);
+      font-size: map-get($font-sizes, "xs");
+      margin-left: map-get($spacing, "1");
+    }
+
+    .order-status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: map-get($border-radius, "full");
+      font-size: map-get($font-sizes, "xs");
+      font-weight: map-get($font-weights, "semibold");
+      text-transform: uppercase;
+
+      // Use same status classes as Order Page
+      &--completed {
+        background-color: color-mix(
+          in srgb,
+          var(--color-success) 10%,
+          transparent
+        );
+        color: var(--color-success);
+      }
+      &--processing {
+        background-color: color-mix(
+          in srgb,
+          var(--color-info) 10%,
+          transparent
+        );
+        color: var(--color-info);
+      }
+      &--on-hold {
+        background-color: color-mix(
+          in srgb,
+          var(--color-warning) 10%,
+          transparent
+        );
+        color: var(--color-warning);
+      }
+      &--pending {
+        background-color: var(--color-background-muted);
+        color: var(--color-text-secondary);
+      }
+      &--failed,
+      &--cancelled {
+        background-color: color-mix(
+          in srgb,
+          var(--color-danger) 10%,
+          transparent
+        );
+        color: var(--color-danger);
+      }
+    }
+  }
+
+  // Mobile Stacked View (Optional, if we want to avoid horizontal scroll)
+  @include respond-down-to("sm") {
+    .orders-table {
+      min-width: 0; // Allow shrinking
+      display: block;
+
+      thead {
+        display: none; // Hide header
+      }
+
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tr {
+        margin-bottom: map-get($spacing, "4");
+        border: 1px solid var(--color-border-light);
+        border-radius: map-get($border-radius, "md");
+        overflow: hidden;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        border-bottom: 1px solid var(--color-border-light);
+        padding: map-get($spacing, "3");
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &::before {
+          content: attr(data-label);
+          font-weight: map-get($font-weights, "semibold");
+          color: var(--color-text-primary);
+          text-align: left;
+          margin-right: map-get($spacing, "4");
+        }
+      }
+    }
+  }
+}

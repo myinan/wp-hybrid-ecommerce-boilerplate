@@ -1,0 +1,98 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+@use "../../../../../../common/components";
+
+.product-info-details {
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: map-get($spacing, "6");
+    gap: map-get($spacing, "3");
+
+    svg {
+      font-size: 1.25rem;
+    }
+  }
+
+  &__actions-main {
+    position: relative;
+  }
+
+  &__actions-warning {
+    font-size: map-get($font-sizes, "sm");
+    text-align: center;
+    margin-bottom: map-get($spacing, "2");
+    color: var(--color-danger);
+  }
+
+  &__purchase-actions {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: map-get($spacing, "3");
+
+    .quantity-control {
+      height: 44px;
+    }
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__notify-wrapper {
+    display: flex;
+    width: 100%;
+  }
+
+  // --- NEW: Notify Button Styling (Muted/Disabled Look) ---
+  &__notify-btn {
+    @include components.component-btn-primary(
+      $padding: 0 map-get($spacing, "6")
+    );
+    height: 44px;
+    flex-grow: 1;
+    width: 100%;
+    gap: map-get($spacing, "3");
+    font-size: map-get($font-sizes, "base");
+
+    // Override primary colors
+    background-color: var(--button-disabled-background);
+    border-color: var(--button-disabled-border);
+    color: var(--color-text-secondary);
+
+    &:hover {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-text-inverted);
+    }
+  }
+
+  // Primary "Add to Cart" button
+  &__add-to-cart-btn {
+    @include components.component-btn-primary(
+      $padding: 0 map-get($spacing, "6")
+    );
+    height: 44px;
+    flex-grow: 1;
+    gap: map-get($spacing, "2");
+  }
+
+  // Secondary "View Details" button
+  &__view-details-btn {
+    @include components.component-btn-secondary(
+      $padding: 0 map-get($spacing, "6")
+    );
+    height: 44px;
+    text-align: center;
+  }
+
+  // New button for external products
+  &__external-btn {
+    @include components.component-btn-primary(
+      $padding: 0 map-get($spacing, "6")
+    );
+    grid-column: 1 / -1;
+    height: 44px;
+    gap: map-get($spacing, "3");
+  }
+}

@@ -1,0 +1,833 @@
+{
+  "home": {
+    "featuredSlider": {
+      "onSale": "On Sale",
+      "featured": "Featured",
+      "newArrivals": "New Arrivals"
+    }
+  },
+  "cookieConsent": {
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject All",
+    "preferences": "Preferences",
+    "readMore": "Read More",
+    "preferencesTitle": "Cookie Preferences",
+    "preferencesDescription": "You can customize your cookie preferences below. Necessary cookies are always enabled to ensure the website functions correctly.",
+    "savePreferences": "Save Preferences",
+    "category": {
+      "necessary": "Necessary Cookies",
+      "necessaryDesc": "Required for core website functionality (Login, cart operations, security, etc.).",
+      "analytics": "Analytics Cookies",
+      "analyticsDesc": "Helps us understand how visitors interact with the site (Google Analytics).",
+      "marketing": "Marketing Cookies",
+      "marketingDesc": "Used to deliver personalized ads based on your interests and measure campaign performance (Meta Pixel)."
+    }
+  },
+  "mailingConsent": {
+    "checkboxLabel": "I want to receive news and exclusive offers via email."
+  },
+  "settingsPopup": {
+    "title": "Settings",
+    "cookiePreferences": "Cookie Preferences",
+    "languageLabel": "Language:",
+    "privacyLabel": "Cookies:",
+    "themeLabel": "Theme:"
+  },
+  "mobileBottomNav": {
+    "home": "Home",
+    "whatsapp": "WhatsApp",
+    "categories": "Categories",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "compare": "Compare",
+    "settings": "Settings"
+  },
+  "stockNotification": {
+    "modalTitle": "Notify Me When In Stock",
+    "info": "Enter your email address to receive a notification when {{productName}} is back in stock. The email address you provide is going to be used only for this notification.",
+    "submitButton": "Notify Me"
+  },
+  "toaster": {
+    "dismissLabel": "Dismiss"
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "shop": "Shop",
+    "cart": "Cart",
+    "checkout": "Checkout"
+  },
+  "feedback": {
+    "default": {
+      "loading": "Loading...",
+      "success": "Operation successful!",
+      "error": "An error occurred. Please try again."
+    },
+    "cart": {
+      "gift": "Gift!",
+      "clearError": "Could not clear cart items.",
+      "product": {
+        "addToCartLoading": "Adding to cart...",
+        "addToCartSuccess": "Added to cart!",
+        "addToCartError": "Failed to add product to cart. Please try again.",
+        "soldIndividuallyError": "You cannot add another copy of this item to your cart.",
+        "removeFromCartLoading": "Removing from cart...",
+        "removeFromCartSuccess": "Removed from cart!",
+        "removeFromCartError": "Failed to remove product from cart. Please try again.",
+        "updateQuantityError": "Failed to update quantity. Please try again."
+      },
+      "coupon": {
+        "applyLoading": "Applying coupon...",
+        "applySuccess": "Coupon applied successfully!",
+        "applyError": "Failed to apply coupon. Please try again.",
+        "removeLoading": "Removing coupon...",
+        "removeSuccess": "Coupon removed!",
+        "removeError": "Failed to remove coupon. Please try again."
+      },
+      "shippingRate": {
+        "selectShippingRateError": "Failed to apply shipping rate. Please try again."
+      },
+      "customer": {
+        "updateCustomerError": "Failed to update. Please try again.",
+        "tcknInvalidBackend": "TC Identity Number must be 11 digits.",
+        "vknInvalidBackend": "Tax ID Number must be 10 digits.",
+        "invalidPostcodeBackend": "The postcode is not valid for this address.",
+        "invalidEmailBackend": "The email address is invalid.",
+        "invalidStateBackend": "The selected state is invalid for this country.",
+        "missingFieldBackend": "Please fill in all required fields."
+      }
+    },
+    "wishlist": {
+      "loading": "Updating wishlist...",
+      "addedSuccess": "Added to wishlist!",
+      "removedSuccess": "Removed from wishlist",
+      "toggleError": "Failed to update wishlist. Please try again."
+    },
+    "savedForLater": {
+      "loading": "Updating saved items...",
+      "addedSuccess": "Item saved for later!",
+      "removedSuccess": "Item removed from saved list.",
+      "removing": "Removing item...",
+      "removeError": "Failed to remove item.",
+      "error": "An error occurred while saving item."
+    },
+    "compare": {
+      "loading": "Updating compare list...",
+      "addedSuccess": "Added to compare list!",
+      "removedSuccess": "Removed from compare list",
+      "limitError": "You can compare up to 5 products.",
+      "error": "Could not update compare list."
+    },
+    "checkout": {
+      "processing": "Processing your order...",
+      "success": "Order placed successfully!",
+      "error": "There was an error processing your order.",
+      "updateNoteError": "Could not save order note.",
+      "paymentMethodUpdateError": "Could not update payment method. Please try again."
+    },
+    "user": {
+      "auth": {
+        "invalidUsername": "Unknown username. Check again or try your email address.",
+        "incorrectPassword": "The password you entered is incorrect.",
+        "invalidCredentials": "Invalid username or password.",
+        "tooManyAttempts": "Too many failed login attempts. Please try again in a few minutes.",
+        "invalidEmail": "Unknown email address.",
+        "emailExists": "An account is already registered with your email address.",
+        "usernameExists": "This username is already taken.",
+        "invalidEmailFormat": "Please provide a valid email address.",
+        "missingPassword": "Password is required."
+      },
+      "login": {
+        "loading": "Logging in...",
+        "success": "Login successful! Redirecting...",
+        "error": "Invalid username or password."
+      },
+      "register": {
+        "loading": "Creating account...",
+        "success": "Account created! Redirecting...",
+        "error": "Registration failed. Please try again."
+      },
+      "updateProfile": {
+        "loading": "Saving changes...",
+        "success": "Account details changed successfully.",
+        "error": "Failed to update details. Please try again.",
+        "incorrectPassword": "The current password you entered is incorrect.",
+        "emailExists": "This email address is already in use by another account.",
+        "passwordLoading": "Changing password...",
+        "passwordSuccess": "Password changed! You will be logged out."
+      },
+      "forgotPassword": {
+        "loading": "Sending password reset link...",
+        "success": "If an account exists, a reset link has been sent.",
+        "error": "Could not send reset link. Please try again."
+      },
+      "resetPassword": {
+        "loading": "Resetting password...",
+        "success": "Password reset successfully! You can now log in.",
+        "error": "Could not reset password. Please try again.",
+        "expiredKey": "This password reset link has expired. Please request a new one.",
+        "invalidKey": "This password reset link is invalid. Please request a new one.",
+        "missingParams": "Missing required parameters."
+      }
+    }
+  },
+  "delivery": {
+    "estimateLabel": "Estimated Delivery",
+    "businessDays": "Business Days",
+    "disclaimer": "Final dates are calculated at checkout."
+  },
+  "returnPolicy": {
+    "label": "Return Policy"
+  },
+  "productsArchive": {
+    "toolbar": {
+      "resultsText": "Showing {{startItem}}–{{endItem}} of {{totalProducts}} results",
+      "noResultsText": "No products found",
+      "sortByLabel": "Shop order",
+      "sortOptions": {
+        "menu_order": "Default sorting",
+        "popularity": "Sort by popularity",
+        "date": "Sort by latest",
+        "price-asc": "Sort by price: low to high",
+        "price-desc": "Sort by price: high to low"
+      },
+      "viewAsGrid": "View as grid",
+      "viewAsList": "View as list",
+      "perPageLabel": "Show {{count}} products per page"
+    },
+    "activeFilters": {
+      "removeSearchLabel": "Remove search filter for \"{{searchTerm}}\"",
+      "removeInStockLabel": "Remove 'in stock' filter",
+      "removeOnSaleLabel": "Remove 'on sale' filter",
+      "removePriceLabel": "Remove price filter",
+      "removeCategoryLabel": "Remove category filter for \"{{categoryName}}\"",
+      "removeBrandLabel": "Remove brand filter for \"{{brandName}}\"",
+      "removeTagLabel": "Remove tag filter for \"{{tagName}}\"",
+      "removeAttributeLabel": "Remove filter for {{attributeName}}: {{termName}}"
+    },
+    "grid": {
+      "errorText": "Error loading products. Please try refreshing the page.",
+      "noResultsText": "No products found matching your criteria."
+    },
+    "pagination": {
+      "navLabel": "Products pagination",
+      "prevLabel": "Go to previous page",
+      "nextLabel": "Go to next page",
+      "pageLabel": "Go to page {{pageNumber}}",
+      "currentPageLabel": "Current page, page {{pageNumber}}"
+    },
+    "sidebar": {
+      "filtersTitle": "Filters",
+      "clearAll": "Clear All",
+      "searchTitle": "Search Products",
+      "searchPlaceholder": "Search Products...",
+      "searchButtonLabel": "Search",
+      "priceTitle": "Filter by Price",
+      "priceLabel": "Price",
+      "resetLabel": "Reset",
+      "inStockTitle": "In Stock",
+      "inStockLabel": "Show only products in stock",
+      "onSaleTitle": "Sale Items",
+      "onSaleLabel": "Show only products on sale",
+      "categoryTitle": "Product Categories",
+      "categoryError": "Error loading categories.",
+      "noCategoriesFound": "No categories found.",
+      "allCategories": "ALL CATEGORIES",
+      "allInParent": "All",
+      "tagTitle": "Product Tags",
+      "tagError": "Error loading tags.",
+      "noTagsFound": "No tags found.",
+      "allTags": "All Tags",
+      "brandTitle": "Brands",
+      "brandError": "Error loading brands.",
+      "noBrandsFound": "No brands found.",
+      "attributeTitle": "Product Attributes",
+      "attributeError": "Error loading attributes."
+    }
+  },
+  "productSingle": {
+    "breadcrumbs": {
+      "home": "Home",
+      "shop": "Shop"
+    },
+    "productSingleInfo": {
+      "errorLoadingProductTitle": "Error Loading Product",
+      "errorLoadingProduct": "There was a problem loading the product details. Please try again.",
+      "noProductFoundTitle": "Product Not Found",
+      "noProductFound": "We couldn't find the product you're looking for."
+    },
+    "tabs": {
+      "description": "Description",
+      "additionalInfo": "Additional Information",
+      "deliveryReturns": "Delivery & Returns",
+      "weight": "Weight",
+      "dimensions": "Dimensions"
+    }
+  },
+  "searchOffcanvas": {
+    "title": "Search",
+    "placeholder": "Search for products...",
+    "startTyping": "Start typing to search (at least 3 characters).",
+    "noResults": "No products found for '{{term}}'.",
+    "error": "An error occurred while searching. Please try again.",
+    "viewAllResults": "View all results"
+  },
+  "productCard": {
+    "outOfStockBadge": "Sold Out",
+    "lowStockBadge": "Only {{count}} left!",
+    "buyXPayYBadge": "Buy {{buy}} Pay {{pay}}!",
+    "viewProduct": "Details",
+    "viewProductTitle": "View Details",
+    "notifyMe": "Notify Me",
+    "notifyMeTitle": "Subscribe to alerts",
+    "removeFromWishlistTitle": "Remove from Wishlist",
+    "addToWishlistTitle": "Add to Wishlist",
+    "addToCart": "Add to Cart",
+    "addToCartTitle": "Add to Cart",
+    "addingToCart": "Adding...",
+    "quickViewTitle": "Quick View",
+    "goToExternalProductLink": "Buy Product",
+    "selectOptions": "Select Options",
+    "selectOptionsTitle": "Select product options",
+    "unavailable": "Unavailable",
+    "outOfStock": "Sold Out",
+    "backorder": "Add"
+  },
+  "relatedProducts": {
+    "title": "Related Products",
+    "upsellsTitle": "You May Also Like",
+    "crossSellsTitle": "Customers Also Bought"
+  },
+  "productModal": {
+    "errorLoadingProductTitle": "Error",
+    "errorLoadingProduct": "Could not load product details.",
+    "productNotFoundTitle": "Not Found",
+    "productNotFound": "Product not found."
+  },
+  "productInfoGallery": {
+    "enlargeImage": "Enlarge image"
+  },
+  "productInfoDetails": {
+    "viewFullDetails": "View Full Details",
+    "notifyMe": "Notify Me",
+    "addToCartLong": "Add to Cart",
+    "addToCartShort": "Add",
+    "addingToCart": "Adding...",
+    "buyProduct": "Buy Product",
+    "unavailable": "Unavailable",
+    "outOfStock": "Out of Stock",
+    "inStock": "In Stock",
+    "backorder": "Add to Cart",
+    "selectAttributesMessage": "Please select product options to continue.",
+    "invalidCombinationMessage": "The selected combination is not available.",
+    "unavailableMessage": "This product is currently unavailable.",
+    "categories": "Categories",
+    "tags": "Tags",
+    "brands": "Brands",
+    "selectOptionsLong": "Select Options",
+    "selectOptionsShort": "Options",
+    "viewProduct": "View Product",
+    "quantityLabel": "Quantity for {{productName}}",
+    "groupedError": "Error loading products in this set.",
+    "groupedTitle": "Products in this Set",
+    "promoDisclaimer": "This product is part of the <strong>Buy {{buy}} Pay {{pay}}</strong> campaign. The discount will be automatically applied to the cheapest eligible item in your cart."
+  },
+  "cartPage": {
+    "title": "Cart",
+    "error": "Error loading cart.",
+    "emptyTitle": "Your Cart is Currently Empty",
+    "emptyMessage": "Before proceeding to checkout, you must add some products to your shopping cart.",
+    "continueShopping": "Continue Shopping",
+    "returnToShop": "Return to Shop",
+    "cartPageList": {
+      "product": "Product",
+      "price": "Unit Price",
+      "quantity": "Quantity",
+      "lineTotal": "Line Total"
+    }
+  },
+  "cartOffcanvas": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "error": "Error loading cart.",
+    "subtotal": "Subtotal",
+    "viewCart": "View Cart",
+    "checkout": "Checkout",
+    "removeItem": "Remove this item",
+    "item": {
+      "price": "Unit Price",
+      "qty": "Qty",
+      "total": "Total"
+    },
+    "showDetails": "Show Details",
+    "hideDetails": "Hide Details",
+    "useCoupon": "Use Coupon",
+    "applyCouponTitle": "Apply Coupon",
+    "calculateShipping": "Calculate Shipping"
+  },
+  "cartItemActions": {
+    "removeItem": "Remove from cart",
+    "moveToWishlist": "Move to Wishlist",
+    "saveForLater": "Move Out of Cart",
+    "compare": "Compare",
+    "removeFromCompare": "Remove from Compare",
+    "removing": "Removing...",
+    "moving": "Moving...",
+    "saving": "Saving..."
+  },
+  "freeShippingProgressBar": {
+    "message": "Add {{amount}} more to your cart to get free shipping!",
+    "successMessage": "You've got free shipping!"
+  },
+  "cartShippingCalculator": {
+    "title": "Shipping Options",
+    "noRates": "No shipping options were found for your address.",
+    "shippingTo": "Shipping to ",
+    "changeStateLabel": "Change State/Province",
+    "cancelButton": "Cancel",
+    "changeButton": "Change",
+    "tooltipLabel": "More information about shipping address",
+    "tooltipText": "Select a shipping address to see a more accurate cart total. You can enter detailed address information at the checkout stage."
+  },
+  "cartApplyCouponForm": {
+    "title": "Have a Coupon?",
+    "placeholder": "Coupon code",
+    "applyButton": "Apply Coupon",
+    "applyingButton": "Applying..."
+  },
+  "cartTotals": {
+    "title": "Cart Totals",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "freeShipping": "Free Shipping!",
+    "localPickup": "Local Pickup",
+    "noShippingOptions": "No shipping options available.",
+    "fees": "Fees",
+    "tax": "Tax",
+    "total": "Total",
+    "checkout": "Proceed to Checkout",
+    "appliedCoupons": {
+      "removeLabel": "Remove coupon {{code}}"
+    }
+  },
+  "wishlistPage": {
+    "title": "Wishlist",
+    "emptyTitle": "Your Wishlist is Empty",
+    "emptyMessage": "To add products to your wishlist, click the heart icon on the product details page.",
+    "continueShopping": "Continue Shopping",
+    "errorLoadingWishlist": "An error occurred while loading your wishlist. Please try again.",
+    "wishlistTable": {
+      "product": "Product",
+      "price": "Price",
+      "stockStatus": "Stock Status",
+      "addToCart": "Add to Cart",
+      "remove": "Remove"
+    },
+    "wishlistPageItem": {
+      "outOfStock": "Sold Out",
+      "inStock": "In Stock"
+    }
+  },
+  "wishlistOffcanvas": {
+    "panelTitle": "Wishlist",
+    "empty": "Your wishlist is empty.",
+    "error": "Error loading wishlist.",
+    "viewWishlist": "View Wishlist",
+    "wishlistPanelItem": {
+      "outOfStock": "Sold Out",
+      "inStock": "In Stock"
+    }
+  },
+  "wishlistToggleButton": {
+    "addToWishlistTitle": "Add to Wishlist",
+    "removeFromWishlistTitle": "Remove from Wishlist"
+  },
+  "savedForLater": {
+    "title": "Items You Saved for Later",
+    "moveToCart": "Add Back to Cart",
+    "remove": "Remove"
+  },
+  "featuredContent": {
+    "productsTitle": "Featured Products",
+    "categoriesTitle": "Popular Categories",
+    "tagsTitle": "Trending Tags"
+  },
+  "comparePage": {
+    "title": "Compare Products",
+    "emptyTitle": "Compare List is Empty",
+    "emptyMessage": "Add products to compare them side-by-side.",
+    "returnToShop": "Return to Shop",
+    "error": "Error loading comparison data.",
+    "removeLabel": "Remove from compare",
+    "rows": {
+      "price": "Price",
+      "availability": "Availability",
+      "description": "Description"
+    }
+  },
+  "compareToggleButton": {
+    "addToCompareTitle": "Add to Compare",
+    "removeFromCompareTitle": "Remove from Compare"
+  },
+  "checkoutPage": {
+    "title": "Checkout",
+    "errorLoading": "Error loading checkout data. Please try again.",
+    "retry": "Retry",
+    "emptyCart": "Your cart is empty. Please add items to proceed to checkout.",
+    "backToShop": "Return to Shop"
+  },
+  "billingStep": {
+    "stepTitle": "1. Billing Details"
+  },
+  "shippingStep": {
+    "stepTitle": "2. Shipping Details"
+  },
+  "paymentStep": {
+    "stepTitle": "Payment",
+    "customerNoteLabel": "Note to Seller (Optional)",
+    "customerNotePlaceholder": "Notes about your order, e.g. special instructions for delivery."
+  },
+  "checkoutProgress": {
+    "billing": "Billing",
+    "shipping": "Shipping",
+    "payment": "Payment"
+  },
+  "checkoutApplyCouponForm": {
+    "clickToEnter": "Click here to enter your code"
+  },
+  "checkoutForm": {
+    "customerType": {
+      "individual": "Individual",
+      "corporate": "Corporate"
+    },
+    "sections": {
+      "personalInfo": "Personal Information",
+      "addressInfo": "Address Details",
+      "contactInfo": "Contact Information"
+    },
+    "fields": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "authorizedFirstName": "Authorized Person Name",
+      "authorizedLastName": "Authorized Person Surname",
+      "recipientFirstName": "Recipient Name",
+      "recipientLastName": "Recipient Surname",
+      "company": "Company (Optional)",
+      "companyTitle": "Company Title",
+      "address1": "Street Address",
+      "address2": "Address Line 2 (Optional)",
+      "city": "Town / City",
+      "district": "District",
+      "state": "State / Province",
+      "country": "Country",
+      "postcode": "Postcode / ZIP",
+      "postcodeOptional": "Postcode / ZIP (Optional)",
+      "email": "Email Address",
+      "phone": "Phone",
+      "useSameAddress": "Use billing info for shipping.",
+      "tckn": "TC Identity Number (Optional)",
+      "vkn": "Tax ID Number"
+    },
+    "placeholders": {
+      "tckn": "Turkish Identity Number",
+      "address1": "Street, building, apartment number etc.",
+      "address2": "Directions, building code, etc.",
+      "state": "State / Province",
+      "selectCountry": "Select Country",
+      "selectDistrict": "Select District",
+      "selectState": "Select State"
+    },
+    "messages": {
+      "selectStateFirst": "Please select a state first",
+      "noOptions": "No options",
+      "billingInvalid": "Billing address details are incomplete. Please go back and check them."
+    },
+    "actions": {
+      "processing": "Processing...",
+      "continue": "Continue",
+      "previous": "Previous",
+      "pay": "Make Payment",
+      "placeOrder": "Place Order"
+    }
+  },
+  "pluxee": {
+    "warningText": "To pay with your Pluxee card, you must generate a mobile payment code by clicking the \"Pay\" button in the Pluxee Mobile app!",
+    "gsmLabel": "Enter the phone number registered in your Pluxee mobile app:",
+    "otpLabel": "Enter the payment code you received from the Pluxee mobile app:"
+  },
+  "validation": {
+    "firstNameRequired": "First name is required",
+    "lastNameRequired": "Last name is required",
+    "addressRequired": "Address details are required",
+    "districtRequired": "District is required",
+    "cityRequired": "City is required",
+    "postcodeRequired": "Postcode is required",
+    "countryRequired": "Country is required",
+    "phoneRequired": "Phone number is required",
+    "emailInvalid": "Invalid email address",
+    "companyRequired": "Company title is required",
+    "tcknInvalid": "TCKN must be 11 digits",
+    "vknInvalid": "VKN must be 10 digits",
+    "required": "This field is required"
+  },
+  "orderReview": {
+    "shippingAddress": "Shipping Address",
+    "billingAddress": "Billing Address",
+    "itemsTitle": "Order Summary",
+    "editButton": "Edit",
+    "shippingMethod": "Shipping Method",
+    "showMore": "{{count}} more items",
+    "showLess": "Show less"
+  },
+  "paymentOptions": {
+    "noPaymentMethods": "No payment methods available."
+  },
+  "legalAgreements": {
+    "preliminaryForm": "Preliminary Information Form",
+    "salesAgreement": "Distance Sales Agreement",
+    "modalTitle": "Sales Agreements",
+    "checkboxText": "I have read and agree to the Preliminary Information Form and Distance Sales Agreement.",
+    "errorRequired": "Please accept the agreements to continue.",
+    "generatedContent": {
+      "customerType": "Customer Type",
+      "individual": "Individual",
+      "corporate": "Corporate",
+      "companyTitle": "Company Title",
+      "tckn": "TC Identity No",
+      "vkn": "Tax ID No",
+      "notSpecified": "Not Specified",
+      "authorized": "Authorized",
+      "orderNumberPlaceholder": "(Generating...)",
+      "table": {
+        "product": "Product",
+        "quantity": "Qty",
+        "total": "Total",
+        "subtotal": "Subtotal",
+        "discount": "Discount",
+        "shipping": "Shipping",
+        "fees": "Fees",
+        "tax": "Tax",
+        "grandTotal": "GRAND TOTAL",
+        "freeShipping": "Free Shipping",
+        "localPickup": "Local Pickup"
+      }
+    }
+  },
+  "placeOrderButton": {
+    "secureCheckout": "Secure Checkout"
+  },
+  "orderPage": {
+    "agreementsSnapshotNotice": "These are the permanent copies of the agreements accepted at the time of order.",
+    "errorInvalidEmail": "The email address provided does not match the order.",
+    "errorAccessDenied": "Access denied. Please retry.",
+    "errorTitle": "Could Not Find Order",
+    "errorMessage": "We couldn't retrieve your order details. Please check that you entered the correct billing email address.",
+    "tryDifferentEmail": "Try a different email",
+    "verifyTitle": "Verify Your Order",
+    "verifyMessage": "Please enter the billing email address used for this order to view details.",
+    "verifyButton": "View Order",
+    "successTitle": "Thank You! Your Order is Confirmed.",
+    "failedTitle": "Order Unsuccessful",
+    "successMessage": "You will receive an email confirmation with your order details shortly.",
+    "statusLabel": "Order Status",
+    "detailsTitle": "Order Details",
+    "customerNoteTitle": "Order Note",
+    "status": {
+      "pending": "Pending Payment",
+      "processing": "Processing",
+      "on-hold": "On Hold",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded",
+      "failed": "Failed",
+      "checkout-draft": "Draft"
+    },
+    "messages": {
+      "failed": "Payment failed. Please try again or contact support.",
+      "cancelled": "This order has been cancelled.",
+      "refunded": "This order has been fully refunded.",
+      "history": {
+        "completed": "This order has been completed and has been shipped.",
+        "processing": "We are currently preparing your order.",
+        "onHold": "We are waiting for payment confirmation.",
+        "pending": "Payment is pending.",
+        "default": "Order details are listed below."
+      },
+      "checkout": {
+        "onHold": "Your order is on hold. We will process it once payment is confirmed.",
+        "pending": "Your order is pending payment."
+      }
+    },
+    "bacsDetails": {
+      "title": "Our Bank Accounts",
+      "bankName": "Bank Name",
+      "accountName": "Account Name:",
+      "iban": "IBAN:",
+      "accountNumber": "Account Number:",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "copySuccess": "{{fieldName}} copied!",
+      "copyError": "Failed to copy {{fieldName}}."
+    },
+    "summary": {
+      "orderNumber": "Order Number",
+      "date": "Date",
+      "email": "Email",
+      "paymentMethod": "Payment Method",
+      "total": "Total"
+    },
+    "print": "Print",
+    "copyUrl": "Copy URL",
+    "copied": "Copied!",
+    "copyUrlError": "Could not copy URL. Please try again manually.",
+    "returnToShop": "Return to Shop"
+  },
+  "user": {
+    "auth": {
+      "agreementLinkText": "I have read and agree to the Membership Agreement.",
+      "loginTab": "Login",
+      "registerTab": "Register",
+      "usernameLabel": "Username or Email",
+      "passwordLabel": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot Password?",
+      "loginButton": "Log In",
+      "loginButtonLoading": "Logging in...",
+      "loggingOut": "Logging out...",
+      "emailLabel": "Email Address *",
+      "usernameOptionalLabel": "Username (Optional)",
+      "passwordRequiredLabel": "Password *",
+      "registerButton": "Register",
+      "registerButtonLoading": "Creating...",
+      "backToLogin": "Back to Login"
+    },
+    "dashboard": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "orders": "Orders",
+        "addresses": "Addresses",
+        "accountDetails": "Account Details",
+        "logout": "Logout"
+      },
+      "welcome": {
+        "greeting": "Hello, {{name}}",
+        "introStart": "From your account dashboard you can: ",
+        "introLinkText": "Edit your password and account details",
+        "manageAddresses": "Manage your shipping and billing addresses",
+        "viewOrders": "View your recent orders",
+        "introEnd": "."
+      }
+    },
+    "orders": {
+      "title": "Order History",
+      "noOrders": "You haven't placed any orders yet.",
+      "shopNow": "Start Shopping",
+      "itemCount": "for {{count}} items",
+      "table": {
+        "order": "Order",
+        "date": "Date",
+        "status": "Status",
+        "total": "Total"
+      }
+    },
+    "accountDetails": {
+      "title": "Account Details",
+      "displayName": "Display Name",
+      "displayNameNotice": "This will be how your name will be displayed in the account section and in reviews.",
+      "passwordChange": "Password Change",
+      "currentPassword": "Current Password (leave blank to leave unchanged)",
+      "newPassword": "New Password (leave blank to leave unchanged)",
+      "confirmPassword": "Confirm New Password",
+      "saveChanges": "Save Changes",
+      "saving": "Saving...",
+      "success": "Account details changed successfully."
+    },
+    "addresses": {
+      "billingTitle": "Billing Address",
+      "shippingTitle": "Shipping Address",
+      "useBillingForShipping": "Use this address for shipping.",
+      "billingSaveSuccess": "Billing address saved successfully.",
+      "shippingSaveSuccess": "Shipping address saved successfully.",
+      "saving": "Saving address...",
+      "saveError": "Failed to save address. Please try again."
+    },
+    "validation": {
+      "agreementRequired": "You must agree to the membership terms to create an account.",
+      "usernameRequired": "Username is required",
+      "passwordRequired": "Password is required",
+      "displayNameRequired": "Display name is required",
+      "currentPasswordRequired": "Current password is required to set a new one",
+      "newPasswordRequired": "New password is required",
+      "passwordsDoNotMatch": "The new passwords do not match",
+      "weakPassword": "Password must be at least 8 characters long and include at least one uppercase letter and one number."
+    },
+    "passwordRequirements": {
+      "title": "Password must contain:",
+      "minLength": "At least 8 characters",
+      "uppercase": "At least one uppercase letter",
+      "number": "At least one number"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "description": "Enter your email address and we'll send you a link to reset your password.",
+      "sending": "Sending...",
+      "submit": "Reset Password",
+      "checkEmailTitle": "Check your email",
+      "checkEmailMessage": "We have sent a password reset link to your email address."
+    },
+    "resetPassword": {
+      "title": "Set New Password",
+      "loading": "Resetting password...",
+      "successTitle": "Password Reset!",
+      "successMessage": "Your password has been updated successfully.",
+      "submit": "Save Password",
+      "processing": "Processing...",
+      "invalidLink": "Invalid or missing reset link."
+    }
+  },
+  "contactForm": {
+    "title": "Send Us a Message",
+    "name": "Name Surname",
+    "email": "E-mail Address",
+    "subject": "Subject (Optional)",
+    "message": "Your Message",
+    "submit": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully. We will get back to you soon.",
+    "error": "Failed to send message. Please try again."
+  },
+  "franchiseForm": {
+    "title": "Franchise Application Form",
+    "name": "Name",
+    "surname": "Surname",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "city": "Franchise City",
+    "district": "Franchise District",
+    "message": "Message / Notes (Optional)",
+    "submit": "Submit Application",
+    "sending": "Sending Application...",
+    "successMessage": "Thank you for your interest. We will evaluate your application and contact you shortly.",
+    "error": "Failed to submit application. Please check your inputs and try again."
+  },
+  "catalogueForm": {
+    "title": "Request Our Digital Catalogue",
+    "subTitle": "Catalogue Request",
+    "name": "Name",
+    "surname": "Surname",
+    "email": "Email",
+    "phone": "Phone",
+    "company": "Company Name (Optional)",
+    "occupation": "Occupation (Optional)",
+    "submit": "Request Catalogue",
+    "sending": "Sending...",
+    "successTitle": "Thank you!",
+    "successMessage": "Our catalogue will be sent to your email address.",
+    "errorGeneric": "Please check your information.",
+    "error": "An error occurred while processing your request."
+  },
+  "firstPurchase": {
+      "loginLink": "Login / Register",
+      "successMessage": "Congrats! Your %{{percentage}} first purchase discount has been automatically applied to your cart."
+    }
+}

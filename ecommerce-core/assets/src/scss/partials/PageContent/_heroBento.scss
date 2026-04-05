@@ -1,0 +1,233 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.hero-bento {
+  padding: map-get($spacing, "8") 0;
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-extralarge");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "4");
+  }
+
+  &__grid {
+    display: grid;
+    gap: map-get($spacing, "4");
+    height: 600px;
+
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    grid-template-areas:
+      "swiper swiper image1 image2"
+      "swiper swiper image1 image3";
+
+    @include respond-down-to("lg") {
+      height: auto;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      grid-template-areas:
+        "swiper swiper"
+        "image1 image1"
+        "image2 image3";
+    }
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "swiper"
+        "image1"
+        "image2"
+        "image3";
+    }
+  }
+
+  // --- Areas ---
+  &__swiper-area {
+    grid-area: swiper;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    position: relative;
+    min-height: 300px;
+
+    // For the slider, we need to apply hover logic to individual slides
+    .hero-bento__slide {
+      @include image-hover-scale-ripple(
+        ".hero-bento__image",
+        ".hero-bento__media"
+      );
+    }
+  }
+
+  &__banner {
+    position: relative;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+
+    &--middle {
+      grid-area: image1;
+    }
+    &--top-right {
+      grid-area: image2;
+    }
+    &--bottom-right {
+      grid-area: image3;
+    }
+
+    // Use the mixin.
+    // 1st arg: Image selector to scale
+    // 2nd arg: Wrapper selector to contain the ripple (overflow hidden is applied by mixin)
+    @include image-hover-scale-ripple(
+      ".hero-bento__image",
+      ".hero-bento__media"
+    );
+  }
+
+  // --- New Media Wrapper ---
+  // This sits at z-index 0
+  &__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Mixin handles overflow: hidden and relative positioning
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    // Mixin handles transition
+  }
+
+  // --- Unified Overlay ---
+  // Sits at z-index 1 (above media/ripple)
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.4) 60%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  // --- Content ---
+  // Sits at z-index 2 (above overlay)
+  &__content {
+    position: absolute;
+    top: map-get($spacing, "8");
+    left: map-get($spacing, "8");
+    right: map-get($spacing, "8");
+    bottom: map-get($spacing, "8");
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: #ffffff;
+
+    &--top {
+      justify-content: flex-start;
+    }
+
+    &--bottom {
+      justify-content: flex-end;
+    }
+  }
+
+  // --- Typography ---
+  &__subtitle {
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "bold");
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: map-get($spacing, "2");
+    opacity: 0.9;
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: 1.1;
+    margin-bottom: map-get($spacing, "4");
+    max-width: 12ch;
+    color: inherit;
+
+    &--sm {
+      font-size: map-get($font-sizes, "2xl");
+    }
+    &--xs {
+      font-size: map-get($font-sizes, "xl");
+      margin-bottom: map-get($spacing, "2");
+    }
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__desc {
+    font-size: map-get($font-sizes, "sm");
+    margin-bottom: map-get($spacing, "6");
+    opacity: 0.9;
+    max-width: 30ch;
+  }
+
+  &__price {
+    font-weight: map-get($font-weights, "bold");
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-warning);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  &__button {
+    @include components.component-btn-pill(
+      $padding: map-get($spacing, "2") map-get($spacing, "6")
+    );
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    font-size: map-get($font-sizes, "sm");
+
+    &:hover:not(:disabled) {
+      color: #ffffff;
+    }
+
+    &--sm {
+      margin-top: map-get($spacing, "4");
+    }
+  }
+
+  // --- Swiper Specifics ---
+  &__swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__slide {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: #ffffff;
+    opacity: 0.5;
+    &-active {
+      opacity: 1;
+      background-color: #ffffff;
+    }
+  }
+}

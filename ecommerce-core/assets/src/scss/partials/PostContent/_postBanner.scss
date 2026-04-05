@@ -1,0 +1,99 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-banner {
+  position: relative;
+  padding: map-get($spacing, "16") map-get($spacing, "6");
+  background-size: cover;
+  background-position: center;
+  color: var(--color-text-inverted);
+  text-align: center;
+  font-family: var(--font-family-primary);
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "12") map-get($spacing, "4");
+    min-height: 250px;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Updated: Use OKLCH relative colors to create a 70% transparent tint of the primary brand color
+    background-color: oklch(from var(--color-primary) l c h / 0.7);
+    z-index: 1;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0 0 map-get($spacing, "4") 0;
+    line-height: map-get($line-heights, "tight");
+    // Updated: Use OKLCH for a subtle 20% opaque black shadow
+    text-shadow: 1px 1px 3px oklch(0% 0 0 / 0.2);
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  &__breadcrumbs {
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: map-get($font-sizes, "sm");
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &:not(:last-child)::after {
+        content: "/";
+        margin: 0 map-get($spacing, "3");
+        opacity: 0.7;
+      }
+    }
+
+    a,
+    span {
+      color: var(--color-text-inverted);
+      text-decoration: none;
+    }
+
+    a {
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+      &:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+    }
+
+    span[aria-current="page"] {
+      font-weight: map-get($font-weights, "medium");
+    }
+
+    .fa-home {
+      margin-right: map-get($spacing, "2");
+    }
+  }
+}

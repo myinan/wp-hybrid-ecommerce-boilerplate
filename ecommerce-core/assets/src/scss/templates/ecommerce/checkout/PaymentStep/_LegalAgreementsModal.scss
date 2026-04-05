@@ -1,0 +1,48 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.legal-agreements-modal {
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  &__tab {
+    flex: 1;
+    padding: map-get($spacing, "3");
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &.is-active {
+      color: var(--color-primary);
+      border-bottom-color: var(--color-primary);
+      font-weight: map-get($font-weights, "semibold");
+    }
+  }
+
+  &__content {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: map-get($spacing, "2");
+
+    // Correctly include the mixin from the components namespace
+    @include components.custom-scrollbar;
+
+    // Ensure tables in the agreement handle responsive width
+    table {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+}

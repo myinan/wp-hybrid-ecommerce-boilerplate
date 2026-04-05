@@ -1,0 +1,56 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.user-actions {
+  display: flex;
+  align-items: center;
+  gap: map-get(
+    $spacing,
+    "4"
+  ); // Defines the gap between its own children (links, separators)
+
+  &__separator {
+    width: 1px;
+    height: 20px;
+    background-color: var(--color-border);
+  }
+
+  &__link {
+    // Generic styles for both <a> and <button> elements
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-size: map-get($font-sizes, "2xl");
+    color: var(--color-text-primary);
+    position: relative;
+    text-decoration: none;
+    display: inline-block;
+
+    &:hover {
+      color: var(--color-primary-interactive);
+    }
+  }
+
+  // Styling for badge containers
+  &__cart,
+  &__wishlist,
+  &__compare {
+    .cart-badge,
+    .wishlist-badge,
+    .compare-badge {
+      position: absolute;
+      top: -1px;
+      right: -7px;
+      background-color: var(--color-danger);
+      color: var(--color-on-danger);
+      font-size: 10px;
+      font-weight: map-get($font-weights, "bold");
+      border-radius: map-get($border-radius, "full");
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      @include flex-center;
+    }
+  }
+}

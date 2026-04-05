@@ -1,0 +1,173 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.archive-masonry {
+  padding: map-get($spacing, "16") 0;
+  background-color: var(--color-background-light);
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+  }
+
+  &__layout {
+    display: grid;
+    // Desktop: 3 columns
+    grid-template-columns: repeat(3, 1fr);
+    gap: map-get($spacing, "8");
+
+    // Auto rows define the "step" size of our vertical rhythm
+    grid-auto-rows: 20px;
+
+    @include respond-down-to("lg") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: map-get($spacing, "2");
+    margin-top: map-get($spacing, "12");
+    width: 100%;
+
+    // Pagination styles
+    .page-numbers {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: map-get($spacing, "2") map-get($spacing, "3");
+      border: 1px solid var(--color-border);
+      border-radius: map-get($border-radius, "md");
+      background-color: var(--color-background);
+      color: var(--color-text-secondary);
+      font-size: map-get($font-sizes, "base");
+      font-weight: map-get($font-weights, "medium");
+      text-decoration: none;
+      transition: all 0.2s ease-in-out;
+      box-shadow: map-get($shadows, "sm");
+
+      &:hover {
+        background-color: var(--color-background-muted);
+        border-color: var(--color-border);
+        color: var(--color-text-primary);
+      }
+
+      &.current {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-on-primary);
+        font-weight: map-get($font-weights, "semibold");
+        cursor: default;
+      }
+
+      &.next,
+      &.prev {
+        font-weight: map-get($font-weights, "bold");
+      }
+    }
+  }
+}
+
+// Archive Masonry Item (Card) Styling
+.archive-masonry-item {
+  // Grid Item Reset
+  margin: 0;
+  width: 100%;
+
+  // CRITICAL: Align self start prevents grid stretching behavior
+  // that can mess up height calculations
+  align-self: start;
+
+  border-radius: map-get($border-radius, "lg");
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  // --- Using Component Tokens ---
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+
+    .archive-masonry-item__image {
+      transform: scale(1.05);
+    }
+  }
+
+  // Wrapper for JS calculation
+  &__content-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: auto; // Let content define height
+    // Ensure no margin leaks out
+    overflow: hidden;
+  }
+
+  &__image-wrapper {
+    position: relative;
+    overflow: hidden;
+    // Remove fixed height or padding hacks here if possible,
+    // let image height dictate natural height.
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  &__image-placeholder {
+    width: 100%;
+    padding-bottom: 75%;
+    background-color: var(--color-background-muted);
+  }
+
+  &__content {
+    padding: map-get($spacing, "6");
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "semibold");
+    line-height: map-get($line-heights, "tight");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "3") 0;
+  }
+
+  &__excerpt {
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__button {
+    margin-top: auto;
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-link);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    align-self: flex-start;
+
+    i {
+      margin-left: map-get($spacing, "2");
+      transition: transform 0.2s ease;
+    }
+  }
+}

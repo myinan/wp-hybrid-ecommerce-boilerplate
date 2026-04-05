@@ -1,0 +1,185 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "./buttons";
+
+// -----------------------------------------------------------------------------
+// 1. FORM WRAPPER (The Card)
+// -----------------------------------------------------------------------------
+%form-card-base {
+  background-color: var(--color-surface-primary);
+  padding: map-get($spacing, "10");
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--card-shadow);
+  border-radius: map-get($border-radius, "lg");
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "6");
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 2. FIELD LAYOUT & LABELS
+// -----------------------------------------------------------------------------
+%form-field-base {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacing, "1");
+  margin-bottom: map-get($spacing, "5");
+
+  label {
+    display: block;
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 3. INPUTS & TEXTAREAS
+// -----------------------------------------------------------------------------
+%form-input-base {
+  width: 100%;
+  padding: map-get($spacing, "3") map-get($spacing, "4");
+  border: 1px solid var(--color-input-border);
+  border-radius: map-get($border-radius, "md");
+  background-color: var(--color-input-background);
+  color: var(--color-input-text);
+  font-size: map-get($font-sizes, "base");
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  font-family: inherit;
+
+  @include placeholder {
+    color: var(--color-input-placeholder);
+  }
+
+  &:focus {
+    border-color: var(--color-input-border-focus);
+    outline: none;
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-primary) 15%, transparent);
+  }
+
+  &:disabled {
+    background-color: var(--color-background-muted);
+    cursor: not-allowed;
+  }
+
+  &.has-error {
+    border-color: var(--color-danger);
+    &:focus {
+      box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--color-danger) 15%, transparent);
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 4. ALERTS & VALIDATION
+// -----------------------------------------------------------------------------
+%form-alert-error {
+  display: flex;
+  align-items: center;
+  gap: map-get($spacing, "3");
+  padding: map-get($spacing, "4");
+  background-color: oklch(from var(--color-danger) l c h / 0.1);
+  color: var(--color-danger);
+  font-size: map-get($font-sizes, "sm");
+  border-radius: map-get($border-radius, "md");
+  margin-bottom: map-get($spacing, "4");
+  animation: fadeInUp 0.3s ease-out;
+
+  .icon {
+    font-size: 1.2em;
+    flex-shrink: 0;
+  }
+}
+
+%form-validation-error {
+  font-size: map-get($font-sizes, "xs");
+  color: var(--color-danger);
+  margin-top: map-get($spacing, "1");
+}
+
+// -----------------------------------------------------------------------------
+// 5. SUCCESS STATE
+// -----------------------------------------------------------------------------
+%form-success-state {
+  text-align: center;
+  padding: map-get($spacing, "10") map-get($spacing, "4");
+  animation: fadeInUp 0.4s ease-out;
+
+  &__icon {
+    font-size: map-get($font-sizes, "5xl");
+    color: var(--color-success);
+    margin-bottom: map-get($spacing, "6");
+    display: flex;
+    justify-content: center;
+
+    .icon {
+      width: 64px;
+      height: 64px;
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  &__message {
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    font-size: map-get($font-sizes, "base");
+  }
+}
+
+// -----------------------------------------------------------------------------
+// 6. UTILITIES (Grids, Honeypots)
+// -----------------------------------------------------------------------------
+@mixin form-grid($cols: 2) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: map-get($spacing, "5");
+
+  @include respond-down-to("sm") {
+    grid-template-columns: 1fr;
+  }
+}
+
+%form-honeypot {
+  position: absolute;
+  left: -5000px;
+  top: -5000px;
+  visibility: hidden;
+}
+
+// -----------------------------------------------------------------------------
+// 7. FORM TYPOGRAPHY & HEADER
+// -----------------------------------------------------------------------------
+%form-header {
+  text-align: center;
+  margin-bottom: map-get($spacing, "8");
+}
+
+%form-title {
+  font-family: var(--font-family-secondary);
+  font-size: map-get($font-sizes, "2xl");
+  font-weight: map-get($font-weights, "bold");
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+%form-subtitle {
+  font-size: map-get($font-sizes, "sm");
+  font-weight: map-get($font-weights, "semibold");
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: map-get($spacing, "2");
+  display: block;
+}

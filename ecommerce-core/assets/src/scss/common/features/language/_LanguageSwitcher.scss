@@ -1,0 +1,79 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+// Block: .language-switcher
+.language-switcher {
+  position: relative;
+
+  // Element: container for the buttons
+  &__container {
+    display: flex;
+    gap: map-get($spacing, "1");
+    padding: map-get($spacing, "1");
+    border-radius: map-get($border-radius, "md");
+    // Muted background to creates a "track" for the toggle
+    background-color: var(--color-background-muted);
+    border: 1px solid var(--color-border-light);
+  }
+
+  // Element: each language button
+  &__option {
+    // Default State (Inactive)
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border: none;
+    padding: map-get($spacing, "1") map-get($spacing, "2");
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+    border-radius: map-get($border-radius, "md");
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    cursor: pointer;
+
+    // Hover State (Inactive)
+    @include interactive-states {
+      background-color: var(--color-background);
+      color: var(--color-text-primary);
+    }
+
+    // Active State (Selected)
+    &.is-active {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      box-shadow: map-get($shadows, "sm");
+      cursor: default;
+
+      // Lock styles on hover for the active item
+      @include interactive-states {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+      }
+    }
+  }
+}
+
+/* #language-switcher-root {
+  @include respond-down-to("sm") {
+    display: none;
+  }
+} */
+
+// Mobile Menu Specific Styles
+.site-header__navigation {
+  .site-navigation__mobile-actions {
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    margin-top: map-get($spacing, "4");
+    border-top: 1px solid var(--color-border);
+    display: block;
+
+    #language-switcher-root-mobile {
+      .language-switcher {
+        margin-right: 0;
+      }
+      .language-switcher__container {
+        justify-content: center;
+      }
+    }
+  }
+}

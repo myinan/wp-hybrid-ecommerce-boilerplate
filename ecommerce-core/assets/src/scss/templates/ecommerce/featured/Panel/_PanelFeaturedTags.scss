@@ -1,0 +1,47 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.panel-featured-tags {
+  margin-top: map-get($spacing, "6");
+  padding: 0 map-get($spacing, "6");
+  padding-bottom: map-get(
+    $spacing,
+    "6"
+  ); // Extra bottom padding for the last element
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm"); // Unified font size
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted); // Unified color
+    text-transform: uppercase; // Unified transform
+    letter-spacing: 0.05em;
+    margin: 0 0 map-get($spacing, "3") 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: map-get($spacing, "2");
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    padding: map-get($spacing, "1") map-get($spacing, "3");
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "full"); // Pill shape
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "medium");
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background-color: var(--color-background);
+    }
+  }
+}

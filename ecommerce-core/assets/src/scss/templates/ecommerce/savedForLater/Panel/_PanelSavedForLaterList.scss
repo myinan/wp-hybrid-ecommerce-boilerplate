@@ -1,0 +1,21 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.panel-saved-for-later-list {
+  border-top: 1px solid var(--color-border-light);
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm"); // Unified font size
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted); // Unified color
+    text-transform: uppercase; // Unified transform
+    letter-spacing: 0.05em;
+    padding: map-get($spacing, "10") map-get($spacing, "6")
+      map-get($spacing, "6") map-get($spacing, "6");
+    text-align: left;
+  }
+
+  &__items {
+  }
+}

@@ -1,0 +1,146 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.img-w-content {
+  padding: map-get($spacing, "16") 0;
+  background-color: var(--color-background);
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "10") 0;
+  }
+
+  // --- ENHANCED REUSABLE ANIMATION ---
+  @include image-hover-scale-ripple(
+    ".img-w-content__image",
+    ".img-w-content__image-wrapper"
+  );
+
+  &__container {
+    max-width: map-get($sizing, "container-wide");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__grid {
+    display: grid;
+    // Default: Image Left (1.1fr), Content Right (0.9fr)
+    grid-template-columns: 1.1fr 0.9fr;
+    // Named grid areas allow easy reordering
+    grid-template-areas: "image content";
+    gap: map-get($spacing, "12");
+    align-items: center;
+
+    @include respond-down-to("lg") {
+      gap: map-get($spacing, "8");
+      grid-template-columns: 1fr;
+      text-align: center;
+      // Stack on mobile: Image on top by default
+      grid-template-areas:
+        "image"
+        "content";
+    }
+
+    @include respond-down-to("md") {
+      gap: map-get($spacing, "6");
+    }
+  }
+
+  // --- REVERSE LAYOUT MODIFIER ---
+  &--reverse {
+    .img-w-content__grid {
+      // Image Right: Content Left (0.9fr), Image Right (1.1fr)
+      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-areas: "content image";
+
+      @include respond-down-to("lg") {
+        grid-template-columns: 1fr;
+        // Keep Image on top even in reverse mode on mobile for visual consistency
+        grid-template-areas:
+          "image"
+          "content";
+      }
+    }
+  }
+
+  &__image-col {
+    grid-area: image;
+  }
+
+  &__content-col {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @include respond-down-to("md") {
+      align-items: center;
+      margin-top: map-get($spacing, "6");
+    }
+
+    @include respond-down-to("sm") {
+      margin-top: map-get($spacing, "4");
+    }
+  }
+
+  &__image-wrapper {
+    background-color: var(--color-background-muted);
+    box-shadow: var(--card-shadow);
+    border-radius: map-get($border-radius, "lg");
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-primary);
+    margin-bottom: map-get($spacing, "3");
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    margin: 0 0 map-get($spacing, "5") 0;
+
+    @include respond-down-to("sm") {
+      margin-bottom: map-get($spacing, "4");
+    }
+  }
+
+  &__text {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    margin-bottom: map-get($spacing, "8");
+    max-width: 90%;
+
+    @include respond-down-to("md") {
+      max-width: 100%;
+    }
+
+    @include respond-down-to("sm") {
+      margin-bottom: map-get($spacing, "6");
+    }
+  }
+
+  &__button {
+    @include components.component-btn-pill;
+  }
+}

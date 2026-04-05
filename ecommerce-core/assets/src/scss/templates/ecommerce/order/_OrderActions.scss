@@ -1,0 +1,42 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components";
+
+.order-page__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: map-get($spacing, "2");
+  margin-bottom: map-get($spacing, "4");
+}
+
+.order-page__action-btn {
+  @include components.component-btn-secondary;
+  @include flex-center;
+  gap: map-get($spacing, "2");
+  padding: map-get($spacing, "2") map-get($spacing, "4"); // Smaller padding
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &--copy.is-copied {
+    color: var(--color-success);
+    border-color: var(--color-success);
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+    cursor: default;
+
+    .icon-check {
+      stroke-width: 2.5; // Make the checkmark thicker
+    }
+
+    &:hover {
+      // Prevent hover effect when copied
+      background-color: color-mix(
+        in srgb,
+        var(--color-success) 10%,
+        transparent
+      );
+      color: var(--color-success);
+    }
+  }
+}

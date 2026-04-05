@@ -1,0 +1,59 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.free-shipping-progress-bar {
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "4") map-get($spacing, "6");
+  text-align: center;
+
+  &__message {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    margin: 0 0 map-get($spacing, "3") 0;
+    transition: color 0.3s ease;
+    @include flex-center;
+    gap: map-get($spacing, "2");
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    font-size: map-get($font-sizes, "2xl");
+    color: var(--color-text-muted);
+    transition: color 0.3s ease;
+  }
+
+  &__progress-bar {
+    width: 100%;
+    height: 12px;
+    background-color: var(--color-background-muted);
+    border-radius: map-get($border-radius, "full");
+    overflow: hidden;
+  }
+
+  &__progress {
+    height: 100%;
+    background-color: var(--color-primary); // Default progress color
+    border-radius: map-get($border-radius, "full");
+    transition:
+      width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      background-color 0.3s ease;
+  }
+
+  // --- Modifier for the Success State ---
+  &.is-achieved {
+    .free-shipping-progress-bar__message {
+      color: var(--color-success);
+      font-weight: map-get($font-weights, "semibold");
+    }
+
+    .free-shipping-progress-bar__icon {
+      color: var(--color-success);
+    }
+
+    .free-shipping-progress-bar__progress {
+      background-color: var(--color-success);
+    }
+  }
+}

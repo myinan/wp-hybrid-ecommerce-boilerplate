@@ -1,0 +1,29 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+/**
+ * Reusable mixin for custom scrollbar styling.
+ * Creates an inset-style scrollbar.
+ */
+@mixin custom-scrollbar {
+  // For Webkit-based browsers (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: map-get($border-radius, "full");
+    // This trick makes the scrollbar appear thinner than its actual width
+    border: 2px solid var(--color-background);
+    background-clip: padding-box;
+
+    @include interactive-states {
+      background-color: var(--color-background-muted);
+    }
+  }
+}

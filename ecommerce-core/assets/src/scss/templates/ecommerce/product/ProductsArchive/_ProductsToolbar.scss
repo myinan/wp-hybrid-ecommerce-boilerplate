@@ -1,0 +1,197 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.products-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "left center right";
+  align-items: center;
+  gap: map-get($spacing, "4");
+  margin-bottom: map-get($spacing, "6");
+  padding: map-get($spacing, "3");
+  border: 1px solid var(--color-border-light);
+  background-color: var(--color-background);
+  border-radius: map-get($border-radius, "md");
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("xl") {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "left left"
+      "center right";
+  }
+
+  @include respond-down-to("sm") {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "right"
+      "center";
+  }
+
+  &__left-group {
+    grid-area: left;
+    @include flex(flex-start, center);
+  }
+
+  &__results-count {
+    grid-area: center;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    margin: 0;
+    text-align: center;
+    flex-shrink: 0;
+
+    p {
+      margin: 0;
+    }
+
+    @include respond-down-to("xl") {
+      text-align: left;
+    }
+
+    @include respond-down-to("sm") {
+      text-align: center;
+    }
+  }
+
+  &__right-group {
+    grid-area: right;
+    @include flex(flex-end, center);
+    gap: map-get($spacing, "4");
+
+    @include respond-down-to("sm") {
+      justify-content: flex-start;
+    }
+  }
+
+  &__sorting {
+    position: relative;
+    width: fit-content;
+  }
+
+  &__per-page-switcher,
+  &__view-switcher {
+    @include flex(stretch, center);
+    gap: map-get($spacing, "2");
+    border: 1px solid var(--color-border);
+    padding: map-get($spacing, "1");
+    border-radius: map-get($border-radius, "md");
+  }
+
+  &__per-page-btn,
+  &__view-btn {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    background-color: transparent;
+    border: none;
+    border-radius: map-get($border-radius, "sm");
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    font-weight: map-get($font-weights, "medium");
+
+    &:hover {
+      color: var(--color-primary);
+    }
+
+    &.is-active {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &__per-page-btn {
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  &__view-btn {
+    font-size: map-get($font-sizes, "2xl");
+  }
+
+  &__select-container {
+    min-width: 220px;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-primary);
+    width: 100%;
+  }
+}
+
+// --- React Select Customization ---
+// The prefix is 'products-toolbar-select' because of `classNamePrefix` in the component
+.products-toolbar-select {
+  &__control {
+    background-color: var(--color-input-background) !important;
+    border: 1px solid var(--color-input-border) !important;
+    border-radius: map-get($border-radius, "md") !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    min-height: 40px !important;
+    transition: border-color 0.2s ease !important;
+
+    &:hover {
+      border-color: var(--color-input-border-focus) !important;
+    }
+
+    &--is-focused {
+      border-color: var(--color-input-border-focus) !important;
+      box-shadow: 0 0 0 2px
+        color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+    }
+  }
+
+  &__value-container {
+    padding: map-get($spacing, "1") map-get($spacing, "3") !important;
+  }
+
+  &__single-value {
+    color: var(--color-input-text) !important;
+  }
+
+  &__indicator-separator {
+    display: none !important;
+  }
+
+  &__indicator {
+    color: var(--color-text-muted) !important;
+    transition: color 0.2s ease !important;
+    &:hover {
+      color: var(--color-text-primary) !important;
+    }
+  }
+
+  &__menu {
+    background-color: var(--color-background) !important;
+    border: 1px solid var(--color-border-light) !important;
+    box-shadow: map-get($shadows, "md") !important;
+    border-radius: map-get($border-radius, "md") !important;
+    margin-top: map-get($spacing, "2") !important;
+    z-index: 10 !important;
+  }
+
+  &__option {
+    cursor: pointer !important;
+    color: var(--color-text-secondary) !important;
+    background-color: transparent !important;
+
+    &--is-focused {
+      // Hover state
+      background-color: var(--color-background-light) !important;
+      color: var(--color-text-primary) !important;
+    }
+
+    &--is-selected {
+      // Selected state
+      background-color: var(--color-primary) !important;
+      color: var(--color-on-primary) !important;
+      font-weight: map-get($font-weights, "semibold");
+
+      &:hover {
+        background-color: var(--color-primary) !important;
+      }
+    }
+  }
+}

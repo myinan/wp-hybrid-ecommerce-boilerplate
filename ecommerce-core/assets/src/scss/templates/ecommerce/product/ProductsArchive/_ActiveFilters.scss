@@ -1,0 +1,46 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.active-filters {
+  margin-bottom: map-get($spacing, "4");
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: map-get($spacing, "2");
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "full");
+    padding: map-get($spacing, "1") map-get($spacing, "3");
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  &__remove {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: map-get($font-sizes, "lg");
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 map-get($spacing, "1");
+    margin-left: map-get($spacing, "1");
+    opacity: 0.7;
+    transition: color 0.2s ease, opacity 0.2s ease;
+
+    &:hover {
+      color: var(--color-danger);
+      opacity: 1;
+    }
+  }
+}

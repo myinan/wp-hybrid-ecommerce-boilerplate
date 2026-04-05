@@ -1,0 +1,549 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "./UserActions";
+
+// SCOPED: Styles for NOC Header Variant
+.site-header--noc {
+  position: relative;
+  z-index: map-get($z-indexes, "sticky-header");
+
+  // --- Sticky Header Bar ---
+  .header-noc__sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-background);
+    box-shadow: map-get($shadows, "lg");
+    z-index: map-get($z-indexes, "sticky-header") + 10;
+    padding: 0;
+
+    // Animation Logic
+    transform: translateY(-100%);
+    transition:
+      transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1),
+      visibility 0.4s;
+    visibility: hidden;
+
+    &.is-visible {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .header-noc__container {
+      max-width: map-get($sizing, "container-wide");
+      margin: 0 auto;
+      padding: 0 map-get($spacing, "6");
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: map-get($spacing, "8");
+      height: 60px;
+    }
+
+    .header-noc__logo img {
+      // RESPONSIVE FIX:
+      // Remove rigid max-height in favor of fluid max-width.
+      // Since height is constrained by .header-noc__container (60px),
+      // the image will naturally scale down if we set height: 100% or auto.
+      width: auto;
+      height: 45px; // Default explicit height for SVGs and constraint for rasters
+      max-width: 120px;
+      max-height: 45px; // Ensure it fits within 60px container with padding
+      object-fit: contain;
+
+      // SVG Override: Remove max-height constraint to let height take priority
+      &[src*=".svg"] {
+        height: 45px;
+        max-height: none;
+      }
+    }
+
+    .desktop-navigation {
+      flex-grow: 1;
+      justify-content: center;
+      height: 100%;
+
+      &__list {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+
+        .menu-item {
+          height: 100%;
+          display: flex;
+          align-items: center;
+          position: relative;
+        }
+
+        .menu-item > a {
+          color: var(--color-text-primary);
+          padding: 0 map-get($spacing, "4");
+          height: 100%;
+          display: flex;
+          align-items: center;
+          font-size: map-get($font-sizes, "sm");
+          font-weight: map-get($font-weights, "bold");
+          text-transform: uppercase;
+          border-bottom: 2px solid transparent;
+
+          &:hover {
+            background-color: var(--color-primary-interactive);
+            color: var(--color-on-primary);
+          }
+        }
+
+        // --- SUBMENU STYLING (STICKY) ---
+        .sub-menu {
+          position: absolute;
+          background-color: var(--color-background);
+          box-shadow: map-get($shadows, "lg");
+          border-radius: 0;
+          min-width: 240px;
+          padding: map-get($spacing, "2") 0;
+          opacity: 0;
+          visibility: hidden;
+          transition: all 0.2s ease;
+          z-index: 20;
+          text-align: left;
+          border: 1px solid var(--color-border-light);
+          top: 100%;
+          left: 0;
+          transform: translateY(10px);
+
+          li {
+            display: block;
+            width: 100%;
+            height: auto;
+          }
+
+          li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--color-text-primary);
+            text-transform: none;
+            font-size: map-get($font-sizes, "base");
+            font-weight: map-get($font-weights, "medium");
+            padding: map-get($spacing, "3") map-get($spacing, "5");
+            height: auto;
+            border-bottom: none;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background-color: var(--color-background-muted);
+              color: var(--color-primary);
+            }
+          }
+        }
+
+        .menu-item--depth-0:hover > .sub-menu--level-1 {
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+        }
+
+        .sub-menu--level-2 {
+          top: 0;
+          left: 100%;
+          margin-top: -1px;
+          transform: translateX(10px);
+        }
+
+        .menu-item--depth-1:hover > .sub-menu--level-2 {
+          opacity: 1;
+          visibility: visible;
+          transform: translateX(0);
+        }
+      }
+    }
+
+    .user-actions__link {
+      color: var(--color-text-primary);
+      font-size: map-get($font-sizes, "xl");
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  // --- Middle Section (White) ---
+  .header-noc__middle {
+    background-color: var(--color-background);
+    padding: map-get($spacing, "6") 0;
+
+    @include respond-down-to("lg") {
+      padding: map-get($spacing, "4") 0;
+    }
+
+    @include respond-down-to("xs") {
+      padding: map-get($spacing, "2") 0;
+    }
+
+    .header-noc__container {
+      max-width: map-get($sizing, "container-2xl");
+      margin: 0 auto;
+      padding: 0 map-get($spacing, "6");
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: map-get($spacing, "4");
+      position: relative;
+
+      @include respond-down-to("lg") {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      @include respond-down-to("sm") {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      @include respond-down-to("2xs") {
+        justify-content: space-between;
+      }
+
+      @include respond-down-to("xs") {
+        padding: 0 map-get($spacing, "4");
+      }
+    }
+  }
+
+  .header-noc__contact {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "3");
+
+    @include respond-down-to("lg") {
+      display: none;
+    }
+
+    &-icon {
+      font-size: map-get($font-sizes, "2xl");
+      color: var(--color-text-secondary);
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    &-separator {
+      width: 1px;
+      height: 32px;
+      background-color: var(--color-border);
+      margin: 0 map-get($spacing, "1");
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+
+      .label {
+        font-size: map-get($font-sizes, "xs");
+        color: var(--color-text-muted);
+      }
+
+      .phone {
+        font-size: map-get($font-sizes, "base");
+        font-weight: map-get($font-weights, "bold");
+        color: var(--color-text-primary);
+      }
+    }
+  }
+
+  .header-noc__logo {
+    text-align: center;
+    // Flexbox centering ensures alignment if logo size changes
+    display: flex;
+    justify-content: center;
+
+    img {
+      // --- 1. RASTER DEFAULT ---
+      // Standard responsive logic for raster images
+      width: auto;
+      height: auto; // Auto height maintains aspect ratio for raster
+      max-width: 220px;
+      max-height: 80px; // Cap height for large raster logos
+      object-fit: contain;
+      transition: transform 0.3s ease;
+
+      // --- 2. SVG OVERRIDE ---
+      // Force height for SVGs to prevent 0x0 rendering
+      &[src*=".svg"] {
+        height: 80px;
+        max-height: none; // Unset constraint so explicit height wins
+      }
+
+      @include respond-down-to("lg") {
+        max-width: 180px;
+        max-height: 60px;
+
+        &[src*=".svg"] {
+          height: 60px;
+        }
+      }
+
+      @include respond-down-to("sm") {
+        max-width: 140px;
+        max-height: 50px;
+
+        &[src*=".svg"] {
+          height: 50px;
+        }
+      }
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    @include respond-down-to("2xs") {
+      position: static;
+      transform: none;
+      left: auto;
+      text-align: left;
+      justify-content: flex-start;
+    }
+  }
+
+  .header-noc__actions {
+    @include flex(flex-end, center);
+    gap: map-get($spacing, "4");
+    margin-left: map-get($spacing, "6");
+
+    @include respond-down-to("lg") {
+      margin-left: auto;
+    }
+
+    .user-actions {
+      @include respond-down-to("sm") {
+        // Instead of hiding the whole component, we only hide specific children
+        // to leave the Search icon visible.
+
+        // Hide Separators
+        .user-actions__separator {
+          display: none;
+        }
+
+        // Hide Cart, Wishlist, Compare, Profile
+        .user-actions__cart,
+        .user-actions__wishlist,
+        .user-actions__compare,
+        .user-actions__user-profile {
+          display: none;
+        }
+
+        // The generic .user-actions__link (Search) remains visible
+      }
+    }
+  }
+
+  .header-actions__mobile {
+    display: none;
+
+    @include respond-down-to("xl") {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+
+      .user-profile-link {
+        display: none;
+      }
+    }
+
+    @include respond-down-to("sm") {
+      .user-profile-link {
+        display: inline-block;
+      }
+    }
+  }
+
+  .user-profile-link,
+  .mobile-menu-toggle {
+    @include flex-center;
+    background: none;
+    border: none;
+    font-size: map-get($font-sizes, "2xl");
+    cursor: pointer;
+    padding: map-get($spacing, "2");
+    color: var(--color-text-primary);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  .user-profile-link {
+    text-decoration: none;
+  }
+
+  // --- Bottom Section (Brand Primary Background) ---
+  .header-noc__bottom {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    position: relative;
+    padding: 0;
+
+    @include respond-down-to("lg") {
+      display: none;
+    }
+
+    .header-noc__container {
+      max-width: map-get($sizing, "container-wide");
+      margin: 0 auto;
+      padding: 0 map-get($spacing, "6");
+      display: flex;
+      justify-content: center;
+      position: static;
+      align-items: stretch;
+      height: 60px;
+    }
+  }
+
+  .desktop-navigation {
+    flex-grow: 1;
+    @include flex(center, center);
+    height: 100%;
+
+    @include respond-down-to("lg") {
+      display: none;
+    }
+
+    &__list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      height: 100%;
+
+      .menu-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        align-items: center;
+      }
+
+      .menu-item > a {
+        display: flex;
+        align-items: center;
+        gap: map-get($spacing, "2");
+        padding: 0 map-get($spacing, "5");
+        height: 100%;
+
+        color: var(--color-on-primary);
+        font-weight: map-get($font-weights, "bold");
+        text-transform: uppercase;
+        font-size: map-get($font-sizes, "sm");
+
+        text-decoration: none;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+
+        .desktop-navigation__submenu-indicator {
+          transition: transform 0.2s ease;
+        }
+      }
+
+      .menu-item--depth-0 {
+        &:hover > a,
+        &.current-menu-item > a,
+        &.current-menu-parent > a,
+        &.current-menu-ancestor > a {
+          background-color: var(--color-primary-interactive);
+          color: var(--color-on-primary);
+        }
+
+        &:hover > a .desktop-navigation__submenu-indicator {
+          transform: rotate(180deg);
+        }
+      }
+
+      .menu-item:not(.menu-item--depth-0) {
+        height: auto;
+        display: block;
+
+        &.current-menu-item > a {
+          color: var(--color-primary);
+          font-weight: map-get($font-weights, "semibold");
+          background-color: var(--color-background-muted);
+        }
+      }
+
+      // --- SUBMENU STYLING (BOTTOM NAV) ---
+      .sub-menu {
+        position: absolute;
+        background-color: var(--color-background);
+        box-shadow: map-get($shadows, "lg");
+        border-radius: 0;
+        min-width: 240px;
+        padding: map-get($spacing, "2") 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s ease;
+        z-index: 20;
+        text-align: left;
+        border: 1px solid var(--color-border-light);
+        top: 100%;
+        left: 0;
+        transform: translateY(10px);
+
+        li {
+          display: block;
+          width: 100%;
+          height: auto;
+        }
+
+        li a {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          color: var(--color-text-primary);
+          text-transform: none;
+          font-size: map-get($font-sizes, "base");
+          font-weight: map-get($font-weights, "medium");
+          padding: map-get($spacing, "3") map-get($spacing, "5");
+          height: auto;
+          border-bottom: none;
+          white-space: nowrap;
+          transition: all 0.2s ease;
+
+          &:hover {
+            background-color: var(--color-background-muted);
+            color: var(--color-primary);
+          }
+        }
+      }
+
+      .menu-item--depth-0:hover > .sub-menu--level-1 {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .sub-menu--level-2 {
+        top: 0;
+        left: 100%;
+        margin-top: -1px;
+        transform: translateX(10px);
+      }
+
+      .menu-item--depth-1:hover > .sub-menu--level-2 {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+      }
+
+      .menu-item--depth-1 {
+        > a .desktop-navigation__submenu-indicator {
+          transform: rotate(-90deg);
+        }
+        &:hover > a .desktop-navigation__submenu-indicator {
+          transform: rotate(-90deg);
+        }
+      }
+    }
+  }
+}

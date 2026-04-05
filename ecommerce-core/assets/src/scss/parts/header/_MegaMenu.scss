@@ -1,0 +1,246 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+// =============================================================================
+// MEGA MENU WRAPPER & TRIGGER
+// =============================================================================
+
+// 1. Wrapper (Hidden by default, slides up on hover)
+.mega-menu-wrapper {
+  position: absolute;
+  top: 100%; // Positions it directly at the bottom edge of the header row
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  // Start slightly lower for a smooth "slide up" entry
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+}
+
+// 2. Parent LI Trigger
+// The trigger must be 'static' to allow the absolute wrapper to span the full width of the header container
+.menu-item--has-mega-menu {
+  position: static !important;
+
+  &:hover {
+    .mega-menu-wrapper {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  }
+}
+
+// =============================================================================
+// MAIN MEGA MENU BLOCK
+// =============================================================================
+.mega-menu {
+  background-color: var(--color-background);
+  border-top: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-light);
+  box-shadow: map-get($shadows, "xl");
+  width: 100%;
+
+  &__container {
+    max-width: map-get($sizing, "container-full");
+    margin: 0 auto;
+
+    // --- 3-Column Layout ---
+    display: grid;
+    // Col 1 (Sidebar): 20% | Col 2 (Subcats): 40% | Col 3 (Showcase): 40%
+    grid-template-columns: 2fr 4fr 4fr;
+
+    // Set a fixed height relative to viewport to ensure it doesn't push footer off-screen
+    height: 70vh;
+    background-color: var(--color-background);
+    overflow: hidden;
+  }
+
+  &__loading {
+    padding: map-get($spacing, "8");
+    margin: 0 auto;
+  }
+
+  // --- 1. Sidebar (Parent Categories - Level 1) ---
+  &__sidebar {
+    background-color: var(--color-background-light);
+    border-right: 1px solid var(--color-border-light);
+    height: 100%;
+    padding: map-get($spacing, "6") 0;
+  }
+
+  &__nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__nav-item {
+    position: relative; // Context for the brick indicator
+    transition: background-color 0.2s ease;
+
+    // Active state when the category is hovered (L1)
+    &.is-active {
+      background-color: var(--color-background);
+
+      // Visual hack to make the sidebar item blend into the middle panel
+      margin-right: -1px;
+      border-right: 1px solid var(--color-background);
+
+      .mega-menu__nav-link {
+        color: var(--color-primary);
+        font-weight: map-get($font-weights, "bold");
+      }
+
+      // THE BRICK: Vertical accent bar on the left
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background-color: var(--color-primary);
+      }
+    }
+  }
+
+  &__nav-link {
+    display: block;
+    padding: map-get($spacing, "3") map-get($spacing, "6");
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  // --- 2. Subcategories (Middle Panel - Level 2 & 3) ---
+  &__subcategories {
+    height: 100%;
+    overflow-y: auto;
+    @include components.custom-scrollbar;
+    padding: map-get($spacing, "8");
+    border-right: 1px solid var(--color-border-light);
+  }
+
+  // The grid that holds L2 groups
+  &__sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); // Two-column layout for sub-groups
+    gap: map-get($spacing, "8") map-get($spacing, "6");
+    align-items: start;
+  }
+
+  &__sub-group {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "3");
+  }
+
+  // Header style for Level 2 categories
+  &__sub-title {
+    display: block; // Required for padding transition
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border-light);
+    padding-bottom: map-get($spacing, "2");
+    transition: all 0.2s ease; // Transition "all" to catch padding-left
+
+    &:hover {
+      color: var(--color-primary);
+      padding-left: 4px; // Slide effect restored
+    }
+  }
+
+  // List style for Level 3 categories
+  &__grandchild-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "1");
+  }
+
+  &__grandchild-link {
+    display: block;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    line-height: 1.4;
+
+    &:hover {
+      color: var(--color-primary);
+      padding-left: 4px; // Subtle shift interaction
+    }
+  }
+
+  &__empty-sub {
+    padding: map-get($spacing, "4");
+    text-align: center;
+    color: var(--color-text-muted);
+  }
+
+  // --- 3. Showcase (Right Panel - Banner/Gallery) ---
+  &__showcase {
+    background-color: var(--color-background);
+    height: 100%;
+    overflow-y: auto;
+    @include components.custom-scrollbar;
+    padding: map-get($spacing, "8");
+  }
+
+  &__showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: max-content;
+    gap: map-get($spacing, "6");
+  }
+
+  &__showcase-item {
+    display: block;
+    height: 32vh; // Matches roughly half the total menu height
+    width: auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: map-get($border-radius, "md");
+    box-shadow: map-get($shadows, "sm");
+
+    // First showcase item spans the full width of the grid
+    &:first-child {
+      grid-column: 1 / -1;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    &:hover {
+      box-shadow: map-get($shadows, "md");
+      img {
+        transform: scale(1.05);
+      }
+    }
+  }
+}

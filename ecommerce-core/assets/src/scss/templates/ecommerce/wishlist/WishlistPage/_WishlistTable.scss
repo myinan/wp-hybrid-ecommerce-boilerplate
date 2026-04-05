@@ -1,0 +1,35 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+@use "./WishlistPageItem";
+
+.wishlist-table {
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    display: grid;
+    // Actions(100px) Image(100px) Name(2fr) Price(1fr) Stock(1fr) Actions(2fr)
+    // Changed first column from 60px to 100px to match item row
+    grid-template-columns: 100px 100px 2fr 1fr 1fr 2fr;
+    gap: map-get($spacing, "4");
+    padding: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-background-light);
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "sm");
+    text-transform: uppercase;
+
+    @include respond-down-to("lg") {
+      display: none; // Hide header on tablet/mobile
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "4");
+    margin-top: map-get($spacing, "4");
+  }
+}

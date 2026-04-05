@@ -1,0 +1,61 @@
+@use "../../../../../base/variables" as *;
+
+.product-card {
+  // Wrapper spans the full image area to allow absolute positioning of children
+  &__badges {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+
+    // Padding positions the top-left flex content
+    padding: map-get($spacing, "3");
+
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "2");
+    align-items: flex-start;
+  }
+
+  &__badge {
+    padding: map-get($spacing, "1") map-get($spacing, "2");
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "semibold");
+    border-radius: map-get($border-radius, "md");
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+
+    &--sale {
+      background-color: #cf3193; // Custom brand pink for sale badges
+      color: #ffffff; // Forced white for contrast
+    }
+
+    &--low-stock {
+      background-color: var(--color-warning);
+      color: var(--color-text-on-warning);
+    }
+    
+    // --- NEW: PROMO BADGE ---
+    &--promo {
+      background-color: var(--color-info); // Blue/Purple distinct from Sale Pink
+      color: #ffffff;
+      // Optional: Gradient for extra pop
+      background: linear-gradient(135deg, var(--color-info) 0%, oklch(from var(--color-info) 40% c h) 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    // Positioned specifically at the bottom-left
+    &--out-of-stock {
+      background-color: var(--color-background-light);
+      color: var(--color-text-muted);
+      position: absolute;
+      bottom: map-get($spacing, "3");
+      left: map-get($spacing, "3");
+      margin: 0;
+    }
+  }
+}

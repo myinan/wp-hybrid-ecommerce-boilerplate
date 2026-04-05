@@ -1,0 +1,120 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.feature-list {
+  padding: map-get($spacing, "12") 0;
+  background-color: var(--color-background);
+  font-family: var(--font-family-primary);
+  border-bottom: 1px solid var(--color-border-light);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "10") 0;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-wide");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+  }
+
+  &__grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: map-get($spacing, "4");
+
+    // --- MOBILE LAYOUT TRANSITION ---
+    @include respond-down-to("lg") {
+      flex-direction: column;
+      align-items: stretch; // Items fill full width
+      gap: 0; // Use padding on items instead of gap for borders
+    }
+  }
+
+  &__item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "4");
+    padding: 0 map-get($spacing, "4");
+    position: relative;
+
+    // 1. DESKTOP: Vertical Separator Lines
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 40px;
+      width: 1px;
+      background-color: var(--color-border-light);
+
+      @include respond-down-to("lg") {
+        display: none; // Hide vertical lines on mobile
+      }
+    }
+
+    // 2. MOBILE: Horizontal Border Lines
+    @include respond-down-to("lg") {
+      padding: map-get($spacing, "6") 0;
+      border-bottom: 1px solid var(--color-border-light);
+      justify-content: flex-start;
+
+      // Remove border and extra padding from the last item
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      // Remove top padding from first item to align with section padding
+      &:first-child {
+        padding-top: 0;
+      }
+    }
+  }
+
+  &__icon-wrapper {
+    flex-shrink: 0;
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .icon {
+      width: 40px;
+      height: 40px;
+
+      @include respond-down-to("sm") {
+        width: 32px; // Slightly smaller icons on very small screens
+        height: 32px;
+      }
+    }
+
+    // Specific handling for outlined icons in this section
+    .feature-list__icon--outline {
+      stroke-width: 1.2;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    margin: 0;
+    line-height: 1.2;
+  }
+}

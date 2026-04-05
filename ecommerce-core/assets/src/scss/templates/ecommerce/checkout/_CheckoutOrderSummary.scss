@@ -1,0 +1,133 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components";
+
+.checkout-summary {
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "6");
+  position: relative; // Keep for potential pseudo-elements
+  flex-grow: 1; // Allow this component to grow and fill the sidebar's space
+  overflow-y: auto; // Make the component's internal content scrollable
+  min-height: 0; // A flexbox hack to ensure shrinking works correctly
+  @include components.custom-scrollbar; // Apply consistent scrollbar styling
+
+  &__title {
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0 0 map-get($spacing, "6") 0;
+    padding-bottom: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+  }
+
+  // --- Coupons Section ---
+  &__coupons {
+    margin-bottom: map-get($spacing, "6");
+    padding-bottom: map-get($spacing, "4");
+    border-bottom: 1px dashed var(--color-border-light);
+  }
+
+  &__coupons-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "2");
+  }
+
+  &__coupon-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+    padding: map-get($spacing, "2") map-get($spacing, "3");
+    border-radius: map-get($border-radius, "md");
+    font-size: map-get($font-sizes, "sm");
+
+    .coupon-code {
+      font-weight: map-get($font-weights, "semibold");
+      color: var(--color-success);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+    }
+
+    .coupon-actions {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+    }
+
+    .coupon-discount {
+      font-weight: map-get($font-weights, "medium");
+      color: var(--color-success);
+    }
+
+    .coupon-remove-btn {
+      background: none;
+      border: none;
+      color: var(--color-danger);
+      cursor: pointer;
+      font-size: map-get($font-sizes, "lg");
+      line-height: 1;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+      padding: 0;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+
+    .loader-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--color-danger);
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      animation: fullRotate 1s linear infinite;
+    }
+  }
+
+  // --- Totals Rows ---
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "2");
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    padding: map-get($spacing, "1") 0;
+
+    .is-discount {
+      color: var(--color-success);
+    }
+
+    .is-success {
+      color: var(--color-success);
+      font-weight: map-get($font-weights, "semibold");
+    }
+  }
+
+  // --- Grand Total ---
+  &__total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: map-get($spacing, "4");
+    padding-top: map-get($spacing, "4");
+    border-top: 1px solid var(--color-border-light);
+    font-weight: map-get($font-weights, "bold");
+    font-size: map-get($font-sizes, "xl");
+    color: var(--color-text-primary);
+  }
+}

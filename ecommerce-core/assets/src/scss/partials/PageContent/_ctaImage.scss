@@ -1,0 +1,108 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.cta-image {
+  // --- Container Query Setup ---
+  container-type: inline-size;
+
+  // --- Base Styles (Desktop-First: for the largest container size) ---
+  position: relative;
+  width: map-get($sizing, "container-full");
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem map-get($spacing, "6");
+  text-align: center;
+  color: var(--color-text-inverted);
+  font-family: var(--font-family-primary);
+  overflow: hidden;
+
+  @include respond-down-to("md") {
+    padding: 4rem map-get($spacing, "6");
+    height: 300px;
+  }
+
+  &__picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    // Make the image much taller
+    height: 150%;
+    object-fit: cover;
+    opacity: 0; // Hidden until lazysizes loads it
+    // Only transition opacity to avoid conflict with JS transform loop
+    transition: opacity 0.4s ease-in-out;
+
+    // Start the image centered. The JS calculates offsets based on this.
+    transform: translateY(-25%);
+
+    // Performance hint for the browser
+    will-change: transform;
+
+    &.lazyloaded {
+      opacity: 1; // Fade in when loaded
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: color-mix(in srgb, var(--color-primary) 80%, transparent);
+    z-index: 2;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: map-get($line-heights, "tight");
+    margin: 0 0 map-get($spacing, "8") 0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include cq-down("sm") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  &__button {
+    display: inline-block;
+    padding: map-get($spacing, "4") map-get($spacing, "10");
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    text-decoration: none;
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    border: 2px solid var(--color-secondary);
+    border-radius: map-get($border-radius, "md");
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: transparent;
+      border-color: var(--color-text-inverted);
+      color: var(--color-text-inverted);
+      transform: translateY(-3px);
+    }
+  }
+}

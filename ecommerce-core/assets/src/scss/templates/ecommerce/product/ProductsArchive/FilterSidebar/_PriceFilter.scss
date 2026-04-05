@@ -1,0 +1,68 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.price-filter {
+  &__slider-wrapper {
+    padding: map-get($spacing, "4") map-get($spacing, "2");
+  }
+
+  &__track {
+    height: 6px;
+    width: 100%;
+    border-radius: map-get($border-radius, "full");
+
+    &.is-disabled {
+      background: var(--color-background-muted) !important;
+    }
+  }
+
+  &__thumb {
+    height: 18px;
+    width: 18px;
+    background-color: var(--color-background);
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    box-shadow: map-get($shadows, "md");
+    cursor: grab;
+
+    &.is-disabled {
+      background-color: var(--color-border-light);
+      border-color: var(--color-text-muted);
+      cursor: not-allowed;
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px
+        color-mix(in srgb, var(--color-primary) 30%, transparent);
+    }
+  }
+
+  &__inputs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+  }
+
+  // ** Styles for the reset button **
+  &__reset-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "semibold");
+    cursor: pointer;
+    text-decoration: underline;
+    padding: map-get($spacing, "1");
+
+    &:hover {
+      color: var(--color-primary-dark);
+    }
+  }
+}

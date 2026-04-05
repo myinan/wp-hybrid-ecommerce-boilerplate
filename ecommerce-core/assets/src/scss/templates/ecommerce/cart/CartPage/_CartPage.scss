@@ -1,0 +1,111 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+// Import the new sub-component styles
+@use "./CartPageSkeleton";
+@use "./CartPageList";
+@use "./CartPageCrossSellProducts";
+
+// .cart-page block: Defines the overall page layout and empty state.
+.cart-page {
+  max-width: map-get($sizing, "container-wide");
+  margin: map-get($spacing, "12") auto;
+  padding: 0 map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+
+  // Contextual margin for the progress bar on this page
+  .free-shipping-progress-bar {
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  @include respond-down-to("lg") {
+    padding: 0 map-get($spacing, "2");
+  }
+
+  // Modifier for the empty cart view wrapper
+  &--empty {
+    display: flex;
+    flex-direction: column;
+    // Ensure the inner container has enough height to center content vertically
+    min-height: 60vh;
+
+    // Reset inherited margins/padding if nested to prevent double spacing
+    margin: 0 auto;
+    width: 100%;
+
+    // Center the empty state component vertically and horizontally
+    .empty-state {
+      margin: auto;
+      width: 100%;
+    }
+  }
+
+  // Element: Page title
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "8");
+
+    @include respond-down-to("lg") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  // Element: Main content column actions
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex;
+    padding-bottom: map-get($spacing, "6");
+  }
+
+  // Element: Continue shopping button
+  &__continue-shopping-btn {
+    @include components.component-btn-secondary;
+    gap: map-get($spacing, "2");
+    margin-left: auto;
+
+    .icon {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: map-get($spacing, "10");
+    align-items: flex-start;
+
+    @include respond-down-to("xl") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__main-content {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "8");
+    min-width: 0;
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "8");
+    min-width: 0;
+  }
+
+  &__coupon-form {
+    background-color: var(--color-background-light);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    padding: map-get($spacing, "6");
+
+    &-title {
+      font-size: map-get($font-sizes, "xl");
+      font-weight: map-get($font-weights, "semibold");
+      margin: 0 0 map-get($spacing, "4") 0;
+    }
+  }
+}

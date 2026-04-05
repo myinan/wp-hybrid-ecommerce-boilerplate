@@ -1,0 +1,97 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// --- Base Shared Styles ---
+%fixed-action-container {
+  position: fixed;
+  bottom: 25px;
+  z-index: map-get($z-indexes, "fixed-actions");
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacing, "3");
+
+  // Hide on small screens
+  @include respond-down-to("sm") {
+    display: none;
+  }
+}
+
+%fixed-action-button {
+  width: 45px;
+  height: 45px;
+  border-radius: map-get($border-radius, "xl");
+  @include flex-center;
+  font-size: map-get($font-sizes, "xl");
+  cursor: pointer;
+  box-shadow: map-get($shadows, "lg");
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+}
+
+// --- RIGHT Side ---
+.fixed-actions-right {
+  @extend %fixed-action-container;
+  right: 25px;
+  align-items: center; // Center items vertically within column
+
+  &__settings-popup-toggler {
+    position: relative;
+  }
+
+  .scroll-to-top,
+  .settings-toggle {
+    @extend %fixed-action-button;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+
+    @include interactive-states {
+      color: var(--color-primary);
+      background-color: var(--color-on-primary);
+      transform: translateY(-2px);
+    }
+  }
+
+  .scroll-to-top {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+// If the body has an open settings popup, style the toggle button
+body:has(.settings-popup.is-open) .settings-toggle {
+  color: var(--color-primary);
+  background-color: var(--color-on-primary);
+  transform: translateY(-2px);
+}
+
+// --- LEFT Side ---
+.fixed-actions-left {
+  @extend %fixed-action-container;
+  left: 25px;
+  align-items: center;
+
+  .whatsapp-button {
+    @extend %fixed-action-button;
+    background-color: #25d366; // Official WhatsApp Green
+    color: #ffffff;
+
+    @include interactive-states {
+      background-color: #128c7e; // Darker WhatsApp Green
+      transform: translateY(-2px);
+    }
+
+    // Specific icon adjustment if needed
+    .icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

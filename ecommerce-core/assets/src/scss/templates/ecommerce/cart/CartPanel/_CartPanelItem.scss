@@ -1,0 +1,156 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.cart-panel-item {
+  display: flex;
+  flex-direction: column; // The main item is now a vertical container
+  gap: map-get($spacing, "3"); // Gap between content and actions
+  padding: map-get($spacing, "4");
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-background-muted);
+  }
+
+  // New content wrapper for image and details
+  &__content {
+    display: flex;
+    gap: map-get($spacing, "4");
+  }
+
+  &__image {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+
+    a {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 1px solid var(--color-border-light);
+      border-radius: map-get($border-radius, "md");
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; // for text-overflow
+  }
+
+  &__name {
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: map-get($font-sizes, "sm");
+    margin-bottom: map-get($spacing, "1");
+    line-height: 1.3;
+    @include truncate-lines(2);
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  &__meta {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-text-muted);
+    margin-bottom: map-get($spacing, "3");
+  }
+
+  &__footer {
+    margin-top: auto; // Push this container to the bottom
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    // --- RESPONSIVE STYLES FOR SMALL SCREENS ---
+    @include respond-down-to("2xs") {
+      flex-direction: column;
+      align-items: flex-start; // Align items to the left
+      gap: map-get($spacing, "3"); // Add vertical gap between stacked items
+    }
+  }
+
+  &__footer-group {
+    display: flex;
+    flex-direction: column;
+
+    // Center the quantity control group on larger screens
+    &--quantity {
+      align-items: center;
+      // On small screens, align it to the start like the others
+      @include respond-down-to("2xs") {
+        align-items: flex-start;
+      }
+    }
+  }
+
+  &__footer-label {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-text-muted);
+    margin-bottom: map-get($spacing, "1");
+  }
+
+  &__quantity-controls {
+    // The QuantityControl component will sit in the middle
+    flex-shrink: 0; // Prevent it from shrinking
+
+    .quantity-control__button {
+      @include flex-center;
+      width: 28px;
+      height: 28px;
+      font-size: map-get($font-sizes, "lg");
+    }
+
+    .quantity-control__input {
+      width: 40px;
+      height: 28px;
+      font-size: map-get($font-sizes, "sm");
+
+      @include respond-down-to("xs") {
+        width: 28px;
+      }
+    }
+  }
+
+  &__price {
+    // Price per unit
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    text-align: left;
+  }
+
+  &__line-total {
+    // Total price for the line
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    text-align: right;
+  }
+}
+
+// --- Promo Badge Style (Copied from CartPageItem) ---
+.cart-item-promo-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: map-get($font-weights, "bold");
+  text-transform: uppercase;
+  color: #ffffff;
+  background-color: var(--color-info);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  width: fit-content;
+  background: linear-gradient(135deg, var(--color-info) 0%, oklch(from var(--color-info) 40% c h) 100%);
+}

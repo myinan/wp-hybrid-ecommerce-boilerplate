@@ -1,0 +1,247 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+// Wrapper behaves exactly like .cart-page-item-wrapper
+.page-saved-for-later-item-wrapper {
+  background-color: var(
+    --color-background-muted
+  ); // Muted background to indicate inactive state
+  border: 1px dashed var(--color-border); // Dashed border to differentiate from active items
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "6");
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  opacity: 0.85; // Slight transparency
+
+  &:hover {
+    background-color: var(
+      --card-background
+    ); // Restore card background on hover
+    border-style: solid; // Restore solid border
+    border-color: var(--color-border-light);
+    opacity: 1;
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+
+    // Restore image color on hover
+    .page-saved-for-later-item__image-link img {
+      filter: grayscale(0);
+      opacity: 1;
+    }
+  }
+}
+
+// The inner grid container
+.page-saved-for-later-item {
+  display: grid;
+  // Layout: Image | Details (Grow) | Price & Buttons (Auto width)
+  grid-template-columns: 100px 1fr auto;
+  gap: map-get($spacing, "6");
+  align-items: center;
+
+  @include respond-down-to("md") {
+    grid-template-columns: 80px 1fr;
+    grid-template-areas:
+      "image details"
+      "action action";
+    gap: map-get($spacing, "3");
+  }
+
+  // --- 1. Image Column ---
+  &__image-col {
+    @include respond-down-to("md") {
+      grid-area: image;
+    }
+  }
+
+  &__image-link {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: map-get($border-radius, "md");
+    overflow: hidden;
+    border: 1px solid var(--color-border-light);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // Initial "disabled" look for image
+      filter: grayscale(100%);
+      opacity: 0.8;
+      transition:
+        filter 0.3s ease,
+        opacity 0.3s ease;
+    }
+  }
+
+  // --- 2. Details Column ---
+  &__details-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: map-get($spacing, "1");
+    min-width: 0;
+
+    @include respond-down-to("md") {
+      grid-area: details;
+    }
+  }
+
+  &__name {
+    width: max-content;
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-secondary); // Muted text color by default
+    text-decoration: none;
+    font-size: map-get($font-sizes, "base");
+    line-height: 1.3;
+    transition: color 0.2s ease;
+
+    .page-saved-for-later-item-wrapper:hover & {
+      color: var(--color-text-primary); // Restore primary color on hover
+    }
+
+    &:hover {
+      color: var(--color-primary) !important;
+    }
+
+    @include respond-down-to("xs") {
+      width: fit-content;
+    }
+  }
+
+  &__meta {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-muted); // Use muted color
+    margin-bottom: map-get($spacing, "1");
+
+    div {
+      margin-bottom: 2px;
+    }
+
+    strong {
+      color: var(--color-text-secondary); // Slightly lighter than primary
+      font-weight: map-get($font-weights, "medium");
+    }
+  }
+
+  &__stock-status {
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "medium");
+    margin-top: map-get($spacing, "1");
+
+    .is-in-stock {
+      color: var(--color-success);
+    }
+    .is-out-of-stock {
+      color: var(--color-danger);
+    }
+  }
+
+  // --- 3. Action Column (Price + Buttons) ---
+  &__action-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: map-get($spacing, "3");
+    text-align: right;
+
+    @include respond-down-to("md") {
+      grid-area: action;
+      align-items: center; // Center alignment for price and buttons on mobile
+      text-align: left;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: map-get($spacing, "2");
+      border-top: 1px dashed var(--color-border-light);
+      padding-top: map-get($spacing, "3");
+    }
+
+    @include respond-down-to("xs") {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+  }
+
+  &__price-wrapper {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary); // Muted price
+    display: flex;
+    flex-direction: column; // Stack regular/sale vertically on desktop
+    gap: 0;
+
+    .page-saved-for-later-item-wrapper:hover & {
+      color: var(--color-text-primary);
+    }
+
+    @include respond-down-to("md") {
+      flex-direction: row;
+      gap: map-get($spacing, "2");
+      align-items: baseline;
+    }
+  }
+
+  &__regular-price {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+    font-size: 0.9em;
+  }
+
+  &__sale-price {
+    color: var(--color-success);
+    font-weight: map-get($font-weights, "semibold");
+  }
+
+  &__price {
+    font-weight: map-get($font-weights, "semibold");
+  }
+
+  // Wrapper for buttons to group them
+  &__buttons {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+
+    @include respond-down-to("md") {
+      margin-left: auto;
+    }
+
+    @include respond-down-to("xs") {
+      margin-left: 0;
+    }
+  }
+
+  &__btn {
+    white-space: nowrap;
+    font-size: map-get($font-sizes, "sm");
+
+    &--move {
+      @include components.component-btn-primary(
+        $padding: map-get($spacing, "2") map-get($spacing, "4")
+      );
+    }
+
+    &--remove {
+      @include components.component-btn-destructive(
+        $padding: map-get($spacing, "2") map-get($spacing, "4")
+      );
+      // Make remove button subtle until hover
+      background-color: transparent;
+      color: var(--color-text-muted);
+      border-color: var(--color-border);
+
+      &:hover:not(:disabled) {
+        background-color: var(--color-danger);
+        color: var(--color-on-danger);
+        border-color: var(--color-danger);
+      }
+    }
+  }
+}

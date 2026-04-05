@@ -1,0 +1,85 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.place-order-actions {
+  margin-top: map-get($spacing, "6");
+  padding-top: map-get($spacing, "6");
+  border-top: 1px dashed var(--color-border-light);
+  animation: fadeInUp 0.3s ease-out;
+  flex-shrink: 0;
+
+  // --- Checkbox styles (adapted for this context) ---
+  .checkout-agreements {
+    margin-bottom: map-get($spacing, "4");
+
+    .checkbox-label {
+      align-items: flex-start;
+      gap: map-get($spacing, "3");
+      cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+      margin-top: 0.25em; // Align with text
+    }
+
+    .checkbox-text {
+      font-size: 0.9em;
+      line-height: 1.4;
+      color: var(--color-text-secondary);
+
+      a {
+        text-decoration: underline;
+        color: var(--color-primary);
+
+        &:hover {
+          color: var(--color-primary-dark);
+        }
+      }
+    }
+  }
+
+  // --- Button styles ---
+  &__button {
+    @include components.component-btn-primary;
+    width: 100%;
+    height: 50px;
+    gap: map-get($spacing, "3");
+    padding: map-get($spacing, "8");
+    font-size: map-get($font-sizes, "xl");
+    box-shadow: 0 4px 6px -1px rgba(var(--color-primary-rgb), 0.2);
+
+    .loader-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid currentColor;
+      border-bottom-color: transparent;
+      border-radius: 50%;
+      display: inline-block;
+      animation: fullRotate 1s linear infinite;
+    }
+
+    .icon {
+      width: 2em;
+      height: 2em;
+    }
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  // --- Secure notice styles ---
+  &__secure-notice {
+    @include flex-center;
+    gap: map-get($spacing, "2");
+    margin-top: map-get($spacing, "3");
+    color: var(--color-text-muted);
+    font-size: map-get($font-sizes, "xs");
+
+    .icon {
+      font-size: map-get($font-sizes, "sm");
+    }
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-header {
+  margin-bottom: map-get($spacing, "8");
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: map-get($line-heights, "tight");
+    margin: 0;
+    color: var(--color-text-primary);
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__separator {
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+    margin-top: map-get($spacing, "4");
+    border-radius: map-get($border-radius, "sm");
+  }
+}

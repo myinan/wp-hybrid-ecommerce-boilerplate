@@ -1,0 +1,112 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+// Settings Popup
+.settings-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: map-get($z-indexes, "settings-popup");
+  width: 280px;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  border-radius: map-get($border-radius, "lg");
+  box-shadow: map-get($shadows, "xl");
+  border: 1px solid var(--color-border);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px) scale(0.95);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0s 0.25s;
+
+  @include respond-down-to("sm") {
+    bottom: 85px;
+    right: 15px;
+  }
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s;
+  }
+
+  &__header {
+    @include flex(space-between, center);
+    padding: map-get($spacing, "3") map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0;
+  }
+
+  &__close {
+    @include components.component-btn-close(
+      $size: 28px,
+      $font-size: map-get($font-sizes, "lg")
+    );
+  }
+
+  &__body {
+    padding: map-get($spacing, "2") map-get($spacing, "4");
+    font-size: map-get($font-sizes, "sm");
+
+    .settings-option {
+      @include flex(space-between, center);
+      padding: map-get($spacing, "3") 0;
+      border-bottom: 1px solid var(--color-border-light);
+      gap: map-get($spacing, "4"); // Ensure gap between label and control
+
+      &:last-of-type {
+        border-bottom: none;
+      }
+
+      label {
+        font-weight: map-get($font-weights, "semibold");
+        color: var(--color-text-primary);
+        flex-shrink: 0; // Prevent label from squashing
+      }
+    }
+  }
+
+  // --- NEW: Cookie Preferences Button Style ---
+  &__action-btn {
+    @include flex(center, center);
+    gap: map-get($spacing, "2");
+    background-color: var(--color-background-muted);
+    border: 1px solid var(--color-border-light);
+    padding: map-get($spacing, "1") map-get($spacing, "3");
+    border-radius: map-get($border-radius, "md");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "medium");
+
+    .icon {
+      font-size: 1.1em;
+      color: var(--color-text-muted);
+      transition: color 0.2s ease;
+    }
+
+    @include interactive-states {
+      background-color: var(--color-background);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+
+      .icon {
+        color: var(--color-primary);
+      }
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+}

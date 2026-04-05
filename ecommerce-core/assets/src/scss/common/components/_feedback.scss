@@ -1,0 +1,43 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// --- Loader Styles & Overlay Mixin ---
+
+/**
+ * A reusable mixin for creating a semi-transparent overlay
+ * with a centered loader.
+ *
+ * @param {Number} $z-index - The z-index for the overlay.
+ */
+@mixin loader-overlay-mixin($z-index: 5) {
+  @include fill-parent;
+  @include flex-center;
+  background-color: color-mix(
+    in srgb,
+    var(--color-background) 70%,
+    transparent
+  );
+  z-index: $z-index;
+  pointer-events: none; // Allow clicks to pass through if needed
+}
+
+.loader {
+  // Define custom properties with default values for a standard size loader
+  --loader-size: 48px;
+  // Calculate border width based on size for scalability
+  --loader-border-width: calc(var(--loader-size) / 10);
+
+  width: var(--loader-size);
+  height: var(--loader-size);
+  border: var(--loader-border-width) solid var(--color-primary);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: fullRotate 1s linear infinite;
+}
+
+.is-gift {
+  color: var(--color-success);
+  font-weight: map-get($font-weights, "semibold");
+}

@@ -1,0 +1,97 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.order-page-skeleton {
+  max-width: map-get($sizing, "container-standard");
+  margin: 0 auto;
+  padding: 0 map-get($spacing, "6");
+
+  // --- 1. Header ---
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: map-get($spacing, "8") 0;
+    margin-bottom: map-get($spacing, "8");
+    border-bottom: 1px dashed var(--color-border-light);
+  }
+
+  &__icon {
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  // --- 2. Summary Grid ---
+  &__summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: map-get($spacing, "4");
+    background-color: var(--color-background-light);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    padding: map-get($spacing, "6");
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  &__summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // --- 3. Items List ---
+  &__items {
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  &__items-header {
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  &__items-list {
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+    background-color: var(--color-background);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  // --- 4. Addresses ---
+  &__addresses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "6");
+    margin-bottom: map-get($spacing, "8");
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__address-card {
+    // Mimic OrderAddressCard styling logic
+    padding: map-get($spacing, "4");
+    // Skeleton usually looks better without a background box here to match text flow,
+    // or we can add a border if the real component has one.
+    // Assuming simple text layout based on OrderAddressCard component structure.
+  }
+
+  // --- 5. Totals ---
+  &__totals {
+    background-color: var(--color-background-light);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    padding: map-get($spacing, "6");
+    margin-bottom: map-get($spacing, "8");
+  }
+}

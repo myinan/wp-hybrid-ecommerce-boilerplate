@@ -1,0 +1,106 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.top-bar-noc {
+  background-color: var(--color-background-light); // Light/White background
+  border-bottom: 1px solid var(--color-border-light);
+  font-family: var(--font-family-primary);
+  font-size: map-get($font-sizes, "xs");
+  color: var(--color-text-secondary);
+  padding: map-get($spacing, "2") 0;
+
+  // Remove to display the component in smaller viewports
+  @include respond-down-to("lg") {
+    display: none;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-2xl");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include respond-down-to("lg") {
+      flex-direction: column;
+      gap: map-get($spacing, "2");
+    }
+  }
+
+  // --- Left: Announcement ---
+  &__left {
+    flex: 1;
+    // Limit width so it doesn't push right content too far if text is long
+    max-width: 50%;
+
+    @include respond-down-to("lg") {
+      max-width: 100%;
+      text-align: center;
+    }
+  }
+
+  // --- Right: Menu + Switchers ---
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "6");
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "normal");
+
+    @include respond-down-to("sm") {
+      display: none; // Hide utility links on mobile to save space
+    }
+  }
+
+  &__nav {
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: map-get($spacing, "4");
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--color-text-secondary);
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-text-link-hover);
+      }
+    }
+  }
+
+  &__switchers {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "3");
+  }
+
+  &__separator {
+    color: var(--color-border);
+  }
+}
+
+// Scoped Swiper Styles
+.top-bar-noc .top-bar-swiper {
+  height: 50px;
+  overflow: hidden;
+
+  @include respond-down-to("xs") {
+    height: 40px;
+  }
+
+  .swiper-slide {
+    display: flex;
+    align-items: center;
+    // Left align text based on design
+    justify-content: flex-start;
+
+    @include respond-down-to("lg") {
+      justify-content: center;
+    }
+  }
+}

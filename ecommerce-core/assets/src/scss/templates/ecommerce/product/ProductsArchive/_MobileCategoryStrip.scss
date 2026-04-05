@@ -1,0 +1,93 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.mobile-category-strip {
+  display: block;
+  margin: 0;
+  margin-bottom: map-get($spacing, "6");
+
+  @include respond-up-from("lg") {
+    display: none;
+  }
+
+  &__skeleton-track {
+    display: flex;
+    overflow: hidden;
+    background-color: var(--color-primary);
+    margin: 0 calc(#{map-get($spacing, "4")} * -1);
+  }
+
+  &__row {
+    width: auto;
+    margin: 0 calc(#{map-get($spacing, "4")} * -1);
+
+    .swiper-slide {
+      width: auto !important;
+    }
+
+    // Smooth appearance of sub-rows
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  // --- ROW 1 (Dark/Primary) ---
+  &__row--l1 {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    z-index: 3;
+    position: relative;
+  }
+
+  // --- ROW 2 (Medium/Muted) ---
+  &__row--l2 {
+    background-color: var(--color-background-muted);
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-secondary);
+    z-index: 2;
+  }
+
+  // --- ROW 3 (Lightest) ---
+  &__row--l3 {
+    background-color: var(--color-background-light);
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-muted);
+    z-index: 1;
+  }
+
+  &__item {
+    display: block;
+    appearance: none;
+    background: none;
+    border: none;
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    padding: map-get($spacing, "3") map-get($spacing, "5");
+    color: inherit;
+    border-right: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+
+    &:hover {
+      background-color: color-mix(in srgb, #ffffff 10%, transparent);
+    }
+
+    &.is-active {
+      background-color: var(--color-primary-interactive);
+      color: var(--color-on-primary);
+      font-weight: map-get($font-weights, "bold");
+    }
+
+    // Modifier for rows 2 and 3
+    &--sub {
+      padding: map-get($spacing, "2") map-get($spacing, "4");
+      font-size: map-get($font-sizes, "xs");
+
+      &.is-active {
+        // Active sub-items get a distinct look (white background, primary text)
+        background-color: var(--color-background);
+        color: var(--color-primary);
+        border-color: var(--color-border-light);
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Import component-specific styles directly
+@use "./MobileToolbar";
+@use "./MobileCategoryStrip";
+@use "./ProductsToolbar";
+@use "./ActiveFilters";
+@use "./ProductsGrid";
+@use "./ProductsPagination";
+@use "./FilterSidebar/FilterSidebar";
+@use "./FilterSidebar/FilterSidebarOffcanvas";
+
+// The main container for the entire feature
+.products-archive {
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-2xl");
+    margin: map-get($spacing, "12") auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("lg") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: map-get($spacing, "10");
+    align-items: flex-start;
+
+    @include respond-down-to("lg") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__sidebar {
+    position: sticky;
+    top: calc(80px + #{map-get($spacing, "8")}); // Header height + spacing
+
+    @include respond-down-to("lg") {
+      display: none; // Hide the sidebar on smaller screens
+    }
+  }
+
+  &__main {
+    min-width: 0;
+  }
+}

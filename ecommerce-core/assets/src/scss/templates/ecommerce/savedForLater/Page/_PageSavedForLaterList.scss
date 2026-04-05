@@ -1,0 +1,22 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.page-saved-for-later-list {
+  margin-top: map-get($spacing, "12");
+  padding-top: map-get($spacing, "8");
+  border-top: 1px solid var(--color-border-light);
+
+  &__title {
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "6");
+    color: var(--color-text-primary);
+  }
+
+  &__grid {
+    max-width: map-get($sizing, "container-standard");
+    display: grid;
+    margin: 0 auto;
+    gap: map-get($spacing, "4");
+  }
+}

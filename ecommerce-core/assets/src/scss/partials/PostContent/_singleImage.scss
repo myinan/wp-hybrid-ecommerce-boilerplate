@@ -1,0 +1,31 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-image {
+  margin-bottom: map-get($spacing, "8");
+
+  &__figure {
+    margin: 0;
+    text-align: center;
+    background-color: var(--color-background-muted);
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+  }
+
+  &__img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &__caption {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    padding: map-get($spacing, "3") map-get($spacing, "4");
+    background-color: var(--color-background-light);
+    border-top: 1px solid var(--color-border-light);
+  }
+}

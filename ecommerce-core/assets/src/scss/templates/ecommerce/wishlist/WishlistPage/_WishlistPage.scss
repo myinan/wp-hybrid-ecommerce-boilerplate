@@ -1,0 +1,57 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+@use "./WishlistTable";
+
+.wishlist-page {
+  max-width: map-get($sizing, "container-wide");
+  margin: map-get($spacing, "12") auto;
+  padding: 0 map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+  min-height: 60vh;
+
+  @include respond-down-to("lg") {
+    padding: 0 map-get($spacing, "2");
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "8");
+    color: var(--color-text-primary);
+
+    @include respond-down-to("lg") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  &__message {
+    padding: map-get($spacing, "8");
+    border: 1px dashed var(--color-border);
+    border-radius: map-get($border-radius, "lg");
+    text-align: center;
+    color: var(--color-text-secondary);
+
+    &--error {
+      border-color: var(--color-danger);
+      color: var(--color-danger);
+    }
+  }
+
+  // Empty State
+  &--empty {
+    display: flex;
+    flex-direction: column;
+    min-height: 60vh;
+
+    // Reset inherited margins/padding if nested
+    margin: 0 auto;
+    width: 100%;
+
+    .empty-state {
+      margin: auto;
+      width: 100%;
+    }
+  }
+}

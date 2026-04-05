@@ -1,0 +1,74 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+// Styles specific to the ProductPriceDetails component
+.product-info-details {
+  // Main wrapper handles vertical stacking of Price vs Badges
+  &__price-wrapper {
+    display: flex;
+    flex-direction: column; // Stack items vertically
+    align-items: flex-start; // Left align
+    gap: map-get($spacing, "2");
+    margin-bottom: map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      margin-bottom: map-get($spacing, "4");
+    }
+  }
+
+  // Contextual override for ProductPriceDisplay size
+  &__price {
+    font-size: map-get($font-sizes, "2xl"); // Made slightly larger for emphasis
+    font-weight: map-get($font-weights, "bold");
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "xl");
+    }
+  }
+
+  // Container for the badges row
+  &__badges {
+    display: flex;
+    flex-wrap: wrap; // Allow wrapping on very small screens
+    align-items: center;
+    gap: map-get($spacing, "3"); // Space between badges
+  }
+
+  // Shared badge base styles
+  &__sale-badge,
+  &__stock-badge {
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "semibold");
+    padding: map-get($spacing, "1") map-get($spacing, "2");
+    border-radius: map-get($border-radius, "md");
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  &__sale-badge {
+    background-color: #cf3193; // Custom brand pink for sale badges
+    color: #ffffff; // Forced white for contrast
+    
+    // --- MODIFIER ---
+    &--promo {
+      background-color: var(--color-info);
+      // Optional: Gradient to match the card badge
+      background: linear-gradient(135deg, var(--color-info) 0%, oklch(from var(--color-info) 40% c h) 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+  }
+
+  &__stock-badge {
+    &--out-of-stock {
+      background-color: var(--color-background-muted);
+      color: var(--color-text-muted);
+      border: 1px solid var(--color-border-light);
+    }
+
+    &--low-stock {
+      background-color: var(--color-warning);
+      color: var(--color-text-on-warning);
+      border: 1px solid transparent;
+    }
+  }
+}

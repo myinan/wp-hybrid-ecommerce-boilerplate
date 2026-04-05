@@ -1,0 +1,107 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+@use "./sellerInfo";
+
+.legal-page {
+  font-family: var(--font-family-primary);
+  min-height: 60vh;
+  margin: map-get($spacing, "12") auto;
+
+  &__container {
+    max-width: map-get($sizing, "container-narrow");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin-bottom: map-get($spacing, "10");
+    color: var(--color-text-primary);
+    text-align: center;
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+  }
+
+  &__card {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  &__body {
+    padding: map-get($spacing, "10");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "loose");
+
+    @include respond-down-to("sm") {
+      padding: map-get($spacing, "6");
+    }
+
+    // Target generic WYSIWYG elements within the legal text
+    h2,
+    h3,
+    h4 {
+      color: var(--color-text-primary);
+      font-family: var(--font-family-secondary);
+      font-weight: map-get($font-weights, "semibold");
+      margin-top: map-get($spacing, "8");
+      margin-bottom: map-get($spacing, "4");
+    }
+
+    h2 {
+      font-size: map-get($font-sizes, "2xl");
+      border-bottom: 1px solid var(--color-border-light);
+      padding-bottom: map-get($spacing, "2");
+    }
+
+    h3 {
+      font-size: map-get($font-sizes, "xl");
+    }
+
+    p {
+      margin-bottom: map-get($spacing, "4");
+    }
+
+    ul,
+    ol {
+      margin-bottom: map-get($spacing, "6");
+      padding-left: map-get($spacing, "6");
+
+      li {
+        margin-bottom: map-get($spacing, "2");
+      }
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+    ol {
+      list-style-type: decimal;
+    }
+
+    a {
+      color: var(--color-text-link);
+      text-decoration: underline;
+      &:hover {
+        color: var(--color-text-link-hover);
+      }
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-style: italic;
+    padding: map-get($spacing, "10");
+  }
+}

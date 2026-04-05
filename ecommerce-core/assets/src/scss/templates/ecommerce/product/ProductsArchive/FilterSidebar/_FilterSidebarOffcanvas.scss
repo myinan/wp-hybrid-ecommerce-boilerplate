@@ -1,0 +1,35 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+// This rule prevents the main body from scrolling when the filter is open
+body.mobile-filter-open {
+  overflow: hidden;
+}
+
+// Set the specific z-index for this component
+.filter-sidebar-offcanvas-wrapper {
+  z-index: map-get($z-indexes, "filter-offcanvas-wrapper");
+}
+
+.filter-sidebar-offcanvas {
+  &__panel {
+    width: 450px;
+
+    @include respond-down-to("sm") {
+      width: 350px;
+    }
+  }
+
+  &__body {
+    // The inner FilterSidebar component needs some adjustments
+    .filter-sidebar {
+      max-height: none;
+      border: none;
+      border-radius: 0;
+    }
+
+    .filter-sidebar__header {
+      display: none; // Hide the inner header, we have one in the offcanvas
+    }
+  }
+}

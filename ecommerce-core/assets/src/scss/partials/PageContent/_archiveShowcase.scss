@@ -1,0 +1,402 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// --- Helper Mixin for Video Zoom ---
+@mixin apply-video-zoom($scale) {
+  .archive-showcase-item__video-container {
+    width: $scale;
+    height: $scale;
+  }
+}
+
+// --- Local Mixin for Horizontal Layout (Full Width Cards) ---
+@mixin showcase-horizontal-layout($reverse: false) {
+  display: block;
+  position: relative;
+
+  .archive-showcase-item__media-wrapper {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    padding-bottom: 0;
+  }
+
+  .archive-showcase-item__content {
+    position: absolute;
+    bottom: map-get($spacing, "8");
+    left: map-get($spacing, "8");
+    width: auto;
+    max-width: 60%;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  @if $reverse {
+    .archive-showcase-item__content {
+      left: auto;
+      right: map-get($spacing, "8");
+      text-align: right;
+      .archive-showcase-item__title a {
+        margin-left: auto;
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+// ---  Handle Blur State ---
+// Applies blur to children and scales the image to hide white edges
+@mixin apply-blur-state($width) {
+  width: $width;
+
+  .archive-showcase-item__media-wrapper {
+    filter: blur(5px); // Stronger blur
+    transform: scale(1.1); // Scale up to crop the blurry edges
+  }
+
+  .archive-showcase-item__content {
+    filter: blur(4px);
+    opacity: 0.6; // Fade out text slightly
+  }
+}
+
+.archive-showcase {
+  background-color: var(--color-background);
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+
+    @include respond-down-to("md") {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__pagination {
+    margin-top: map-get($spacing, "12");
+    text-align: center;
+    padding-bottom: map-get($spacing, "12");
+
+    .page-numbers {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0.5rem;
+      border: 1px solid var(--color-border);
+      margin: 0 0.25rem;
+      text-decoration: none;
+      color: var(--color-text-primary);
+      border-radius: map-get($border-radius, "md");
+      transition: all 0.2s ease;
+
+      &.current,
+      &:hover {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        border-color: var(--color-primary);
+      }
+    }
+  }
+}
+
+.archive-showcase-item {
+  position: relative;
+  z-index: 0;
+  background-color: var(--color-background);
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+
+  // Transition width on the item itself
+  transition: width 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+
+  // --- ALTERNATING COLOR LOGIC ---
+  @mixin style-primary {
+    .archive-showcase-item__title a {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  @mixin style-secondary {
+    .archive-showcase-item__title a {
+      background-color: var(--color-background);
+      color: var(--color-primary);
+    }
+  }
+
+  // --- GRID & STYLE PATTERN (3 - 1 - 2 - 1) ---
+  @media screen and (min-width: 769px) {
+    // ============================================================
+    // ROW 1: 3 ITEMS (Items 1, 2, 3)
+    // Base: 33.33% | Hovered: 40% | Others: 30%
+    // ============================================================
+    &:nth-child(7n + 1),
+    &:nth-child(7n + 2),
+    &:nth-child(7n + 3) {
+      width: 33.333%;
+      @include style-primary;
+      @include apply-video-zoom(250%);
+
+      .archive-showcase-item__media-wrapper {
+        min-height: 700px;
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      .archive-showcase-item__content {
+        transition:
+          opacity 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      &:hover {
+        width: 40%;
+        z-index: 1;
+        // Reset children in case they were blurred
+        .archive-showcase-item__media-wrapper {
+          transform: scale(1);
+          filter: none;
+        }
+        .archive-showcase-item__content {
+          filter: none;
+          opacity: 1;
+        }
+      }
+    }
+
+    // --- BLUR LOGIC FOR ROW 1 ---
+    &:nth-child(7n + 1):hover ~ &:nth-child(7n + 2),
+    &:nth-child(7n + 1):hover ~ &:nth-child(7n + 3) {
+      @include apply-blur-state(30%);
+    }
+
+    &:nth-child(7n + 1):has(~ &:nth-child(7n + 2):hover) {
+      @include apply-blur-state(30%);
+    }
+    &:nth-child(7n + 2):hover ~ &:nth-child(7n + 3) {
+      @include apply-blur-state(30%);
+    }
+
+    &:nth-child(7n + 1):has(~ &:nth-child(7n + 3):hover),
+    &:nth-child(7n + 2):has(~ &:nth-child(7n + 3):hover) {
+      @include apply-blur-state(30%);
+    }
+
+    // ============================================================
+    // ROW 2: 1 ITEM (Item 4)
+    // ============================================================
+    &:nth-child(7n + 4) {
+      width: 100%;
+      @include showcase-horizontal-layout;
+      @include style-secondary;
+      @include apply-video-zoom(300%);
+    }
+
+    // ============================================================
+    // ROW 3: 2 ITEMS (Items 5, 6)
+    // Base: 50% | Hovered: 60% | Others: 40%
+    // ============================================================
+    &:nth-child(7n + 5),
+    &:nth-child(7n + 6) {
+      width: 50%;
+      @include style-primary;
+      @include apply-video-zoom(300%);
+
+      .archive-showcase-item__media-wrapper {
+        min-height: 700px;
+        transition:
+          transform 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      .archive-showcase-item__content {
+        transition:
+          opacity 0.5s ease,
+          filter 0.5s ease;
+      }
+
+      &:hover {
+        width: 60%;
+        z-index: 1;
+        .archive-showcase-item__media-wrapper {
+          transform: scale(1);
+          filter: none;
+        }
+        .archive-showcase-item__content {
+          filter: none;
+          opacity: 1;
+        }
+      }
+    }
+
+    // --- BLUR LOGIC FOR ROW 3 ---
+    &:nth-child(7n + 5):hover ~ &:nth-child(7n + 6) {
+      @include apply-blur-state(40%);
+    }
+
+    &:nth-child(7n + 5):has(~ &:nth-child(7n + 6):hover) {
+      @include apply-blur-state(40%);
+    }
+
+    // ============================================================
+    // ROW 4: 1 ITEM (Item 7)
+    // ============================================================
+    &:nth-child(7n + 7) {
+      width: 100%;
+      @include showcase-horizontal-layout($reverse: true);
+      @include style-secondary;
+      @include apply-video-zoom(225%);
+    }
+  }
+
+  // --- Mobile Styles ---
+  @include respond-down-to("md") {
+    width: 100% !important;
+    min-height: 500px;
+
+    // Ensure no blur leaks into mobile view
+    .archive-showcase-item__media-wrapper,
+    .archive-showcase-item__content {
+      filter: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+
+    @include style-primary;
+    @include apply-video-zoom(175%);
+
+    .archive-showcase-item__content {
+      bottom: map-get($spacing, "4");
+      left: map-get($spacing, "4");
+      right: map-get($spacing, "4");
+    }
+  }
+
+  &__media-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    background-color: black;
+    overflow: hidden;
+  }
+
+  &__link-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 10;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    z-index: 1;
+  }
+
+  &:hover &__image {
+    transform: scale(1.05);
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-muted);
+  }
+
+  &__video-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      border: none;
+      object-fit: cover;
+    }
+  }
+
+  &__play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    z-index: 4;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  &:hover:not(.is-playing) &__play-icon {
+    opacity: 1;
+  }
+
+  &__content {
+    position: absolute;
+    bottom: map-get($spacing, "6");
+    left: map-get($spacing, "6");
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 80%;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "lg");
+    margin: 0;
+    line-height: 1.2;
+
+    a {
+      display: inline-block;
+      text-decoration: none;
+      padding: map-get($spacing, "3") map-get($spacing, "5");
+      transition: all 0.3s ease;
+      box-shadow: map-get($shadows, "md");
+      text-transform: uppercase;
+      font-weight: map-get($font-weights, "bold");
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &__excerpt,
+  &__button {
+    display: none;
+  }
+}

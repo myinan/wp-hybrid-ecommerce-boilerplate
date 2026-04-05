@@ -1,0 +1,78 @@
+{
+  "comingSoon": {
+    "title": "COMING SOON!"
+  },
+  "header": {
+    "noc": {
+      "onlineSupport": "Online Support"
+    }
+  },
+  "mobileMenuOffcanvas": {
+    "tabMenu": "Menu",
+    "tabCategories": "Categories",
+    "contactTitle": "Contact Us",
+    "followUsTitle": "Follow Us",
+    "allCategoryProducts": "All {{categoryName}} Products"
+  },
+  "mobileMenu": {
+    "shopping": "Shopping",
+    "corporate": "Corporate",
+    "legal": "Legal"
+  },
+  "footer": {
+    "softwareAndDesignBy": "Software & Design :",
+    "discoverTitle": "Site Map",
+    "contactTitle": "Store Information",
+    "quickLinksTitle": "Quick Links",
+    "shopLinksTitle": "Shop",
+    "legalLinksTitle": "Legal",
+    "locationLabel": "Location:",
+    "phoneLabel": "Phone:",
+    "emailLabel": "Email:"
+  },
+  "404Page": {
+    "title": "Oops! Page Not Found.",
+    "message": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+    "buttonText": "Go to Homepage"
+  },
+  "comingSoonPage": {
+    "title": "We're Launching Soon!",
+    "message": "Our website is currently under construction. We are working hard to bring you a new and exciting experience. Please check back later!"
+  },
+  "contactPage": {
+    "title": "Contact Us",
+    "infoTitle": "Contact Information",
+    "addressLabel": "Our Address",
+    "phoneLabel": "Call Us",
+    "emailLabel": "Email Us",
+    "mapTitle": "Our Location"
+  },
+  "archiveList": {
+    "service": {
+      "title": "Explore Our Services",
+      "buttonText": "View Details"
+    },
+    "project": {
+      "title": "Explore Our Projects",
+      "buttonText": "View Details"
+    },
+    "post": {
+      "title": "Explore Our Work",
+      "buttonText": "Read More"
+    },
+    "noItemsFound": "No items found."
+  },
+  "postSidebar": {
+    "recentPosts": "Recent Posts",
+    "otherProjects": "Other Projects",
+    "otherServices": "Other Services"
+  },
+  "email": {
+    "passwordReset": {
+      "subject": "Password Reset Request for {{siteName}}",
+      "heading": "Password Reset Request",
+      "message": "<p>We received a request to reset the password for the account associated with username: <strong>{{username}}</strong>.</p><p>You can reset your password by clicking the link below:</p><p><a href='{{resetUrl}}' style='background-color: #22c55e; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;'>Reset Password</a></p>",
+      "ignore": "If you did not request a password reset, please ignore this email. No changes have been made to your account."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@use "./singlePost";
+
+// The .single-project layout will inherit all styles from .single-post.
+.single-project {
+  @extend .single-post;
+
+  &__container {
+    @extend .single-post__container;
+  }
+  &__main {
+    @extend .single-post__main;
+  }
+  &__sidebar {
+    @extend .single-post__sidebar;
+  }
+}

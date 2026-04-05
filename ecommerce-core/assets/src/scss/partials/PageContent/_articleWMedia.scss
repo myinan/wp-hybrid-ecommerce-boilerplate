@@ -1,0 +1,193 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.article-w-media {
+  padding: map-get($spacing, "16") 0;
+  background-color: var(--color-background-muted);
+  font-family: var(--font-family-primary);
+
+  // Added border: #eceaed converted to OKLCH
+  border-top: 5px solid oklch(93.6% 0.005 286);
+  border-bottom: 5px solid oklch(93.6% 0.005 286);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "10") 0;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-wide");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__grid {
+    display: grid;
+    // Default: Media Left, Content Right
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "media content";
+    gap: map-get($spacing, "16"); // Increased gap for better breathing room
+    align-items: center;
+
+    @include respond-down-to("lg") {
+      gap: map-get($spacing, "8");
+      grid-template-columns: 1fr;
+      // Stack: Media Top, Content Bottom
+      grid-template-areas:
+        "media"
+        "content";
+    }
+  }
+
+  // --- Reverse Layout ---
+  &--reverse {
+    .article-w-media__grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "content media";
+
+      @include respond-down-to("lg") {
+        grid-template-columns: 1fr;
+        // Keep Media on top on mobile
+        grid-template-areas:
+          "media"
+          "content";
+      }
+    }
+  }
+
+  &__media-col {
+    grid-area: media;
+  }
+
+  &__content-col {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__media-wrapper {
+    position: relative;
+    width: 100%;
+    // Fixed Height
+    height: 700px;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    background-color: var(--color-background-muted);
+
+    // Explicitly using the mixin here.
+    // NOTE: The mixin uses & to refer to the parent selector.
+    // Since we are inside .article-w-media__media-wrapper, passing it as the 2nd arg
+    // ensures the pseudo-element is attached to THIS element.
+    @include image-hover-scale-ripple(
+      ".article-w-media__image",
+      "&" // Use ampersand to refer to current selector (.article-w-media__media-wrapper)
+    );
+
+    @include respond-down-to("xl") {
+      height: 600px;
+    }
+
+    @include respond-down-to("lg") {
+      height: 500px;
+    }
+
+    @include respond-down-to("sm") {
+      height: 400px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+
+    // Explicitly set z-index to 0 to ensure it sits behind the ripple (z-index 2)
+    position: relative;
+    z-index: 0;
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-muted);
+  }
+
+  // HTML5 Video styling
+  &__video {
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    position: relative;
+    z-index: 0;
+
+    video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "4");
+    line-height: 1;
+    text-transform: capitalize;
+    letter-spacing: 0.05em;
+
+    // Flex layout for the line
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "4");
+
+    // The horizontal line
+    &::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: var(--color-border); // Or var(--color-text-secondary)
+    }
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: clamp(2rem, 4vw, 2.5rem); // Adjusted sizing to match visual
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin: 0 0 map-get($spacing, "6") 0;
+  }
+
+  &__text {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+
+    // WYSIWYG styling reset for this context
+    p {
+      margin-bottom: map-get($spacing, "4");
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul,
+    ol {
+      margin-bottom: map-get($spacing, "4");
+      padding-left: map-get($spacing, "6");
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+  }
+}

@@ -1,0 +1,95 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.product-card {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  &__category {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-text-muted);
+    margin-bottom: map-get($spacing, "1");
+  }
+
+  &__name {
+    width: fit-content;
+    &:hover a {
+      color: var(--color-primary);
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  // Contextual override for ProductPriceDisplay
+  // The component's base class is .product-price, we only set size/margin here.
+  &__price {
+    font-size: map-get($font-sizes, "lg");
+  }
+
+  // --- Grid View Specific Content Styles ---
+  &--grid &__content {
+    padding: map-get($spacing, "4");
+  }
+  &--grid &__name {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "2") 0;
+    line-height: 1.4;
+    min-height: 2.8em;
+    @include truncate-lines(2);
+  }
+  &--grid &__price {
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  // --- List View Specific Content Styles ---
+  &--list &__content {
+    height: 100%;
+    padding: map-get($spacing, "6");
+    align-items: flex-start;
+    min-width: 0;
+    @include respond-down-to("sm") {
+      padding: map-get($spacing, "3") map-get($spacing, "4");
+    }
+  }
+  &--list &__category {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  &--list &__name {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "2") 0;
+    white-space: normal;
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "base");
+    }
+  }
+  &--list &__description {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "normal");
+    margin: 0 0 map-get($spacing, "4") 0;
+    @include truncate-lines(2);
+    @include respond-down-to("sm") {
+      -webkit-line-clamp: 1;
+    }
+  }
+  &--list &__price {
+    margin-bottom: map-get($spacing, "4");
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "base");
+    }
+  }
+}

@@ -1,0 +1,15 @@
+@use "./singlePost";
+
+.single-service {
+  @extend .single-post;
+
+  &__container {
+    @extend .single-post__container;
+  }
+  &__main {
+    @extend .single-post__main;
+  }
+  &__sidebar {
+    @extend .single-post__sidebar;
+  }
+}

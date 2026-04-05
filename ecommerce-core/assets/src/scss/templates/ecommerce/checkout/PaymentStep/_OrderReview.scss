@@ -1,0 +1,232 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.order-review {
+  margin-bottom: map-get($spacing, "8");
+
+  // --- Grid Layout for Address Cards ---
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "4");
+    margin-bottom: map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // --- Card Styles ---
+  &__card {
+    background-color: var(--color-input-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "md");
+    padding: map-get($spacing, "4");
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: map-get($spacing, "3");
+    padding-bottom: map-get($spacing, "2");
+    border-bottom: 1px dashed var(--color-border-light);
+  }
+
+  &__card-title {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  &__edit-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--color-primary);
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "semibold");
+    cursor: pointer;
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--color-primary-dark);
+    }
+  }
+
+  &__card-body {
+    font-size: map-get($font-sizes, "sm");
+    line-height: 1.5;
+    color: var(--color-text-primary);
+    flex-grow: 1;
+
+    address {
+      font-style: normal;
+    }
+  }
+
+  // --- Shipping Method Section ---
+  &__shipping-method {
+    margin-top: map-get($spacing, "4");
+    padding-top: map-get($spacing, "3");
+    border-top: 1px dashed var(--color-border-light);
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "bold");
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin: 0 0 map-get($spacing, "1") 0;
+  }
+
+  &__method-details {
+    display: flex;
+    justify-content: space-between;
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-primary);
+  }
+
+  &__method-price {
+    color: var(--color-text-secondary);
+  }
+
+  // --- Items List Styles ---
+  &__section-title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    margin-bottom: map-get($spacing, "4");
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+  }
+
+  &__count-badge {
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+    font-size: map-get($font-sizes, "xs");
+    font-weight: map-get($font-weights, "bold");
+    padding: 2px 8px;
+    border-radius: map-get($border-radius, "full");
+    border: 1px solid var(--color-border-light);
+  }
+
+  &__items-list {
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "md");
+    background-color: var(--color-input-background);
+    overflow: hidden;
+    // Ensure the bottom border of the list is respected even if toggle button is outside
+    margin-bottom: map-get($spacing, "2");
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    padding: map-get($spacing, "3");
+    border-bottom: 1px solid var(--color-border-light);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-image {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: map-get($border-radius, "sm");
+    border: 1px solid var(--color-border-light);
+    margin-right: map-get($spacing, "3");
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: inherit;
+    }
+  }
+
+  // Quantity Badge over image
+  &__item-qty {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--color-secondary);
+    color: var(--color-on-secondary);
+    font-size: 10px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+  }
+
+  &__item-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding-right: map-get($spacing, "2");
+  }
+
+  &__item-name {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-primary);
+    line-height: 1.2;
+  }
+
+  &__item-meta {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+
+  &__item-price {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    white-space: nowrap;
+  }
+
+  // --- Toggle Button ---
+  &__toggle-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: map-get($spacing, "2");
+    padding: map-get($spacing, "3");
+    background-color: transparent;
+    border: 1px dashed var(--color-border); // Dashed border to indicate expansion
+    border-radius: map-get($border-radius, "md");
+    color: var(--color-text-secondary);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-background-muted);
+      color: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    .icon {
+      transition: transform 0.3s ease;
+      font-size: 1.1em;
+
+      &.is-rotated {
+        transform: rotate(180deg);
+      }
+    }
+  }
+}

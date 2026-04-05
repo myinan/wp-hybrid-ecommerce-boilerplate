@@ -1,0 +1,93 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-video {
+  margin-bottom: map-get($spacing, "8");
+  font-family: var(--font-family-primary);
+
+  &__container {
+    position: relative;
+    width: 100%;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    background-color: #000; // Black bg for video
+    box-shadow: var(--card-shadow);
+  }
+
+  // --- Facade (Poster) Styles ---
+  &__facade {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; // 16:9 Aspect Ratio
+    cursor: pointer;
+    overflow: hidden;
+
+    &:hover {
+      .post-content-video__poster {
+        transform: scale(1.05);
+      }
+      .post-content-video__play-btn {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    }
+  }
+
+  &__poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    opacity: 0.8;
+  }
+
+  &__play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border: 2px solid #fff;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 2;
+    padding: 0; // Reset button padding
+
+    svg {
+      width: 40px;
+      height: 40px;
+      fill: currentColor;
+      margin-left: 4px; // Visual balance for play triangle
+    }
+  }
+
+  // --- Embed Wrapper (For standard 16:9 responsive iframes) ---
+  &__embed-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; // 16:9 Aspect Ratio
+    height: 0;
+    overflow: hidden;
+
+    iframe,
+    object,
+    embed {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

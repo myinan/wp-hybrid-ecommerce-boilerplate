@@ -1,0 +1,95 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Base placeholder for all attribute terms/swatches.
+// This contains shared properties like cursor, transition, and focus state.
+%attribute-term-base {
+  cursor: pointer;
+  // Combine transitions for cleanliness
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  // Apply a consistent focus ring for accessibility
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Placeholder for color swatches
+%attribute-term-button-color {
+  @extend %attribute-term-base;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-light);
+  // Creates a clean inner border effect, especially useful on dark backgrounds
+  box-shadow: inset 0 0 0 2px var(--color-background);
+
+  &:hover:not(.is-active) {
+    transform: scale(1.1);
+  }
+
+  &.is-active {
+    // A more prominent shadow for the active state
+    box-shadow:
+      inset 0 0 0 2px var(--color-background),
+      0 0 0 2px var(--color-primary);
+    border-color: var(--color-primary);
+  }
+}
+
+// Placeholder for image swatches
+%attribute-term--button-image {
+  @extend %attribute-term-base;
+  width: 40px;
+  height: 40px;
+  border-radius: map-get($border-radius, "md");
+  border: 2px solid var(--color-border-light);
+  padding: 0; // Remove default button padding
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    // Inner radius to account for border without creating a gap
+    border-radius: calc(#{map-get($border-radius, "md")} - 2px);
+  }
+
+  &:hover:not(.is-active) {
+    transform: scale(1.1);
+  }
+
+  &.is-active {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary);
+  }
+}
+
+// Placeholder for text buttons
+%attribute-term--button-text {
+  @extend %attribute-term-base;
+  padding: map-get($spacing, "1") map-get($spacing, "3");
+  font-size: map-get($font-sizes, "sm");
+  color: var(--color-text-secondary);
+  background-color: var(--color-background-muted);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "full");
+
+  &:hover:not(.is-active) {
+    transform: scale(1.05);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  &.is-active {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+    font-weight: map-get($font-weights, "semibold");
+  }
+}

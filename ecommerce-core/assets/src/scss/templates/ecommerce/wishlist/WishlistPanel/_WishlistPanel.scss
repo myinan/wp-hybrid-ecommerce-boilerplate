@@ -1,0 +1,63 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+// BEM block for the wishlist panel
+.wishlist-panel {
+  display: flex;
+  flex-direction: column;
+
+  // --- FIX ---
+  // Fill the parent container (which now has overflow: hidden)
+  height: 100%;
+
+  &__body {
+    flex-grow: 1; // Take up all available space
+    overflow-y: auto; // Handle scrolling internally
+    position: relative;
+    @include components.custom-scrollbar;
+  }
+
+  &__loader-overlay {
+    // Use the new mixin with a simple z-index
+    @include components.loader-overlay-mixin(2);
+
+    // Override the loader size for this specific context
+    .loader {
+      --loader-size: 32px;
+    }
+  }
+
+  &__message {
+    text-align: center;
+    padding: map-get($spacing, "16") map-get($spacing, "4");
+    color: var(--color-text-muted);
+  }
+
+  &__items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  // --- Footer Styles ---
+  &__footer {
+    flex-shrink: 0; // Prevent shrinking so it stays sticky at bottom
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    border-top: 1px solid var(--color-border-light);
+    background-color: var(--color-background-light);
+
+    @include respond-down-to("sm") {
+      padding: map-get($spacing, "2") map-get($spacing, "4");
+    }
+  }
+
+  &__view-btn {
+    @include components.component-btn-primary($padding: map-get($spacing, "3"));
+    width: 100%;
+    text-decoration: none;
+    @include flex-center;
+    gap: map-get($spacing, "2");
+    font-weight: map-get($font-weights, "semibold");
+  }
+}

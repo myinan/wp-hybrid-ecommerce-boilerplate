@@ -1,0 +1,108 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.twin-content {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-background);
+
+  &__container {
+    // Full width viewport
+    width: 100%;
+    max-width: map-get($sizing, "container-full");
+    margin: 0;
+    padding: 0;
+  }
+
+  &__grid {
+    display: grid;
+    // Side by side 1fr 1fr
+    grid-template-columns: 1fr 1fr;
+    gap: 0; // Seamless edge-to-edge look
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr; // Stack in columns
+    }
+  }
+
+  &__item {
+    position: relative;
+    overflow: hidden;
+    // Instead of aspect ratio, we define a height to ensure 1fr columns match
+    height: 80vh;
+    background-color: var(--color-background-muted);
+
+    @include respond-down-to("lg") {
+      height: 500px;
+    }
+
+    @include respond-down-to("sm") {
+      height: 425px;
+    }
+
+    @include respond-down-to("xs") {
+      height: 300px;
+    }
+
+    // Include the ripple effect on hover
+    @include image-hover-scale-ripple(
+      ".twin-content__image",
+      ".twin-content__image-wrapper"
+    );
+  }
+
+  &__image-wrapper {
+    @include fill-parent;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Crucial since we removed aspect ratio
+    display: block;
+  }
+
+  &__overlay {
+    @include fill-parent;
+    // Updated: Use OKLCH for the subtle 30% black bottom gradient
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      oklch(0% 0 0 / 0.3) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &__link {
+    position: absolute;
+    bottom: map-get($spacing, "10");
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+
+    display: inline-block;
+    padding: map-get($spacing, "4") map-get($spacing, "10");
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-weight: map-get($font-weights, "semibold");
+    font-size: map-get($font-sizes, "sm");
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: map-get($border-radius, "sm");
+    box-shadow: map-get($shadows, "md");
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    white-space: nowrap;
+
+    @include respond-down-to("sm") {
+      bottom: map-get($spacing, "6");
+      padding: map-get($spacing, "3") map-get($spacing, "8");
+    }
+
+    &:hover {
+      transform: translateX(-50%) translateY(-5px);
+      box-shadow: map-get($shadows, "lg");
+    }
+  }
+}

@@ -1,0 +1,58 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.panel-featured-categories {
+  margin-top: map-get($spacing, "6");
+  padding: 0 map-get($spacing, "6");
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm"); // Unified font size
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted); // Unified color
+    text-transform: uppercase; // Unified transform
+    letter-spacing: 0.05em;
+    margin: 0 0 map-get($spacing, "3") 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: map-get($spacing, "3") 0;
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border-light);
+    transition:
+      color 0.2s ease,
+      padding-left 0.2s ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .icon-rotate-right {
+      transform: rotate(-90deg);
+      width: 14px;
+      height: 14px;
+      color: var(--color-text-muted);
+      transition: color 0.2s ease;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+      padding-left: map-get($spacing, "2");
+
+      .icon-rotate-right {
+        color: var(--color-primary);
+      }
+    }
+  }
+}

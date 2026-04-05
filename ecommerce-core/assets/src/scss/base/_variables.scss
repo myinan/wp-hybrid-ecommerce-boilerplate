@@ -1,0 +1,261 @@
+/*
+  ==============================================
+  DESIGN TOKENS (STATIC SYSTEM)
+  
+  All colors are defined manually as static HEX values.
+  Update these specific codes to change the theme color scheme.
+  ==============================================
+*/
+
+:root {
+  /* --- 1. BRAND COLORS --- */
+  /* Primary - Vibrant "Lively" Green */
+  --color-primary: #00b237;
+  --color-primary-interactive: #00962e;
+
+  /* Secondary - Rich Deep Navy for grounding and depth */
+  --color-secondary: #0f172a;
+  --color-secondary-interactive: #1e293b;
+
+  /* --- 2. CONTRAST ("ON") COLORS --- */
+  /* High contrast white for readability over the lively primary */
+  --color-on-primary: #ffffff;
+  --color-on-primary-interactive: #ffffff;
+
+  /* Soft whites and grays over the deep navy */
+  --color-on-secondary: #f1f5f9;
+  --color-on-secondary-interactive: #ffffff;
+
+  /* --- 3. TYPOGRAPHY --- */
+  --color-text-primary: #111827; /* Gray 900 */
+  --color-text-secondary: #4b5563; /* Gray 600 */
+  --color-text-muted: #9ca3af; /* Gray 400 */
+  --color-text-inverted: #ffffff;
+
+  /* Link colors inherit the lively primary */
+  --color-text-link: var(--color-primary);
+  --color-text-link-hover: var(--color-primary-interactive);
+
+  /* --- 4. SURFACES & BACKGROUNDS --- */
+  --color-background: #ffffff;
+  --color-background-light: #f9fafb; /* Gray 50 */
+  --color-background-muted: #f3f4f6; /* Gray 100 */
+  --color-background-soft: #f0fdf4; /* Subtle green tint for specific sections */
+
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #f9fafb;
+
+  /* --- 5. BORDERS --- */
+  --color-border: #d1d5db; /* Gray 300 */
+  --color-border-light: #e5e7eb; /* Gray 200 */
+
+  /* --- 6. STATE COLORS (Static) --- */
+  --color-success: #10b981; /* Emerald 500 */
+  --color-on-success: #ffffff;
+
+  --color-warning: #f59e0b; /* Amber 500 */
+  --color-on-warning: #ffffff;
+
+  --color-danger: #ef4444; /* Red 500 */
+  --color-on-danger: #ffffff;
+
+  --color-info: #3b82f6; /* Blue 500 */
+  --color-on-info: #ffffff;
+
+  /* --- 7. FOOTER --- */
+  /* Footer uses the deep secondary navy for a sophisticated look */
+  --color-footer-background: var(--color-secondary);
+  --color-footer-text-heading: #ffffff;
+  --color-footer-text-primary: #94a3b8; /* Slate 400 */
+  --color-footer-link-interactive: var(--color-footer-text-heading);
+}
+
+// ----------------------------------------
+// LAYER 2: COMPONENT TOKENS
+// ----------------------------------------
+:root {
+  // --- Button: Disabled ---
+  --button-disabled-background: #f3f4f6;
+  --button-disabled-text: #9ca3af;
+  --button-disabled-border: #e5e7eb;
+
+  // --- Card ---
+  --card-background: #ffffff;
+  --card-border: #e5e7eb;
+  --card-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --card-shadow-hover:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  // --- Forms ---
+  --color-input-background: #ffffff;
+  --color-input-border: #d1d5db;
+  --color-input-border-focus: #1a1a1a;
+  --color-input-text: #111827;
+  --color-input-placeholder: #9ca3af;
+}
+
+// ----------------------------------------
+// 3. FONTS
+// ----------------------------------------
+
+$font-stack-afacad: "Afacad", sans-serif;
+$font-stack-monospace: "SF Mono", "Consolas", "Menlo", monospace;
+
+:root {
+  --font-family-primary: #{$font-stack-afacad};
+  --font-family-secondary: #{$font-stack-afacad};
+  --font-family-monospace: #{$font-stack-monospace};
+}
+
+$font-weights: (
+  "light": 300,
+  "normal": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+);
+
+// ----------------------------------------
+// 4. TYPOGRAPHY
+// ----------------------------------------
+:root {
+  // Define the base size as a CSS Custom Property
+  --font-size-base: 1rem;
+}
+
+// Update the SCSS map to use CSS calc() and the CSS variable
+$font-sizes: (
+  "xs": calc(var(--font-size-base) * 0.75),
+  "sm": calc(var(--font-size-base) * 0.875),
+  "base": var(--font-size-base),
+  "lg": calc(var(--font-size-base) * 1.125),
+  "xl": calc(var(--font-size-base) * 1.25),
+  "2xl": calc(var(--font-size-base) * 1.5),
+  "3xl": calc(var(--font-size-base) * 1.875),
+  "4xl": calc(var(--font-size-base) * 2.25),
+  "5xl": calc(var(--font-size-base) * 3),
+);
+
+$line-heights: (
+  "tight": 1.25,
+  "normal": 1.6,
+  "loose": 1.75,
+);
+
+// ----------------------------------------
+// 5. SPACING
+// ----------------------------------------
+
+:root {
+  // Define the base spacing as a CSS Custom Property
+  --spacing-base: 1rem;
+}
+
+// Update the SCSS map to use CSS calc() and the CSS variable
+$spacing: (
+  "0": 0,
+  "1": calc(var(--spacing-base) * 0.25),
+  "2": calc(var(--spacing-base) * 0.5),
+  "3": calc(var(--spacing-base) * 0.75),
+  "4": var(--spacing-base),
+  "5": calc(var(--spacing-base) * 1.25),
+  "6": calc(var(--spacing-base) * 1.5),
+  "8": calc(var(--spacing-base) * 2),
+  "10": calc(var(--spacing-base) * 2.5),
+  "12": calc(var(--spacing-base) * 3),
+  "16": calc(var(--spacing-base) * 4),
+);
+
+// ----------------------------------------
+// 6. RADIUS
+// ----------------------------------------
+$border-radius: (
+  "sm": 2px,
+  "md": 4px,
+  "lg": 8px,
+  "xl": 16px,
+  "full": 9999px,
+);
+
+// ----------------------------------------
+// 7. SIZING
+// ----------------------------------------
+$sizing: (
+  "container-tiny:": 540px,
+  "container-small": 640px,
+  "container-narrow": 840px,
+  "container-standard": 1240px,
+  "container-wide": 1440px,
+  "container-extralarge": 1600px,
+  "container-2xl": 1920px,
+  "container-3xl": 2560px,
+  "container-full": 100%,
+);
+
+// ----------------------------------------
+// 8. SHADOWS
+// ----------------------------------------
+$shadows: (
+  "sm": 0 1px 2px 0 rgba(0, 0, 0, 0.05),
+  "md": (
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06),
+  ),
+  "lg": (
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05),
+  ),
+  "xl": (
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04),
+  ),
+);
+
+// ----------------------------------------
+// 9. MEDIA QUERIES (Breakpoints)
+// ----------------------------------------
+$breakpoints: (
+  "2xl": 1440px,
+  "xl": 1280px,
+  "lg": 1024px,
+  "md": 768px,
+  "sm": 640px,
+  "xs": 540px,
+  "2xs": 400px,
+);
+
+// ----------------------------------------
+// 10. CONTAINER QUERIES (Breakpoints)
+// ----------------------------------------
+$container-breakpoints: (
+  "3xs": 250px,
+  "2xs": 400px,
+  "xs": 540px,
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px,
+  "2xl": 1440px,
+);
+
+// ----------------------------------------
+// 11. Z-INDEX
+// ----------------------------------------
+$z-indexes: (
+  "products-grid-wrapper-overlay": 5,
+  "sticky-header": 10,
+  "fixed-actions": 20,
+  "mobile-bottom-nav": 20,
+  "settings-popup": 25,
+  "mobile-menu-offcanvas-wrapper": 30,
+  "filter-offcanvas-wrapper": 40,
+  "multipanel-offcanvas-wrapper": 50,
+  "product-modal-wrapper": 60,
+
+  // High Priority Elements (Overlays)
+  "toaster": 9990,
+  "cookie-banner": 9991,
+  "global-modal-wrapper": 9992,
+  "global-popup-wrapper": 9993,
+);

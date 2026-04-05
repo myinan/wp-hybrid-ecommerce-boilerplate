@@ -1,0 +1,56 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+// Wrapper for the action buttons
+.checkout-step__actions {
+  margin-top: map-get($spacing, "8");
+  display: flex;
+  align-items: center;
+  gap: map-get($spacing, "4");
+
+  // This ensures that if only "Next" exists, it goes to the right (due to margin-left: auto on the button).
+  // If both exist, "Prev" stays left, "Next" goes right.
+  // If only "Prev" exists (Payment), it stays left.
+  justify-content: flex-start;
+
+  @include respond-down-to("2xs") {
+    flex-direction: column-reverse; // Stack buttons, Next on top
+  }
+}
+
+// --- Previous Button (Secondary Style) ---
+.checkout-step__prev-btn {
+  @include components.component-btn-secondary;
+  gap: map-get($spacing, "2");
+
+  @include respond-down-to("2xs") {
+    width: 100%;
+  }
+}
+
+// --- Submit/Next Button (Primary Style) ---
+.checkout-step__submit-btn {
+  @include components.component-btn-primary;
+  width: auto;
+  gap: map-get($spacing, "2");
+
+  // Crucial: Pushes the button to the far right within the flex container
+  margin-left: auto;
+
+  @include respond-down-to("2xs") {
+    width: 100%;
+    margin-left: 0; // Reset margin on mobile stack
+  }
+
+  // Loader animation for processing state
+  .loader-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: fullRotate 1s linear infinite;
+  }
+}

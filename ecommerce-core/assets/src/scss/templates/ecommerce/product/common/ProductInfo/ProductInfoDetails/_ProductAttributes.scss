@@ -1,0 +1,77 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+@use "../../../common/attribute-swatches";
+
+.product-info-details {
+  &__attributes {
+    margin-bottom: map-get($spacing, "6");
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "4");
+
+    // --- Static Variant ---
+    &--static {
+      .product-info-details__attribute-group {
+        display: flex;
+        align-items: center;
+        gap: map-get($spacing, "3");
+      }
+      .product-info-details__attribute-group-title {
+        margin: 0;
+        flex-shrink: 0; // Prevent the title from shrinking
+      }
+    }
+  }
+
+  &__attribute-group-title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "3") 0;
+  }
+
+  &__attribute-terms {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center; // Vertically align terms
+    gap: map-get($spacing, "2");
+  }
+
+  &__term {
+    // All term types are now buttons or spans
+    @extend %attribute-term-base; // Use the base placeholder
+
+    &--button-color {
+      @extend %attribute-term-button-color;
+    }
+
+    &--button-image {
+      @extend %attribute-term--button-image;
+    }
+
+    &--button-text {
+      @extend %attribute-term--button-text;
+    }
+
+    // Static styles (remove interactive feedback)
+    &.is-static {
+      cursor: default;
+
+      &:hover {
+        transform: none;
+        // For color/image, prevent border color change.
+        border-color: var(--color-border-light);
+      }
+
+      // For static text, just neutralize hover effects, but keep the chip style.
+      &.product-info-details__term--button-text {
+        // The base styles from the placeholder are already applied.
+        // We just need to override the hover behavior.
+        &:hover {
+          color: var(--color-text-secondary); // Keep original text color
+          border-color: var(--color-border-light); // Keep original border color
+        }
+      }
+    }
+  }
+}

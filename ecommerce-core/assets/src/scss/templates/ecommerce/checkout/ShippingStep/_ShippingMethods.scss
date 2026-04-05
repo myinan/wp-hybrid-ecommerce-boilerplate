@@ -1,0 +1,114 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.shipping-methods-list {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacing, "3");
+  padding: map-get($spacing, "3") 0;
+}
+
+.shipping-method-option {
+  display: flex;
+  align-items: flex-start; // Align to top for multi-line descriptions
+  gap: map-get($spacing, "4");
+  padding: map-get($spacing, "4");
+  background-color: var(--color-input-background);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "md");
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--color-border);
+    background-color: var(--color-background-muted);
+  }
+
+  &.is-selected {
+    border-color: var(--color-primary);
+    background-color: color-mix(
+      in srgb,
+      var(--color-primary) 5%,
+      var(--color-input-background)
+    );
+    box-shadow: 0 0 0 1px var(--color-primary); // Highlight effect
+  }
+
+  &__radio {
+    flex-shrink: 0;
+    padding-top: 2px; // Visual alignment with title
+
+    input[type="radio"] {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--color-input-border);
+      border-radius: 50%;
+      display: grid;
+      place-content: center;
+      transition: border-color 0.2s ease;
+      background-color: var(--color-background);
+
+      &::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em var(--color-primary);
+      }
+
+      &:checked {
+        border-color: var(--color-primary);
+        &::before {
+          transform: scale(1);
+        }
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: wait;
+      }
+    }
+  }
+
+  &__details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__name {
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "base");
+    line-height: 1.3;
+  }
+
+  &__desc {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    margin-top: map-get($spacing, "1");
+  }
+
+  &__time {
+    font-size: map-get($font-sizes, "xs");
+    color: var(--color-text-muted);
+    margin-top: map-get($spacing, "1");
+    font-style: italic;
+  }
+
+  &__price {
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    font-size: map-get($font-sizes, "base");
+    white-space: nowrap;
+    align-self: flex-start; // Keep price at the top even if description is long
+  }
+}

@@ -1,0 +1,90 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-content-accordion {
+  margin-bottom: map-get($spacing, "8");
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  overflow: hidden;
+  font-family: var(--font-family-primary);
+
+  &__item {
+    border-bottom: 1px solid var(--color-border-light);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__header {
+    margin: 0;
+  }
+
+  &__button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: map-get($spacing, "4") map-get($spacing, "5");
+    background-color: var(--color-background-light);
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-background-muted);
+    }
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+  }
+
+  &__toggle-icon {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+
+    &::before {
+      content: "+";
+    }
+  }
+
+  &__panel {
+    background-color: var(--color-background);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+
+  &__body {
+    padding: map-get($spacing, "6") map-get($spacing, "5");
+    line-height: map-get($line-heights, "loose");
+    color: var(--color-text-secondary);
+  }
+
+  // Active state
+  &__item.is-active {
+    .post-content-accordion__button {
+      background-color: var(--color-background);
+    }
+
+    .post-content-accordion__toggle-icon {
+      transform: rotate(45deg);
+    }
+
+    .post-content-accordion__panel {
+      max-height: 1000px; // Arbitrary large value to reveal content
+      transition: max-height 0.5s ease-in;
+    }
+  }
+}

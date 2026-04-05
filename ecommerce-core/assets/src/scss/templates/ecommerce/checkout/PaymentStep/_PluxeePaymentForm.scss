@@ -1,0 +1,77 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.pluxee-payment-form {
+  padding-top: map-get($spacing, "2");
+  font-family: var(--font-family-primary);
+
+  &__logo {
+    margin-bottom: map-get($spacing, "4");
+    display: block;
+    width: 150px;
+    height: auto;
+  }
+
+  &__warning {
+    color: var(--color-danger);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    margin-bottom: map-get($spacing, "5");
+    line-height: map-get($line-heights, "normal");
+  }
+
+  &__group {
+    margin-bottom: map-get($spacing, "4");
+
+    label {
+      display: block;
+      font-size: map-get($font-sizes, "sm");
+      font-weight: map-get($font-weights, "semibold");
+      color: var(--color-text-primary);
+      margin-bottom: map-get($spacing, "2");
+    }
+  }
+
+  &__input-wrapper {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--color-input-border);
+    border-radius: map-get($border-radius, "md");
+    overflow: hidden;
+    height: 48px;
+
+    &:focus-within {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px
+        color-mix(in srgb, var(--color-primary) 20%, transparent);
+    }
+  }
+
+  &__prefix {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+    font-weight: map-get($font-weights, "medium");
+    padding: 0 map-get($spacing, "4");
+    border-right: 1px solid var(--color-input-border);
+    font-size: map-get($font-sizes, "base");
+  }
+
+  &__input {
+    flex-grow: 1;
+    border: none !important;
+    outline: none !important;
+    padding: 0 map-get($spacing, "3");
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-input-text);
+    background-color: var(--color-input-background);
+    height: 100%;
+
+    // Reset focus box shadow for inputs inside the wrapper
+    &:focus {
+      box-shadow: none !important;
+    }
+  }
+}

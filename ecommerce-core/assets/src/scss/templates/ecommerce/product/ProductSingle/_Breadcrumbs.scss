@@ -1,0 +1,45 @@
+@use "../../../../base/variables" as *;
+
+.product-single__breadcrumbs {
+  margin-bottom: map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: map-get($font-sizes, "sm");
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-muted);
+
+    // Separator
+    &:not(:last-child)::after {
+      content: "/";
+      margin: 0 map-get($spacing, "2");
+    }
+  }
+
+  a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-primary);
+      text-decoration: underline;
+    }
+  }
+
+  span {
+    // The current page
+    color: var(--color-text-primary);
+    font-weight: map-get($font-weights, "medium");
+  }
+}

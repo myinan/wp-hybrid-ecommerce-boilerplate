@@ -1,0 +1,47 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.related-products {
+  margin-top: map-get($spacing, "16");
+  padding-top: map-get($spacing, "12");
+  border-top: 1px solid var(--color-border-light);
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    text-align: center;
+    margin-bottom: map-get($spacing, "10");
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: map-get($spacing, "8");
+  }
+
+  &__slider {
+    padding-bottom: map-get($spacing, "12") !important; // Space for pagination
+
+    // Use the centralized pill mixin
+    @include swiper-pagination-pill;
+
+    .swiper-pagination {
+      bottom: 0 !important;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      color: var(--color-primary) !important;
+      top: 35% !important;
+
+      &::after {
+        font-size: 1.5rem !important;
+      }
+    }
+  }
+}

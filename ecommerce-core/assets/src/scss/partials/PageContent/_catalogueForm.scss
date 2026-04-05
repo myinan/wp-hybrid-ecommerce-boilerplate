@@ -1,0 +1,161 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.catalogue-form {
+  padding: map-get($spacing, "16") 0;
+  background-color: var(--color-background-light);
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  // --- Main Layout Grid ---
+  &__grid {
+    display: flex; // Use flex to easily stretch height
+    align-items: stretch; // Ensure both columns are same height
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden; // Clip content to border radius
+    box-shadow: var(--card-shadow); // Shadow on the whole container
+
+    @include respond-down-to("md") {
+      display: block; // Stack/Hide on mobile
+      box-shadow: none; // Reset shadow for mobile stack
+      border-radius: 0;
+    }
+  }
+
+  // --- Image Column ---
+  &__image-col {
+    flex: 1; // Take up 50%
+    position: relative;
+    min-height: 500px; // Ensure a reasonable height even if form is short
+
+    // Apply the ripple/scale effect
+    @include image-hover-scale-ripple(
+      ".catalogue-form__image",
+      ".catalogue-form__image-wrapper"
+    );
+
+    @include respond-down-to("lg") {
+      display: none; // Hide image on smaller screens
+    }
+  }
+
+  &__image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; // Ensure overflow is hidden for the scale effect
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    // Transition is handled by the mixin, but ensure display is block
+  }
+
+  // --- Content Column ---
+  &__content-col {
+    flex: 1; // Take up 50%
+    background-color: var(--color-surface-primary);
+
+    // Ensure form takes full width of its column
+    width: 100%;
+
+    @include respond-down-to("lg") {
+      // Re-apply border radius for standalone mobile view
+      border-radius: map-get($border-radius, "lg");
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+  }
+}
+
+// React Component Specifics (CFP = Catalogue Form Partial)
+.cfp-form {
+  // Override the base card style to remove shadow/radius/border
+  // because the parent grid now handles the "card" look on desktop
+  background-color: transparent;
+  padding: map-get($spacing, "10");
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+
+  height: 100%; // Fill the column height
+  display: flex;
+  flex-direction: column;
+  justify-content: center; // Center content vertically
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "6");
+  }
+
+  &__header {
+    @extend %form-header;
+  }
+
+  &__sub-title {
+    @extend %form-subtitle;
+  }
+
+  &__title {
+    @extend %form-title;
+    margin-bottom: 0;
+  }
+
+  &__fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__grid {
+    @include components.form-grid(2);
+  }
+
+  &__honeypot {
+    @extend %form-honeypot;
+  }
+
+  &__alert--error {
+    @extend %form-alert-error;
+  }
+
+  &__submit {
+    @include components.component-btn-primary;
+    width: 100%;
+    margin-top: map-get($spacing, "4");
+  }
+}
+
+.cfp-field {
+  @extend %form-field-base;
+
+  &__input {
+    @extend %form-input-base;
+  }
+
+  &__error {
+    @extend %form-validation-error;
+  }
+}
+
+.cfp-success-state {
+  @extend %form-success-state;
+  // Ensure success state also centers vertically
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

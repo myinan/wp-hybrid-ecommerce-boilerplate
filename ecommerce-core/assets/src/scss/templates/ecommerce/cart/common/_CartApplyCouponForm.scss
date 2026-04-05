@@ -1,0 +1,27 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.cart-apply-coupon-form {
+  &__input-group {
+    display: flex;
+    gap: map-get($spacing, "2");
+    flex-wrap: wrap;
+
+    input {
+      flex-grow: 1;
+      border-radius: map-get($border-radius, "md");
+      padding: map-get($spacing, "2") map-get($spacing, "3");
+      height: 44px;
+      min-width: 150px;
+    }
+
+    button {
+      @include components.component-btn-secondary(
+        $padding: 0 map-get($spacing, "4")
+      );
+      height: 44px;
+      flex-shrink: 0;
+    }
+  }
+}

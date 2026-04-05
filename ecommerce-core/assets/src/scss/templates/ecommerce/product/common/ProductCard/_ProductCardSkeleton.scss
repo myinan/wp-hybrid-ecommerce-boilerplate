@@ -1,0 +1,42 @@
+@use "../../../../../base/variables" as *;
+
+.product-card-skeleton {
+  display: flex;
+  flex-direction: column;
+  border-radius: map-get($border-radius, "lg");
+  overflow: hidden;
+
+  // --- BORDERLESS MATCH ---
+  border: none;
+  background-color: var(--card-background);
+  // Match the default shadow of the real card
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 2px 4px -1px rgba(0, 0, 0, 0.03);
+
+  &__image {
+    padding-bottom: 125%; // Matches real card's aspect ratio
+    position: relative;
+
+    // The Skeleton component needs to be positioned absolutely to fill the container
+    > span {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__content {
+    padding: map-get($spacing, "4");
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    // Give some space between skeleton lines
+    > span {
+      margin-bottom: map-get($spacing, "2");
+    }
+  }
+}

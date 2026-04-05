@@ -1,0 +1,128 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.page-banner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-inverted);
+  text-align: center;
+  font-family: var(--font-family-primary);
+  overflow: hidden;
+
+  // Tablet and smaller
+  @include respond-down-to("md") {
+    height: 225px;
+  }
+
+  &__image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+
+    // Class added by lazysizes
+    &.lazyloaded {
+      opacity: 1;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Updated: Use OKLCH for a perceptually consistent 50% transparent black overlay
+    background-color: oklch(0% 0 0 / 0.5);
+    z-index: 2;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+    position: relative;
+    z-index: 3;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0 0 map-get($spacing, "4") 0;
+    text-shadow: 1px 1px 3px oklch(0% 0 0 / 0.2);
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__breadcrumbs {
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: map-get($font-sizes, "sm");
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+
+      &:not(:last-child)::after {
+        content: "/";
+        margin: 0 map-get($spacing, "3");
+        opacity: 0.7;
+      }
+    }
+
+    a,
+    span {
+      color: var(--color-text-inverted);
+      text-decoration: none;
+    }
+
+    a {
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+      &:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+    }
+
+    span[aria-current="page"] {
+      font-weight: map-get($font-weights, "medium");
+    }
+
+    .fa-home {
+      margin-right: map-get($spacing, "2");
+    }
+
+    // On very small screens, hide the breadcrumbs to avoid clutter
+    @include respond-down-to("sm") {
+      display: none;
+    }
+  }
+}

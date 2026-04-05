@@ -1,0 +1,121 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.cta-slider {
+  // --- Container Query Setup ---
+  container-type: inline-size;
+
+  // --- Base Styles (Desktop-First: for the largest container size) ---
+  max-width: map-get($sizing, "container-2xl");
+  height: 350px;
+  position: relative;
+  background-color: transparent;
+  font-family: var(--font-family-primary);
+  margin: 0 auto;
+  padding: map-get($spacing, "6") map-get($spacing, "2");
+
+  @include respond-down-to("md") {
+    height: 300px;
+  }
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+    border-radius: map-get($border-radius, "lg");
+
+    // Use the centralized pill mixin
+    @include swiper-pagination-pill;
+  }
+
+  &__slide {
+    @include flex-center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  &__image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+
+    &.lazyloaded {
+      opacity: 1;
+    }
+  }
+
+  &__content {
+    position: absolute;
+    top: 50%; // Move top edge to the vertical center
+    right: map-get($spacing, "12"); // Align to the right with spacing
+    transform: translateY(-50%); // Pull up by half its own height
+
+    z-index: 2;
+    max-width: 550px; // Adjusted max-width for side alignment
+    width: 90%;
+    padding: map-get($spacing, "8");
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-radius: map-get($border-radius, "lg");
+    text-align: left; // Left-align text within the box
+
+    // On smaller containers, revert to centered layout for better readability
+    @include cq-down("sm") {
+      max-width: 450px;
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      padding: map-get($spacing, "6");
+    }
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "medium");
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: map-get($spacing, "3");
+    opacity: 0.9;
+
+    @include cq-down("md") {
+      font-size: map-get($font-sizes, "base");
+    }
+
+    @include cq-down("2xs") {
+      font-size: map-get($font-sizes, "sm");
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "4xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: map-get($line-heights, "tight");
+    margin: 0;
+
+    @include cq-down("md") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+
+    @include cq-down("2xs") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  // --- Swiper Customization ---
+  .swiper-pagination {
+    // Explicitly set bottom to ensure it doesn't overlap content
+    bottom: map-get($spacing, "4") !important;
+  }
+}

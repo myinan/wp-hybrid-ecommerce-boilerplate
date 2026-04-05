@@ -1,0 +1,40 @@
+@use "../../base/variables" as *;
+
+// Base styles for all SVG icons using the <use> sprite system.
+.icon {
+  // Use currentColor to inherit the color from the parent element by default.
+  // This makes styling with utility classes or parent styles easy.
+  color: currentColor;
+
+  // Use 'fill' for solid icons and 'stroke' for outline icons.
+  // The default SVG paths I was given are strokes.
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+
+  // Ensure the icon scales properly within its container.
+  width: 0.85em;
+  height: 0.85em;
+  display: inline-block;
+  vertical-align: -0.125em; // Helps vertically align icons with text
+
+  // --- Stroke Width Modifier ---
+  &--stroke-thick {
+    stroke-width: 1.8;
+  }
+
+  &--stroke-thicker {
+    stroke-width: 2.1;
+  }
+
+  &--stroke-thickest {
+    stroke-width: 2.4;
+  }
+
+  // --- Generic Filled Icon Modifier ---
+  // This class overrides the default 'stroke' behavior for any icon.
+  &--filled {
+    fill: currentColor;
+    stroke: none;
+  }
+}

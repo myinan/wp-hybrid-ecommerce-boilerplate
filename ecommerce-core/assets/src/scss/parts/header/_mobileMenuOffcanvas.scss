@@ -1,0 +1,558 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components" as *;
+
+// Prevent the background from scrolling when the mobile menu is open
+body.mobile-menu-offcanvas-open {
+  overflow: hidden;
+}
+
+// Set the layer priority for the entire component
+.mobile-menu-offcanvas-wrapper {
+  z-index: map-get($z-indexes, "mobile-menu-offcanvas-wrapper");
+}
+
+// The main slide-out panel
+.mobile-menu-offcanvas__panel {
+  width: 500px;
+
+  @include respond-down-to("md") {
+    // Occupy full width on small screens, up to the 500px limit
+    width: min(500px, 100%);
+  }
+}
+
+// --- 1. HEADER & NAVIGATION TABS ---
+.mobile-menu-offcanvas__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border-light);
+  flex-shrink: 0; // Ensure header doesn't squash when content is tall
+  background-color: var(--color-background);
+  z-index: 20; // Stay above sliding panels
+}
+
+.mobile-menu-offcanvas__tabs {
+  display: flex;
+  flex-grow: 1;
+}
+
+.mobile-menu-offcanvas__tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: map-get($spacing, "4");
+  font-size: map-get($font-sizes, "base");
+  font-weight: map-get($font-weights, "semibold");
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+
+  @include interactive-states {
+    background-color: var(--color-background-muted);
+  }
+
+  &.is-active {
+    border-bottom-color: var(--color-primary-interactive);
+    background-color: var(--color-background-muted);
+    color: var(--color-text-primary);
+  }
+}
+
+.mobile-menu-offcanvas__close-button {
+  padding: map-get($spacing, "4");
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  border-left: 1px solid var(--color-border-light);
+}
+
+// --- 2. MAIN BODY LAYOUT ---
+.mobile-menu-offcanvas__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  // Crucial: The body hides overflow so that child views can slide horizontally without scrollbars appearing
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  min-height: 0; // Flexbox overflow fix for Firefox
+}
+
+.mobile-menu-offcanvas__tab-pane {
+  display: none;
+  width: 100%;
+  height: 100%; // Fill the body height
+
+  &.is-active {
+    display: block;
+  }
+}
+
+// --- 3. TAB 1: STANDARD MENU STYLES ---
+#tab-menu {
+  overflow-y: auto; // Scrolling is enabled only within the specific tab context
+  padding: map-get($spacing, "4") 0;
+  @include custom-scrollbar;
+}
+
+.mobile-menu-section {
+  margin-bottom: map-get($spacing, "6");
+  padding-bottom: map-get($spacing, "6");
+  border-bottom: 1px solid var(--color-border-light);
+
+  &:nth-last-child(2) {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 map-get($spacing, "6");
+    margin: 0 0 map-get($spacing, "2") 0;
+  }
+}
+
+.mobile-menu-offcanvas__nav-list {
+  padding: 0 map-get($spacing, "4");
+  list-style: none;
+  margin: 0;
+}
+
+.mobile-menu-offcanvas__nav-item {
+  position: relative;
+
+  &.current-menu-item > a,
+  &.current-menu-ancestor > a {
+    color: var(--color-primary);
+    font-weight: map-get($font-weights, "semibold");
+    background-color: color-mix(in srgb, var(--color-primary) 5%, transparent);
+  }
+}
+
+.mobile-menu-offcanvas__nav-link {
+  display: block;
+  padding: map-get($spacing, "3") map-get($spacing, "6");
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  font-weight: map-get($font-weights, "medium");
+
+  &:hover {
+    background-color: var(--color-background-light);
+  }
+}
+
+.mobile-menu-offcanvas__submenu-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50px;
+  height: 50px;
+  background: none;
+  border: none;
+  border-left: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  @include flex-center;
+
+  .icon {
+    transition: transform 0.3s ease;
+    font-size: map-get($font-sizes, "sm");
+  }
+}
+
+.mobile-menu-offcanvas__sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 0; // Animated expansion
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+
+  .mobile-menu-offcanvas__nav-link {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+  }
+}
+
+.mobile-menu-offcanvas__sub-menu--level-1 {
+  background-color: var(--color-background-muted);
+  .mobile-menu-offcanvas__nav-item > .mobile-menu-offcanvas__nav-link {
+    padding-left: map-get($spacing, "10");
+  }
+}
+
+.menu-item-has-children.is-open {
+  > .mobile-menu-offcanvas__submenu-toggle {
+    background-color: rgba(0, 0, 0, 0.05);
+    .icon {
+      transform: rotate(180deg);
+      color: var(--color-primary-interactive);
+    }
+  }
+  > .mobile-menu-offcanvas__sub-menu {
+    max-height: 2000px;
+    border-top: 1px solid var(--color-border-light);
+  }
+}
+
+// =============================================================================
+// 4. TAB 2: RECURSIVE DRILLDOWN SYSTEM
+// =============================================================================
+
+.mobile-drilldown-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden; // Critical to mask out-of-view panels
+}
+
+// --- Shared Base for Sliding Views ---
+.mobile-drilldown-view,
+.mobile-drilldown-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-background);
+  // Transition uses bezier curve for premium app-like feel
+  transition:
+    transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.3s ease;
+}
+
+// --- Root View (The Initial List of Cards) ---
+.mobile-drilldown-view {
+  overflow-y: auto;
+  @include custom-scrollbar;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-20%); // Parallax start position (shifted left)
+
+  &.is-current {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+}
+
+.mobile-cat-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-cat-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2.5 / 1;
+  min-height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--color-background-muted);
+  display: flex;
+  flex-shrink: 0;
+
+  &__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    z-index: 1;
+  }
+
+  &__trigger,
+  &__link {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 map-get($spacing, "6") map-get($spacing, "4");
+    background: none;
+    border: none;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  &__title {
+    color: #ffffff;
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "bold");
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+}
+
+// --- Dynamic Recursive Panels ---
+.mobile-drilldown-panel {
+  z-index: 2;
+  transform: translateX(100%); // Start off-screen to the right
+  display: none; // Toggle display via JS to prevent rendering thousands of items at once
+  flex-direction: column;
+
+  &.is-active {
+    display: flex;
+  }
+}
+
+.mobile-drilldown-panel__header {
+  display: flex;
+  align-items: center;
+  padding: map-get($spacing, "4");
+  border-bottom: 1px solid var(--color-border-light);
+  background-color: var(--color-background);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mobile-drilldown-back-btn {
+  flex-grow: 1;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: map-get($spacing, "2");
+  font-size: map-get($font-sizes, "xs");
+  font-weight: map-get($font-weights, "bold");
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: map-get($spacing, "1") 0;
+
+  .icon {
+    font-size: 1.2em;
+    color: var(--color-primary);
+  }
+
+  span {
+    margin-right: map-get($spacing, "2");
+  }
+}
+
+.mobile-drilldown-panel__all-link {
+  border-bottom: 1px solid var(--color-border-light);
+  flex-shrink: 0;
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: map-get($font-weights, "bold");
+    font-size: map-get($font-sizes, "sm");
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+
+    &:hover {
+      background-color: var(--color-background-muted);
+    }
+  }
+}
+
+.mobile-subcat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+  overflow-y: auto; // Scrolling happens within the list
+  @include custom-scrollbar;
+
+  li {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+}
+
+.mobile-subcat-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: map-get($spacing, "4") map-get($spacing, "6");
+  text-decoration: none;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  transition: background-color 0.2s ease;
+  gap: map-get($spacing, "4");
+  cursor: pointer;
+  text-align: left;
+
+  &:hover {
+    background-color: var(--color-background-muted);
+  }
+
+  // Visual cue for items that trigger a deeper level
+  &--trigger {
+    font-weight: map-get($font-weights, "semibold");
+  }
+}
+
+.mobile-subcat-name {
+  font-size: map-get($font-sizes, "base");
+  font-weight: map-get($font-weights, "medium");
+  flex-grow: 1;
+}
+
+.mobile-subcat-arrow {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  display: flex;
+
+  .icon-rotate-right {
+    transform: rotate(-90deg);
+  }
+}
+
+// --- 5. SHARED FOOTER SECTION (TAB 1) ---
+.mobile-menu-footer {
+  padding: map-get($spacing, "6");
+  border-top: 1px solid var(--color-border-light);
+  margin-top: map-get($spacing, "8");
+
+  &__contact,
+  &__socials {
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 map-get($spacing, "4") 0;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "3");
+      margin-bottom: map-get($spacing, "3");
+      font-size: map-get($font-sizes, "sm");
+      color: var(--color-text-secondary);
+
+      .icon {
+        color: var(--color-primary);
+        width: 18px;
+        height: 18px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        &:hover {
+          color: var(--color-primary-interactive);
+        }
+      }
+    }
+  }
+
+  .social-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: map-get($spacing, "3");
+
+    @include respond-down-to("md") {
+      justify-content: flex-start;
+    }
+
+    a {
+      @include flex-center;
+      width: 36px;
+      height: 36px;
+      background-color: var(--color-primary);
+      border-radius: 50%;
+      color: var(--color-on-primary);
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+
+      .icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .icon-youtube-filled,
+      .icon-facebook-filled {
+        width: 25px;
+        height: 25px;
+      }
+
+      &:hover {
+        background-color: var(--color-on-primary);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: map-get($spacing, "8");
+    padding-top: map-get($spacing, "6");
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  &__logo {
+    a {
+      display: block;
+    }
+
+    img {
+      display: block;
+      width: 120px;
+      height: auto;
+      max-height: 50px;
+      object-fit: contain;
+      max-width: 100%;
+    }
+    .site-title {
+      font-weight: map-get($font-weights, "bold");
+      color: var(--color-text-primary);
+      font-size: map-get($font-sizes, "lg");
+    }
+  }
+}

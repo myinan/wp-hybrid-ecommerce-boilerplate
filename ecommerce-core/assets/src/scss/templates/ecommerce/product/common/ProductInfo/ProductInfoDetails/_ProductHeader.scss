@@ -1,0 +1,36 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+.product-info-details {
+  &__category {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    margin-bottom: map-get($spacing, "2");
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "xs");
+    }
+  }
+
+  &__name {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: map-get($line-heights, "tight");
+    color: var(--color-text-primary);
+    margin: 0 0 map-get($spacing, "4") 0;
+    padding-top: map-get($spacing, "2");
+
+    @include respond-down-to("lg") {
+      font-size: map-get($font-sizes, "2xl");
+      padding-top: map-get($spacing, "8");
+    }
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "xl");
+      margin-bottom: map-get($spacing, "2");
+    }
+  }
+}

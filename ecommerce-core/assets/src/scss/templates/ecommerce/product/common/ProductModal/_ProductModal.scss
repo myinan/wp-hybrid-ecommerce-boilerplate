@@ -1,0 +1,174 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+@use "../../../../../common/components";
+
+// Import the new shared styles
+@use "../ProductInfo/ProductInfoGallery";
+@use "../ProductInfo/ProductInfoDetails/ProductInfoDetails";
+
+// Prevent background scroll when modal is open
+body.product-modal-open {
+  overflow: hidden;
+}
+
+.product-modal-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: map-get($z-indexes, "product-modal-wrapper");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: map-get($spacing, "4");
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.product-modal {
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Updated: Use OKLCH for consistent 60% transparent black overlay
+    background-color: oklch(0% 0 0 / 0.6);
+    cursor: pointer;
+  }
+
+  &__panel {
+    position: relative;
+    width: 1200px;
+    max-width: 95vw;
+    max-height: 90vh;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: map-get($shadows, "xl");
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+
+    .is-open & {
+      transform: scale(1);
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    border-bottom: 1px solid var(--color-border-light);
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0;
+    // Truncate long titles
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: map-get($spacing, "4");
+  }
+
+  &__close-btn {
+    @include components.component-btn-close;
+  }
+
+  &__body {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: map-get($spacing, "8");
+    @include components.custom-scrollbar;
+  }
+
+  &__content-grid {
+    display: grid;
+    // Desktop: Fixed 350px for image, rest for text.
+    // minmax(0, 1fr) ensures the text column shrinks properly if content is wide.
+    grid-template-columns: 350px minmax(0, 1fr);
+    align-items: start; // Crucial: prevents height stretching
+    gap: map-get($spacing, "8");
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+    }
+
+    // --- CONTEXTUAL OVERRIDE FOR GALLERY ---
+    .product-info-gallery {
+      // 1. Reset height to auto. This overrides the 'height: 100%' in _ProductInfoGallery.scss.
+      // This forces the aspect ratio to calculate height based on WIDTH, not the other way around.
+      height: auto;
+      width: 100%;
+
+      @include respond-down-to("md") {
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto;
+      }
+
+      @include respond-down-to("sm") {
+        max-width: 350px;
+      }
+
+      @include respond-down-to("xs") {
+        max-width: 300px;
+      }
+
+      @include respond-down-to("2xs") {
+        max-width: 275px;
+      }
+    }
+
+    // --- CONTEXTUAL OVERRIDE FOR DETAILS ---
+    .product-info-details {
+      @include respond-down-to("md") {
+        order: -1; // Move text above image on mobile if desired (standard ecommerce pattern)
+      }
+
+      &__price {
+        @include respond-down-to("sm") {
+          &--sale,
+          &--base {
+            font-size: map-get($font-sizes, "base");
+          }
+          &--regular {
+            font-size: map-get($font-sizes, "xs");
+          }
+        }
+      }
+
+      &__purchase-actions {
+        grid-template-columns: 160px 1fr;
+
+        @include respond-down-to("lg") {
+          grid-template-columns: 120px 1fr;
+        }
+
+        @include respond-down-to("xs") {
+          grid-template-columns: 100px 1fr;
+        }
+
+        @include respond-down-to("2xs") {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+}

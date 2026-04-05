@@ -1,0 +1,45 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.empty-state {
+  text-align: center;
+  max-width: map-get($sizing, "container-wide");
+  margin: 0 auto;
+  padding: 4rem 0;
+
+  @include respond-down-to("md") {
+    padding: 2rem 0;
+  }
+
+  &__icon {
+    font-size: 4rem;
+    color: var(--color-text-muted);
+    margin-bottom: map-get($spacing, "6");
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "3xl");
+    margin-bottom: map-get($spacing, "4");
+    color: var(--color-text-primary);
+  }
+
+  &__message {
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "8");
+    line-height: map-get($line-heights, "loose");
+  }
+
+  &__button {
+    @include components.component-btn-primary(
+      $padding: map-get($spacing, "3") map-get($spacing, "8")
+    );
+    text-decoration: none;
+    font-weight: map-get($font-weights, "semibold");
+  }
+
+  &__extra {
+    margin-top: map-get($spacing, "12");
+    width: 100%;
+  }
+}

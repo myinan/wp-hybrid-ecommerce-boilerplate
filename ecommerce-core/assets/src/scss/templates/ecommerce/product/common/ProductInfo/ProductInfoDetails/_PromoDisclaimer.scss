@@ -1,0 +1,35 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+.promo-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: map-get($spacing, "4");
+  padding: map-get($spacing, "4") map-get($spacing, "5");
+  background-color: color-mix(in srgb, var(--color-info) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-info) 20%, transparent);
+  border-radius: map-get($border-radius, "md");
+  margin-bottom: map-get($spacing, "4");
+  font-family: var(--font-family-primary);
+
+  &__icon-box {
+    flex-shrink: 0;
+    color: var(--color-info);
+    font-size: 1.4rem;
+    margin-top: 2px;
+  }
+
+  &__content {
+    p {
+      margin: 0;
+      font-size: map-get($font-sizes, "sm");
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+
+      strong {
+        color: var(--color-text-primary);
+        font-weight: map-get($font-weights, "semibold");
+      }
+    }
+  }
+}

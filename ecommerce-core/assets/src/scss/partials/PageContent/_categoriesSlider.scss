@@ -1,0 +1,98 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.categories-slider {
+  padding-top: map-get($spacing, "16");
+  background-color: var(--color-background);
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("sm") {
+    padding-top: map-get($spacing, "10");
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-extralarge");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__swiper {
+    padding-bottom: map-get($spacing, "12") !important;
+    position: relative;
+
+    @include respond-down-to("sm") {
+      padding-bottom: map-get($spacing, "10") !important;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    text-align: center;
+
+    // Apply our signature hover effect with scale and ripple
+    @include image-hover-scale-ripple(
+      ".categories-slider__image",
+      ".categories-slider__image-wrapper"
+    );
+  }
+
+  &__image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: map-get($spacing, "4");
+    background-color: var(--color-background-muted);
+    box-shadow: var(--card-shadow);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: map-get($border-radius, "lg");
+  }
+
+  &__item-name {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    transition: color 0.3s ease;
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "sm");
+    }
+
+    .categories-slider__item:hover & {
+      color: var(--color-primary);
+    }
+  }
+
+  // --- Swiper Pagination ---
+
+  .swiper-pagination {
+    bottom: 0 !important;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: var(--color-primary);
+    opacity: 0.5;
+    width: 10px;
+    height: 10px;
+    transition: all 0.3s ease;
+    margin: 0 6px !important;
+
+    &-active {
+      background-color: var(--color-secondary);
+      opacity: 1;
+      transform: scale(1.2);
+      border: 1px solid var(--color-background);
+    }
+  }
+}

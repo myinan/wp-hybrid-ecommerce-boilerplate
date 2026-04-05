@@ -1,0 +1,20 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+.product-info-details {
+  &__description {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    line-height: map-get($line-heights, "loose");
+    margin-bottom: map-get($spacing, "6");
+
+    p {
+      margin: 0;
+    }
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "sm");
+      margin-bottom: map-get($spacing, "4");
+    }
+  }
+}

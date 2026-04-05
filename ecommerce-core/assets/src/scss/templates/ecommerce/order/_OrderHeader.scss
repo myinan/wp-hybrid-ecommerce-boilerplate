@@ -1,0 +1,112 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+.order-page {
+  &__header {
+    text-align: center;
+    padding: map-get($spacing, "8") 0;
+    margin-bottom: map-get($spacing, "8");
+    border-bottom: 1px dashed var(--color-border-light);
+
+    .icon {
+      font-size: 3rem;
+      color: var(--color-success);
+      margin-bottom: map-get($spacing, "4");
+    }
+
+    // --- History View Modifier (Left Aligned) ---
+    &--history {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: map-get($spacing, "4");
+      flex-wrap: wrap;
+
+      // In history view, title and status might sit side-by-side or stack differently
+      // Reset margin on title to fit flex layout better
+      .order-page__title {
+        margin: 0;
+      }
+
+      .order-page__status-wrapper {
+        margin: 0; // Remove bottom margin used in centered layout
+      }
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0 0 map-get($spacing, "2") 0;
+  }
+
+  &__status-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: map-get($spacing, "2");
+    margin-bottom: map-get($spacing, "4");
+
+    // Inherit alignment from parent for history view
+    .order-page__header--history & {
+      justify-content: flex-start;
+    }
+  }
+
+  &__status-label {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-secondary);
+  }
+
+  &__status-badge {
+    display: inline-block;
+    padding: map-get($spacing, "1") map-get($spacing, "3");
+    border-radius: map-get($border-radius, "full");
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+    text-transform: uppercase;
+    background-color: var(--color-background-muted);
+    color: var(--color-text-secondary);
+
+    &--completed {
+      background-color: color-mix(
+        in srgb,
+        var(--color-success) 10%,
+        transparent
+      );
+      color: var(--color-success);
+    }
+    &--processing {
+      background-color: color-mix(in srgb, var(--color-info) 10%, transparent);
+      color: var(--color-info);
+    }
+    &--on-hold {
+      background-color: color-mix(
+        in srgb,
+        var(--color-warning) 10%,
+        transparent
+      );
+      color: var(--color-warning);
+    }
+    &--pending {
+      background-color: var(--color-background-muted);
+      color: var(--color-text-secondary);
+    }
+    &--failed,
+    &--cancelled {
+      background-color: color-mix(
+        in srgb,
+        var(--color-danger) 10%,
+        transparent
+      );
+      color: var(--color-danger);
+    }
+  }
+
+  &__subtitle {
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+  }
+}

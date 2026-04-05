@@ -1,0 +1,192 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.article-w-slider {
+  padding: map-get($spacing, "16") 0;
+  // Subtle background color
+  background-color: var(--color-background-muted);
+  font-family: var(--font-family-primary);
+
+  // Bottom border styling
+  border-bottom: 5px solid oklch(93.6% 0.005 286);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "10") 0;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-wide");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__grid {
+    display: grid;
+    // Default: Media Left, Content Right
+    grid-template-columns: 750px 1fr;
+    grid-template-areas: "media content";
+    gap: map-get($spacing, "16");
+    align-items: center;
+
+    @include respond-down-to("2xl") {
+      grid-template-columns: 650px 1fr;
+    }
+
+    @include respond-down-to("xl") {
+      gap: map-get($spacing, "8");
+      grid-template-columns: 600px;
+      // Stack: Media Top, Content Bottom
+      grid-template-areas:
+        "media"
+        "content";
+    }
+
+    @include respond-down-to("sm") {
+      grid-template-columns: 450px;
+    }
+
+    @include respond-down-to("xs") {
+      grid-template-columns: 375px;
+    }
+
+    @include respond-down-to("2xs") {
+      grid-template-columns: 325px;
+    }
+  }
+
+  // --- Reverse Layout ---
+  &--reverse {
+    .article-w-slider__grid {
+      grid-template-columns: 1fr 500px;
+      grid-template-areas: "content media";
+
+      @include respond-down-to("lg") {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "media"
+          "content";
+      }
+    }
+  }
+
+  &__media-col {
+    grid-area: media;
+  }
+
+  &__content-col {
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__media-wrapper {
+    position: relative;
+    width: 100%;
+    // Fixed Height
+    height: 700px;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    background-color: var(--color-background-muted);
+
+    @include respond-down-to("xl") {
+      height: 500px;
+    }
+
+    @include respond-down-to("lg") {
+      height: 450px;
+    }
+
+    @include respond-down-to("sm") {
+      height: 350px;
+    }
+  }
+
+  // Swiper Container
+  &__swiper {
+    width: 100%;
+    height: 100%;
+
+    .swiper-slide {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background-muted);
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "medium");
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "4");
+    line-height: 1;
+    text-transform: capitalize;
+    letter-spacing: 0.05em;
+
+    // Flex layout for the decorative line
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "4");
+
+    &::before {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background-color: var(--color-border);
+    }
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    margin: 0 0 map-get($spacing, "6") 0;
+  }
+
+  &__text {
+    max-width: 65ch;
+    font-size: map-get($font-sizes, "base");
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+
+    p {
+      margin-bottom: map-get($spacing, "4");
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul,
+    ol {
+      margin-bottom: map-get($spacing, "4");
+      padding-left: map-get($spacing, "6");
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+  }
+}

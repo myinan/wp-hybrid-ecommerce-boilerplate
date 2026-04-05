@@ -1,0 +1,25 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "./FranchiseForm";
+
+.franchise-page {
+  background-color: var(--color-background-light);
+  padding: map-get($spacing, "12") 0;
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  // Clean container only; visual styling moved to the React component
+  &__form-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}

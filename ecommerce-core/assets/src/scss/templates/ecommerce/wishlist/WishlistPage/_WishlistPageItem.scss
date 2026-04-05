@@ -1,0 +1,158 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+.wishlist-page-item {
+  display: grid;
+  // Matches header: Actions(100px) Image(100px) Name(2fr) Price(1fr) Stock(1fr) Actions(2fr)
+  // Changed first column from 60px to 100px to accommodate both buttons
+  grid-template-columns: 100px 100px 2fr 1fr 1fr 2fr;
+  gap: map-get($spacing, "4");
+  align-items: center;
+  padding: map-get($spacing, "4");
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: map-get($border-radius, "lg");
+  box-shadow: var(--card-shadow);
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  // --- Responsive Grid (Tablet/Mobile) ---
+  @include respond-down-to("lg") {
+    grid-template-columns: 100px 1fr; // Image | Content
+    grid-template-areas:
+      "image name"
+      "image price"
+      "image stock"
+      "actions actions";
+    gap: map-get($spacing, "3");
+    position: relative;
+  }
+
+  // --- Cells ---
+  &__cell {
+    &--remove {
+      @include flex-center;
+      gap: map-get($spacing, "2"); // Add gap between the two buttons
+
+      @include respond-down-to("lg") {
+        position: absolute;
+        top: map-get($spacing, "3");
+        right: map-get($spacing, "3");
+        z-index: 2;
+      }
+    }
+
+    &--image {
+      @include respond-down-to("lg") {
+        grid-area: image;
+      }
+      a {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: map-get($border-radius, "md");
+        overflow: hidden;
+        border: 1px solid var(--color-border-light);
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &--name {
+      @include respond-down-to("lg") {
+        grid-area: name;
+        // Increased padding to prevent name overlapping with absolute positioned actions (approx 90px needed)
+        padding-right: 90px;
+      }
+    }
+
+    &--price {
+      @include respond-down-to("lg") {
+        grid-area: price;
+      }
+    }
+
+    &--stock {
+      @include respond-down-to("lg") {
+        grid-area: stock;
+      }
+    }
+
+    &--actions {
+      @include respond-down-to("lg") {
+        grid-area: actions;
+        margin-top: map-get($spacing, "2");
+      }
+    }
+  }
+
+  // --- Elements ---
+
+  &__remove-btn,
+  &__compare-btn {
+    // Reuse wishlist toggle style but override for contextual size if needed
+    width: 36px;
+    height: 36px;
+  }
+
+  &__remove-btn {
+    // Ensure it looks like a 'close' action when active (filled heart usually implies 'saved', clicking it removes)
+    // The logic inside WishlistToggleButton handles the icon (heart filled).
+    // We can add styling here to make it look more destructive on hover if desired
+    &:hover {
+      color: var(--color-danger);
+      border-color: var(--color-danger);
+    }
+  }
+
+  &__name-link {
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: map-get($font-sizes, "base");
+    line-height: 1.3;
+    word-break: break-word;
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+
+  // Contextual override for ProductPriceDisplay
+  &__price {
+    font-size: map-get($font-sizes, "base");
+  }
+
+  &__stock-status {
+    font-size: map-get($font-sizes, "sm");
+    font-weight: map-get($font-weights, "semibold");
+
+    &.is-in-stock {
+      color: var(--color-success);
+    }
+    &.is-out-of-stock {
+      color: var(--color-danger);
+    }
+  }
+
+  // Adjust CardActions layout inside the table
+  .product-card__actions {
+    margin: 0;
+  }
+
+  .product-card__button {
+    flex-grow: 1;
+    height: 40px;
+    font-size: map-get($font-sizes, "sm");
+  }
+}

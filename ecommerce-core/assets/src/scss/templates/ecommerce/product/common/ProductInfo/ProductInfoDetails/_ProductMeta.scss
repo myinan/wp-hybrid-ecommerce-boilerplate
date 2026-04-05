@@ -1,0 +1,30 @@
+@use "../../../../../../base/variables" as *;
+@use "../../../../../../base/mixins" as *;
+
+.product-info-details {
+  &__meta {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+    border-top: 1px solid var(--color-border-light);
+    padding-top: map-get($spacing, "4");
+    margin-top: map-get($spacing, "4");
+    p {
+      margin: 0 0 map-get($spacing, "2") 0;
+      strong {
+        color: var(--color-text-primary);
+        font-weight: map-get($font-weights, "medium");
+      }
+    }
+
+    &-link {
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-primary);
+        text-decoration: underline;
+      }
+    }
+  }
+}

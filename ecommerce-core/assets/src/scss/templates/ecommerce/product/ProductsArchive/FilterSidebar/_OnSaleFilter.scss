@@ -1,0 +1,28 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.on-sale-filter {
+  margin-bottom: 0 !important;
+
+  .filter-widget__label {
+    display: flex;
+    align-items: center;
+    // Ensure items align to the start (Left)
+    justify-content: flex-start;
+    font-weight: 600;
+    font-size: map-get($font-sizes, "base");
+  }
+
+  .filter-widget__name {
+    // 1. Move text to the left
+    order: 1;
+
+    // 2. Stop the text from expanding to fill the row
+    flex-grow: 0;
+  }
+
+  .filter-widget__checkbox {
+    // 4. Move checkbox to the right of the text
+    order: 2;
+  }
+}

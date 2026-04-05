@@ -1,0 +1,41 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// The list is responsible for its items, so it imports them.
+@use "./CartPageItem";
+
+.cart-page-list {
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    display: grid;
+    // Define the grid columns for the header, matching the item layout
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: map-get($spacing, "4");
+    padding: map-get($spacing, "3") map-get($spacing, "6"); // Add padding for alignment
+    // The header itself doesn't need a bottom border anymore
+
+    // On mobile, hide the header
+    @include respond-down-to("md") {
+      display: none;
+    }
+  }
+
+  &__header-cell {
+    text-align: left;
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-secondary);
+
+    &:not(&--product) {
+      text-align: right;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    // This is the key change: Add a larger gap between each item wrapper
+    gap: map-get($spacing, "6");
+  }
+}

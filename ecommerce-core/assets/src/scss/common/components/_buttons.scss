@@ -1,0 +1,167 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+// --- Placeholder for Base Close Button Styles ---
+// This contains the core, non-sizing properties shared by all close buttons.
+%btn-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  transition: color 0.2s ease;
+
+  // Ensure the icon inside transitions
+  .icon {
+    transition: transform 0.2s ease;
+  }
+
+  // Apply common interactive states (hover, focus, active)
+  @include interactive-states {
+    color: var(--color-primary);
+
+    // Rotate only the icon, not the button box (which might have borders)
+    .icon {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+// --- Component Mixin for Close Button ---
+// Extends the placeholder and applies sizing and font-size.
+@mixin component-btn-close(
+  $size: null,
+  $font-size: map-get($font-sizes, "xl")
+) {
+  @extend %btn-close;
+  font-size: $font-size;
+
+  @if $size {
+    // If a specific size is provided, set width/height and center the icon.
+    @include flex-center;
+    width: $size;
+    height: $size;
+    padding: 0; // Reset padding when a fixed size is used.
+  } @else {
+    // If no size is given, use default padding.
+    padding: map-get($spacing, "2");
+  }
+}
+
+// --- Base Placeholder for Standard Buttons ---
+%btn-base {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: map-get($border-radius, "md");
+  font-weight: map-get($font-weights, "semibold");
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    background-color: var(--button-disabled-background);
+    color: var(--button-disabled-text);
+    border-color: var(--button-disabled-border);
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// --- Primary Button Component Mixin ---
+@mixin component-btn-primary(
+  $padding: map-get($spacing, "3") map-get($spacing, "8")
+) {
+  @extend %btn-base;
+  padding: $padding;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-primary-interactive);
+    border-color: var(--color-primary-interactive);
+    color: var(--color-on-primary);
+  }
+}
+
+// --- Secondary Button Component Mixin ---
+@mixin component-btn-secondary(
+  $padding: map-get($spacing, "3") map-get($spacing, "8")
+) {
+  @extend %btn-base;
+  padding: $padding;
+  background-color: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) {
+    background-color: var(--color-secondary-interactive);
+    border-color: var(--color-secondary-interactive);
+    color: var(--color-on-secondary);
+  }
+}
+
+// --- Destructive Button Component Mixin ---
+@mixin component-btn-destructive(
+  $padding: map-get($spacing, "3") map-get($spacing, "8")
+) {
+  @extend %btn-base;
+  padding: $padding;
+  background-color: var(--color-danger);
+  color: var(--color-on-danger);
+  border-color: var(--color-danger);
+
+  &:hover:not(:disabled) {
+    // Calculate the interactive state (Darken L by 0.1) directly
+    $interactive-danger: oklch(from var(--color-danger) #{"calc(l - 0.1)"} c h);
+    background-color: $interactive-danger;
+    border-color: $interactive-danger;
+    color: var(--color-on-danger);
+  }
+}
+
+// --- Pill Button Component Mixin (High Impact CTA) ---
+@mixin component-btn-pill(
+  $padding: map-get($spacing, "4") map-get($spacing, "10")
+) {
+  @extend %btn-base;
+  padding: $padding;
+  gap: map-get($spacing, "3");
+  font-size: map-get($font-sizes, "base");
+  font-weight: map-get($font-weights, "medium");
+
+  // Visual style: Pill shape using semantic primary tokens
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: map-get($border-radius, "full");
+  border: 2px solid var(--color-primary);
+
+  .icon {
+    width: 1.1em;
+    height: 1.1em;
+    transition: transform 0.3s ease;
+    fill: currentColor;
+  }
+
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--color-primary);
+    transform: translateY(-2px);
+
+    .icon {
+      transform: translateX(4px);
+    }
+  }
+}

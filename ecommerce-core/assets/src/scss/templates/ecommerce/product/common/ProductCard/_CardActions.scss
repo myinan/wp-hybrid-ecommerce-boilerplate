@@ -1,0 +1,92 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+@use "../../../../../common/components";
+
+.product-card {
+  &__actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    z-index: 4;
+
+    svg {
+      font-size: 1.2rem;
+    }
+  }
+
+  &__button-group {
+    display: flex;
+    align-items: center;
+    gap: map-get($spacing, "2");
+  }
+
+  &__button {
+    height: 36px;
+    flex-grow: 1;
+    gap: map-get($spacing, "2");
+    font-size: map-get($font-sizes, "sm");
+
+    @include components.component-btn-secondary(
+      $padding: 0 map-get($spacing, "3")
+    );
+
+    &--add-to-cart {
+      @include components.component-btn-primary(
+        $padding: 0 map-get($spacing, "3")
+      );
+    }
+
+    // --- NEW: Notify Me Button Styling (Muted/Disabled Look) ---
+    &--notify {
+      @include components.component-btn-primary(
+        $padding: 0 map-get($spacing, "3")
+      );
+      // Override primary colors with disabled-like tokens
+      background-color: var(--button-disabled-background);
+      border-color: var(--button-disabled-border);
+      color: var(--color-text-secondary); // Darker gray for contrast
+
+      &:hover {
+        // On hover, darken slightly to indicate interactivity, but keep it muted
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-text-inverted);
+      }
+    }
+  }
+
+  // --- Grid View Specific Action Styles ---
+  &--grid &__button {
+    flex-grow: 1;
+  }
+
+  // --- List View Specific Action Styles ---
+  &--list &__actions {
+    flex-direction: row;
+    width: fit-content;
+  }
+
+  &--list &__button {
+    flex-shrink: 0;
+    padding: 0 map-get($spacing, "4");
+
+    @include respond-down-to("sm") {
+      height: 36px;
+      padding: 0 map-get($spacing, "3");
+      font-size: map-get($font-sizes, "sm");
+      width: auto;
+      flex-grow: 1;
+      flex-shrink: 1;
+
+      .icon {
+        font-size: 1.1rem;
+      }
+
+      span {
+        display: inline;
+      }
+    }
+  }
+}

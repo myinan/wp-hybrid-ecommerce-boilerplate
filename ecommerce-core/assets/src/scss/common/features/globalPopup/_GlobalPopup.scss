@@ -1,0 +1,89 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../components/buttons";
+
+// Prevent background scroll when popup is open
+body.global-popup-open {
+  overflow: hidden;
+}
+
+.global-popup-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: map-get($z-indexes, "global-popup-wrapper");
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: map-get($spacing, "4");
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0s 0.3s;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+.global-popup {
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Dark overlay
+    background-color: oklch(0% 0 0 / 0.8);
+    cursor: pointer;
+  }
+
+  &__content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    // Don't set background color, let image define shape
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+
+    .is-open & {
+      transform: scale(1);
+    }
+
+    img {
+      max-width: 100%;
+      max-height: 80vh; // Ensure it fits vertically
+      height: auto;
+      width: auto;
+      object-fit: contain;
+      border-radius: map-get($border-radius, "md");
+      box-shadow: map-get($shadows, "xl");
+    }
+  }
+
+  &__close-btn {
+    // Override button style to be floating outside or top-right
+    @include buttons.component-btn-close;
+    position: absolute;
+    top: -40px;
+    right: 0;
+    color: #ffffff;
+    background: none;
+
+    @include respond-down-to("sm") {
+      top: -35px;
+      right: -5px;
+    }
+
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}

@@ -1,0 +1,33 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.page-featured-products {
+  margin-top: map-get($spacing, "8");
+  padding-top: map-get($spacing, "4");
+
+  @include respond-down-to("md") {
+    margin-top: map-get($spacing, "4");
+    padding-top: map-get($spacing, "2");
+  }
+
+  &__title {
+    text-align: center;
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  &__grid-skeleton {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: map-get($spacing, "8");
+
+    @include respond-down-to("lg") {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @include respond-down-to("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @include respond-down-to("sm") {
+      grid-template-columns: 1fr;
+    }
+  }
+}

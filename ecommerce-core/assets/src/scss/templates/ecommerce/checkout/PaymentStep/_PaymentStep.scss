@@ -1,0 +1,29 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+@use "./OrderReview";
+@use "./PaymentOptions";
+@use "./PlaceOrderActions";
+@use "./LegalAgreementsModal";
+@use "./PaymentForm";
+@use "./PluxeePaymentForm";
+@use "./CustomerNoteForm";
+
+// --- Contextual Override for Delivery Estimate in Checkout ---
+.checkout-payment-delivery {
+  margin-bottom: map-get($spacing, "8");
+  background-color: var(
+    --color-background
+  ); // Ensure contrast against light background
+  border: 1px solid var(--color-border-light);
+
+  .delivery-estimate__date {
+    color: var(--color-success);
+  }
+
+  // Hide the disclaimer at the final payment step for a cleaner UI,
+  // as the dates are now finalized based on method selection.
+  .delivery-estimate__disclaimer {
+    display: none;
+  }
+}

@@ -1,0 +1,246 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+@use "../../../common/components";
+
+// --- Main Container (User Area) ---
+.auth-forms-container {
+  max-width: map-get($sizing, "container-standard");
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  margin: 2rem auto;
+  padding: map-get($spacing, "8") map-get($spacing, "4");
+  background-color: var(--color-background-light);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "4");
+    align-items: flex-start; // Move to top on mobile for better keyboard visibility
+    padding-top: map-get($spacing, "12");
+  }
+}
+
+// --- The Card Wrapper ---
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background-color: var(--color-surface-primary);
+  border-radius: map-get($border-radius, "lg");
+  box-shadow: map-get($shadows, "lg");
+  border: 1px solid var(--color-border-light);
+  overflow: hidden; // Ensures tabs/content respect border radius
+
+  // --- Tabs (Login / Register Switcher) ---
+  &__tabs {
+    display: flex;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  &__tab {
+    flex: 1;
+    padding: map-get($spacing, "5");
+    background-color: var(--color-background-muted);
+    border: none;
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    &:hover {
+      background-color: var(--color-background);
+      color: var(--color-primary);
+    }
+
+    &.is-active {
+      background-color: var(--color-surface-primary);
+      color: var(--color-text-primary);
+      border-bottom: 2px solid var(--color-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  // --- Content Area ---
+  &__content {
+    padding: map-get($spacing, "8");
+
+    @include respond-down-to("sm") {
+      padding: map-get($spacing, "6");
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: map-get($spacing, "6");
+      font-size: map-get($font-sizes, "2xl");
+      color: var(--color-text-primary);
+      font-weight: map-get($font-weights, "bold");
+    }
+  }
+}
+
+// --- Shared Form Styles (Login & Register) ---
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: map-get($spacing, "5");
+
+  &__description {
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: map-get($spacing, "2");
+    font-size: map-get($font-sizes, "sm");
+    line-height: map-get($line-heights, "normal");
+  }
+
+  .form-field {
+    label {
+      display: block;
+      margin-bottom: map-get($spacing, "2");
+      font-weight: map-get($font-weights, "medium");
+      color: var(--color-text-secondary);
+      font-size: map-get($font-sizes, "sm");
+    }
+
+    input {
+      width: 100%;
+      height: 48px; // Slightly taller inputs for better touch targets
+      padding: 0 map-get($spacing, "4");
+      border: 1px solid var(--color-input-border);
+      border-radius: map-get($border-radius, "md");
+      background-color: var(--color-input-background);
+      color: var(--color-input-text);
+      font-size: map-get($font-sizes, "base");
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+      @include placeholder {
+        color: var(--color-input-placeholder);
+      }
+
+      &:focus {
+        border-color: var(--color-input-border-focus);
+        outline: none;
+        box-shadow: 0 0 0 3px
+          color-mix(in srgb, var(--color-primary) 15%, transparent);
+      }
+
+      // Disabled state styling
+      &:disabled {
+        background-color: var(--color-background-muted);
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  // Styles for Checkbox Field
+  .form-field--checkbox {
+    margin-top: calc(
+      #{map-get($spacing, "5")} * -0.5
+    ); // Reduce top gap slightly
+    margin-bottom: 0;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: map-get($spacing, "2");
+      cursor: pointer;
+      margin-bottom: 0; // Override default margin
+    }
+
+    input[type="checkbox"] {
+      // Override full-width and height styles from the base input
+      width: auto;
+      height: auto;
+      accent-color: var(--color-primary); // Modern way to style checkbox color
+    }
+
+    span {
+      font-size: map-get($font-sizes, "sm");
+      color: var(--color-text-secondary);
+    }
+  }
+
+  // --- Submit Button ---
+  button[type="submit"] {
+    @include components.component-btn-primary;
+    width: 100%;
+    height: 50px;
+    margin-top: map-get($spacing, "4");
+    font-size: map-get($font-sizes, "base");
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    justify-content: center;
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+  }
+
+  // --- Footer Links (Forgot Password, Back to Login) ---
+  &__footer {
+    display: flex;
+    justify-content: center;
+    margin-top: map-get($spacing, "4");
+    padding-top: map-get($spacing, "4");
+    border-top: 1px solid var(--color-border-light);
+  }
+}
+
+// --- Auth Links (Forgot Password etc.) ---
+.auth-link {
+  font-size: map-get($font-sizes, "sm");
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+}
+
+// --- Success Message State ---
+.auth-success-message {
+  text-align: center;
+  padding: map-get($spacing, "4");
+
+  h3 {
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "bold");
+    color: var(--color-success);
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    margin-bottom: map-get($spacing, "8");
+    line-height: map-get($line-heights, "normal");
+  }
+
+  .button {
+    @include components.component-btn-primary;
+    width: 100%;
+  }
+
+  .redirect-notice {
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-muted);
+    margin-top: map-get($spacing, "2");
+  }
+}
+
+// Honeypot field styles - visually hide but keep accessible to bots
+.honeypot-field {
+  position: absolute;
+  left: -5000px;
+  top: -5000px;
+}

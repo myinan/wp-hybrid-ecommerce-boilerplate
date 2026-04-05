@@ -1,0 +1,260 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+@use "../../../../../common/components";
+
+// =============================================================================
+// 1. STRUCTURAL CELLS (The Flex Grid Items)
+// =============================================================================
+
+.compare-cell {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; // Vertical centering
+  padding: map-get($spacing, "4") map-get($spacing, "6");
+  border-right: 1px solid var(--color-border-light);
+  background-color: var(--color-background);
+
+  &:last-child {
+    border-right: none;
+  }
+
+  // --- Column Types ---
+
+  &--label {
+    width: 220px;
+    text-align: left;
+    font-weight: map-get($font-weights, "semibold");
+    color: var(--color-text-secondary);
+    background-color: var(--color-background-light);
+    align-items: flex-start; // Align label text to left
+  }
+
+  &--product {
+    width: 300px;
+    align-items: center;
+    text-align: center;
+  }
+
+  // --- Sticky Behavior (First Column) ---
+  &--sticky {
+    position: sticky;
+    left: 0;
+    z-index: 5;
+    border-right: 1px solid var(--color-border);
+    box-shadow: 2px 0 5px -2px rgba(0, 0, 0, 0.05);
+
+    @include respond-down-to("sm") {
+      display: none;
+    }
+  }
+}
+
+// --- Header Row Context Overrides ---
+.compare-row--header {
+  .compare-cell {
+    background-color: var(--color-surface-primary);
+    justify-content: flex-end; // Align cards to bottom of header row
+    padding: map-get($spacing, "6");
+
+    &--sticky {
+      background-color: var(--color-background-light);
+      z-index: 6;
+    }
+  }
+}
+
+// =============================================================================
+// 2. HEADER CELL CONTENT (Product Card Style)
+// =============================================================================
+
+.compare-header-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: flex-end;
+
+  // New container for the top-right action buttons
+  &__top-actions {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: map-get($spacing, "2");
+    margin-bottom: map-get($spacing, "2");
+  }
+
+  // Generic style for buttons in the top action area (Wishlist & Remove)
+  &__action-btn {
+    position: relative;
+    @include components.component-btn-close; // Inherit base close button behaviors
+    background-color: var(--color-background-muted);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    box-shadow: map-get($shadows, "sm");
+    @include flex-center; // Ensure icon centering
+
+    // Override component-btn-close padding/size specifics
+    padding: 0;
+    font-size: map-get($font-sizes, "base");
+
+    // FIX: Disable the default icon rotation inherited from component-btn-close
+    @include interactive-states {
+      .icon {
+        transform: none;
+      }
+    }
+
+    // Default hover for action buttons (can be overridden by modifiers)
+    &:hover {
+      background-color: var(--color-background-light);
+      transform: scale(1.05);
+    }
+
+    // Specific style for the Remove button
+    &--remove {
+      &:hover {
+        background-color: var(--color-danger);
+        color: var(--color-on-danger);
+      }
+    }
+
+    // Specific styling for the Wishlist button when active
+    &.is-active {
+      color: var(--color-danger);
+      &:hover {
+        background-color: color-mix(
+          in srgb,
+          var(--color-danger) 10%,
+          transparent
+        );
+      }
+    }
+  }
+
+  &__image {
+    width: 100%;
+    // Increased height from 160px to 220px for larger image display
+    height: 220px;
+    margin-bottom: map-get($spacing, "4");
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "semibold");
+    margin-bottom: map-get($spacing, "4");
+    line-height: 1.3;
+    text-align: center;
+
+    @include truncate-lines(3);
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  &__actions {
+    width: 100%;
+    margin-top: auto;
+
+    .product-card__actions {
+      margin: 0;
+    }
+    .product-card__button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// =============================================================================
+// 3. DATA CELL CONTENT
+// =============================================================================
+
+.compare-cell__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+
+  // Specific logic for long descriptions
+  &--description {
+    align-items: flex-start;
+    text-align: left;
+    font-size: map-get($font-sizes, "sm");
+    color: var(--color-text-secondary);
+
+    .compare-cell__content {
+      justify-content: flex-start;
+    }
+  }
+}
+
+.compare-cell__description-content {
+  overflow-y: auto;
+  max-height: 200px;
+  @include components.custom-scrollbar;
+}
+
+.compare-cell__mobile-label {
+  display: none;
+
+  @include respond-down-to("sm") {
+    display: block;
+    font-weight: map-get($font-weights, "bold");
+    font-size: map-get($font-sizes, "xs");
+    text-transform: uppercase;
+    margin-bottom: map-get($spacing, "2");
+    color: var(--color-text-muted);
+    align-self: flex-start;
+  }
+}
+
+// --- Mobile Cell Adjustments ---
+.compare-cell {
+  @include respond-down-to("sm") {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
+// --- Shared Elements (Badges) ---
+.stock-badge {
+  display: inline-block;
+  padding: map-get($spacing, "1") map-get($spacing, "3");
+  border-radius: map-get($border-radius, "full");
+  font-size: map-get($font-sizes, "sm");
+  font-weight: map-get($font-weights, "semibold");
+
+  &.is-in-stock {
+    color: var(--color-success);
+    background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+  }
+
+  &.is-out-of-stock {
+    color: var(--color-danger);
+    background-color: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  }
+}

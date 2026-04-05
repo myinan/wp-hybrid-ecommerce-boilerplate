@@ -1,0 +1,166 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "../../common/components";
+
+.hero-slider {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  position: relative;
+  background-color: var(--color-background-muted);
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("md") {
+    aspect-ratio: 1 / 1;
+  }
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+
+    // Use the centralized pill mixin
+    @include swiper-pagination-pill;
+  }
+
+  &__slide {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  &__picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    // Updated: Use OKLCH for a subtle 10% transparent black overlay
+    background-color: oklch(0% 0 0 / 0.1);
+    z-index: 2;
+  }
+
+  &__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    width: 90%;
+    max-width: 700px;
+    background-color: var(--color-background);
+    padding: map-get($spacing, "12") map-get($spacing, "10");
+    text-align: center;
+    box-shadow: map-get($shadows, "xl");
+    border-radius: map-get($border-radius, "lg");
+    color: var(--color-text-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    @include respond-down-to("xl") {
+      max-width: 600px;
+      padding: map-get($spacing, "10") map-get($spacing, "8");
+    }
+
+    @include respond-down-to("lg") {
+      max-width: 500px;
+      padding: map-get($spacing, "8") map-get($spacing, "6");
+    }
+
+    @include respond-down-to("md") {
+      max-width: 340px;
+      padding: map-get($spacing, "6") map-get($spacing, "4");
+    }
+
+    @include respond-down-to("xs") {
+      max-width: 280px;
+    }
+  }
+
+  // --- ANIMATION ELEMENTS ---
+  // These do NOT use the global [data-gsap] selector because they are controlled
+  // specifically by the Swiper JS logic, not scroll triggers.
+  // We must hide them via CSS initially to prevent them from flashing before JS loads.
+  &__title,
+  &__sub-title,
+  &__actions {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "5xl");
+    font-weight: map-get($font-weights, "bold");
+    line-height: 1.1;
+    margin: 0 0 map-get($spacing, "4") 0;
+    color: var(--color-text-primary);
+
+    @include respond-down-to("xl") {
+      font-size: map-get($font-sizes, "4xl");
+    }
+
+    @include respond-down-to("lg") {
+      font-size: map-get($font-sizes, "3xl");
+    }
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "2xl");
+    }
+  }
+
+  &__sub-title {
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "normal");
+    color: var(--color-text-secondary);
+    margin: 0 0 map-get($spacing, "6") 0;
+    line-height: 1.4;
+    max-width: 90%;
+
+    @include respond-down-to("md") {
+      font-size: map-get($font-sizes, "sm");
+      margin-bottom: map-get($spacing, "4");
+    }
+  }
+
+  &__actions {
+    margin-top: map-get($spacing, "2");
+  }
+
+  &__button {
+    @include components.component-btn-pill;
+
+    @include respond-down-to("md") {
+      padding: map-get($spacing, "2") map-get($spacing, "6");
+      font-size: map-get($font-sizes, "sm");
+
+      .icon {
+        width: 0.9em;
+        height: 0.9em;
+      }
+    }
+  }
+
+  // --- Swiper UI Customization ---
+  .swiper-pagination {
+    z-index: 10;
+  }
+}

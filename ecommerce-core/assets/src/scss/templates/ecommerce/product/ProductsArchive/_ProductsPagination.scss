@@ -1,0 +1,70 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.products-pagination {
+  @include flex(center, center);
+  margin-top: map-get($spacing, "10");
+
+  &__list {
+    @include flex(center, center);
+    gap: map-get($spacing, "2");
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    transition: opacity 0.2s ease;
+
+    &.is-fetching {
+      opacity: 0.6;
+
+      .products-pagination__button {
+        cursor: wait;
+      }
+    }
+  }
+
+  &__item {
+    // Base item styles, if any
+  }
+
+  &__ellipsis {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-text-muted);
+  }
+
+  &__button {
+    @include flex-center;
+    min-width: 44px;
+    height: 44px;
+    padding: map-get($spacing, "2") map-get($spacing, "4");
+    border: 1px solid var(--color-border);
+    border-radius: map-get($border-radius, "md");
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+    font-size: map-get($font-sizes, "base");
+    font-weight: map-get($font-weights, "medium");
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-background-muted);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    &.is-active {
+      background-color: var(--color-primary);
+      border-color: var(--color-primary);
+      color: var(--color-on-primary);
+      font-weight: map-get($font-weights, "semibold");
+      cursor: default;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: var(--color-background-muted);
+    }
+  }
+}

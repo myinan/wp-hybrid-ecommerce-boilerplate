@@ -1,0 +1,95 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.recently-viewed-products {
+  padding: map-get($spacing, "10") 0;
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("sm") {
+    padding: map-get($spacing, "8") 0;
+  }
+
+  &__container {
+    max-width: map-get($sizing, "container-extralarge");
+    margin: 0 auto;
+    padding: 0 map-get($spacing, "6");
+
+    @include respond-down-to("sm") {
+      padding: 0 map-get($spacing, "4");
+    }
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: map-get($spacing, "8");
+
+    // --- New Header Styling ---
+    background-color: var(--color-primary);
+    padding: map-get($spacing, "8") map-get($spacing, "4");
+    border-radius: map-get($border-radius, "lg");
+    box-shadow: var(--card-shadow);
+
+    @include respond-down-to("md") {
+      margin-bottom: map-get($spacing, "6");
+      padding: map-get($spacing, "6") map-get($spacing, "4");
+    }
+
+    @include respond-down-to("sm") {
+      margin-bottom: map-get($spacing, "3");
+      padding: map-get($spacing, "3") map-get($spacing, "2");
+    }
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "3xl");
+    font-weight: map-get($font-weights, "bold");
+    // Updated color for contrast
+    color: var(--color-on-primary);
+    margin-bottom: 0; // Remove bottom margin to center in box nicely
+
+    @include respond-down-to("sm") {
+      font-size: map-get($font-sizes, "base");
+    }
+  }
+
+  &__subtitle {
+    font-size: map-get($font-sizes, "xs");
+    // Updated color for contrast with opacity for hierarchy
+    color: var(--color-on-primary);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: map-get($spacing, "2");
+    font-weight: map-get($font-weights, "semibold");
+  }
+
+  &__content {
+    // Add extra bottom padding for the swiper pagination dots
+    // because RelatedProducts uses absolute positioning for pagination
+    padding-bottom: map-get($spacing, "4");
+  }
+
+  &__loading {
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-background-muted);
+    border-radius: map-get($border-radius, "lg");
+  }
+
+  .loader-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--color-border);
+    border-bottom-color: var(--color-primary);
+    border-radius: 50%;
+    animation: fullRotate 1s linear infinite;
+  }
+
+  .related-products {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+}

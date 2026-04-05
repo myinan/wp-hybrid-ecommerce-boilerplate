@@ -1,0 +1,26 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+// Import the shared address form styles
+@use "./CheckoutDetailsForm";
+@use "./CheckoutStepActions";
+
+.checkout-step {
+  background-color: var(--color-background-light);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  padding: map-get($spacing, "8");
+
+  @include respond-down-to("md") {
+    padding: map-get($spacing, "6");
+  }
+
+  &__title {
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "6") 0;
+    padding-bottom: map-get($spacing, "4");
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+  }
+}

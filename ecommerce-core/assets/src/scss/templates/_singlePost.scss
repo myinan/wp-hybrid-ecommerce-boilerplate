@@ -1,0 +1,38 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.single-post {
+  font-family: var(--font-family-primary);
+
+  &__container {
+    max-width: map-get($sizing, "container-standard");
+    margin: map-get($spacing, "12") auto;
+    padding: 0 map-get($spacing, "6");
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: map-get($spacing, "10");
+    align-items: flex-start;
+
+    // On large screens (laptops), slightly shrink the sidebar
+    @include respond-down-to("lg") {
+      grid-template-columns: 1fr 280px;
+      gap: map-get($spacing, "8");
+    }
+
+    // On medium screens (tablets) and smaller, stack the layout
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+      margin-top: map-get($spacing, "8");
+    }
+  }
+
+  &__main {
+    min-width: 0; // Prevents overflow issues with grid items
+  }
+
+  &__sidebar {
+    @include respond-down-to("md") {
+      margin-top: map-get($spacing, "8");
+    }
+  }
+}

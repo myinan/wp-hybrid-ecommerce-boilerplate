@@ -1,0 +1,131 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+@use "./buttons";
+
+// The container for all toasts
+.app-toaster-container {
+  z-index: map-get($z-indexes, "toaster");
+
+  // Adjust position on mobile for better visibility above the bottom navigation bar
+  @include respond-down-to("sm") {
+    bottom: calc(
+      var(--mobile-nav-height, 0px) + #{map-get($spacing, "8")}
+    ) !important;
+  }
+}
+
+// The base class for each individual toast, which we set in the Toaster component's toastOptions
+.app-toast {
+  // --- Wrapper & Layout ---
+  position: relative !important;
+  overflow: hidden !important;
+  background: var(--color-surface-primary) !important;
+  color: var(--color-text-primary) !important;
+  box-shadow: var(--card-shadow) !important;
+  padding: map-get($spacing, "3") map-get($spacing, "8") map-get($spacing, "3")
+    map-get($spacing, "4") !important;
+  font-size: map-get($font-sizes, "sm") !important;
+  font-weight: map-get($font-weights, "medium") !important;
+  border-radius: map-get($border-radius, "lg") !important;
+  border-left: 4px solid !important;
+  border-left-color: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+
+  // --- Progress Bar Pseudo-element ---
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background-color: transparent;
+    animation: progress linear forwards;
+    animation-duration: var(--toast-duration);
+  }
+
+  // --- Pause on Hover ---
+  &:hover::after {
+    animation-play-state: paused;
+  }
+
+  // --- Type-specific styling ---
+  &--info {
+    border-left-color: var(--color-info) !important;
+    &::after {
+      background-color: var(--color-info);
+    }
+    .react-hot-toast-icon {
+      color: var(--color-info);
+    }
+    .icon-info-outlined {
+      height: 22px;
+      width: 22px;
+      color: var(--color-info);
+    }
+  }
+
+  &--success {
+    border-left-color: var(--color-success) !important;
+    &::after {
+      background-color: var(--color-success);
+    }
+  }
+  &--error {
+    border-left-color: var(--color-danger) !important;
+    &::after {
+      background-color: var(--color-danger);
+    }
+  }
+
+  // --- Message Container ---
+  &__message {
+    flex-grow: 1;
+  }
+
+  // --- Close Button Styles ---
+  &__close-btn {
+    position: absolute;
+    top: 50%;
+    right: map-get($spacing, "3");
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: map-get($font-sizes, "xl");
+    line-height: 1;
+    width: 28px;
+    height: 28px;
+    @include flex-center;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    &--success {
+      color: var(--color-success);
+      &:hover {
+        // Darken L by 15% relative to the base success color
+        color: oklch(from var(--color-success) #{"calc(l - 0.15)"} c h);
+      }
+    }
+    &--error {
+      color: var(--color-danger);
+      &:hover {
+        // Darken L by 15% relative to the base danger color
+        color: oklch(from var(--color-danger) #{"calc(l - 0.15)"} c h);
+      }
+    }
+    &--info {
+      color: var(--color-info);
+      &:hover {
+        // Darken L by 15% relative to the base info color
+        color: oklch(from var(--color-info) #{"calc(l - 0.15)"} c h);
+      }
+    }
+  }
+}

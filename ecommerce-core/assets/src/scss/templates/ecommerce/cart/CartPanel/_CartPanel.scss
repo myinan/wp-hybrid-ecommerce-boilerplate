@@ -1,0 +1,135 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+@use "../../../../common/components";
+
+@use "./CartPanelItem";
+
+// BEM block for the cart panel
+.cart-panel {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+
+  // --- FIX START ---
+  // With the parent (MultiPanelOffcanvas) now set to overflow: hidden,
+  // we simply tell this panel to fill all available vertical space.
+  height: 100%;
+  // --- FIX END ---
+
+  &__header {
+    flex-shrink: 0; // This makes the header rigid and not shrink
+    display: flex;
+    flex-direction: column;
+    gap: map-get($spacing, "6");
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    border-bottom: 1px solid var(--color-border-light);
+
+    // Contextual override for the progress bar inside the panel
+    .free-shipping-progress-bar {
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      &__message {
+        font-size: map-get($font-sizes, "xs");
+      }
+      &__progress-bar {
+        height: 8px;
+      }
+    }
+  }
+
+  &__delivery-estimate {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important; // Remove internal padding to align with header edges
+    border-radius: 0 !important;
+
+    .delivery-estimate__icon-box {
+      box-shadow: none; // Flatter look for the panel
+      background-color: var(--color-background-muted);
+      width: 36px; // Slightly smaller to fit header better
+      height: 36px;
+    }
+
+    .delivery-estimate__icon {
+      font-size: 1.1rem;
+    }
+
+    .delivery-estimate__date {
+      font-size: map-get($font-sizes, "sm");
+      color: var(--color-success); // Maintain the positive arrival highlight
+    }
+
+    .delivery-estimate__disclaimer {
+      // Hide disclaimer in the compact panel to save space
+      display: none;
+    }
+  }
+
+  &__body {
+    flex-grow: 1; // This makes the body take up all available space
+    overflow-y: auto;
+    position: relative;
+    @include components.custom-scrollbar;
+  }
+
+  &__loader-overlay {
+    // Use the new mixin with a simple z-index, as it's scoped within the panel
+    @include components.loader-overlay-mixin(2);
+
+    // Override the loader size for this specific context
+    .loader {
+      --loader-size: 32px;
+    }
+  }
+
+  &__message {
+    text-align: center;
+    padding: map-get($spacing, "16") map-get($spacing, "4");
+    color: var(--color-text-muted);
+  }
+
+  &__footer {
+    flex-shrink: 0; // This makes the footer rigid and not shrink
+    padding: map-get($spacing, "4") map-get($spacing, "6");
+    border-top: 1px solid var(--color-border-light);
+    background-color: var(--color-background-light);
+
+    @include respond-down-to("sm") {
+      padding: map-get($spacing, "2") map-get($spacing, "4");
+    }
+  }
+
+  // Child elements of the footer
+  &__subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-size: map-get($font-sizes, "lg");
+    font-weight: map-get($font-weights, "semibold");
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: map-get($spacing, "4");
+  }
+
+  &__button {
+    // Only common styles are needed here, as the mixins handle the rest.
+    @include flex-center;
+    text-decoration: none;
+
+    &--primary {
+      @include components.component-btn-primary(
+        $padding: map-get($spacing, "3")
+      );
+    }
+
+    &--secondary {
+      @include components.component-btn-secondary(
+        $padding: map-get($spacing, "3")
+      );
+    }
+  }
+}

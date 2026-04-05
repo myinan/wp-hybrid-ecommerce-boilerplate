@@ -1,0 +1,27 @@
+@use "../../../base/variables" as *;
+@use "../../../base/mixins" as *;
+
+@use "./ProfileContent";
+@use "./ProfileSidebar";
+
+.profile-dashboard {
+  max-width: map-get($sizing, "container-standard");
+  margin: map-get($spacing, "12") auto;
+  padding: 0 map-get($spacing, "6");
+  font-family: var(--font-family-primary);
+
+  @include respond-down-to("lg") {
+    padding: 0 map-get($spacing, "4");
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: map-get($spacing, "10");
+    align-items: flex-start;
+
+    @include respond-down-to("md") {
+      grid-template-columns: 1fr;
+    }
+  }
+}

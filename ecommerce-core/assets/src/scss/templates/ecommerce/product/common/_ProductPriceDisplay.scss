@@ -1,0 +1,32 @@
+@use "../../../../base/variables" as *;
+@use "../../../../base/mixins" as *;
+
+.product-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: map-get($spacing, "2");
+  font-weight: map-get($font-weights, "medium");
+  line-height: 1.2;
+  color: var(--color-text-primary);
+
+  &__regular {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+    font-size: 0.85em; // Relative sizing relative to the container
+  }
+
+  &__current {
+    // Used for sale price OR standard price
+    color: var(--color-text-primary);
+  }
+
+  // When inside a sale context, force the current price to be success color and bold
+  &--on-sale & {
+    &__current {
+      color: var(--color-success);
+      font-weight: map-get($font-weights, "bold");
+      text-decoration: none;
+    }
+  }
+}

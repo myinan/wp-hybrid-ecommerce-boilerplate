@@ -1,0 +1,151 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+
+.product-info-gallery {
+  aspect-ratio: 3/4;
+  height: 100%;
+  position: relative;
+
+  // Main Swiper
+  .main-swiper {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    margin-bottom: map-get($spacing, "4");
+
+    // Remove borders on medium screens and down
+    @include respond-down-to("md") {
+      border: none;
+    }
+
+    .swiper-slide {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    // --- Prominent Horizontal Pagination ---
+    .swiper-pagination {
+      bottom: map-get($spacing, "4") !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      width: auto !important;
+
+      // Updated: Use OKLCH for consistent 40% opaque black pill background
+      background-color: oklch(0% 0 0 / 0.4);
+      backdrop-filter: blur(4px);
+      padding: 6px 12px;
+      border-radius: map-get($border-radius, "full");
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .swiper-pagination-bullet {
+      // Updated: Use literal hex for absolute white
+      background-color: #ffffff;
+      opacity: 0.6;
+      width: 8px;
+      height: 8px;
+      margin: 0 !important;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+      &-active {
+        background-color: #ffffff;
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    // --- Navigation Arrows ---
+    .swiper-button-prev,
+    .swiper-button-next {
+      color: #ffffff;
+      background-color: oklch(0% 0 0 / 0.4);
+      backdrop-filter: blur(2px);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      transition: all 0.2s ease-in-out;
+      opacity: 0; // Hide by default, show on hover
+
+      @include respond-down-to("lg") {
+        opacity: 1; // Always show on mobile/tablet
+      }
+
+      &::after {
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+
+      &:hover {
+        background-color: oklch(0% 0 0 / 0.7);
+        transform: scale(1.1);
+      }
+
+      svg {
+        width: 30px;
+        height: 30px;
+      }
+    }
+
+    &:hover {
+      .swiper-button-prev,
+      .swiper-button-next {
+        opacity: 1;
+      }
+    }
+  }
+
+  // --- Zoom Icon Styles ---
+  &__zoom-icon {
+    position: absolute;
+    top: map-get($spacing, "4");
+    right: map-get($spacing, "4");
+    left: auto;
+    z-index: 2;
+    @include flex-center;
+    width: 40px;
+    height: 40px;
+    // Updated: Use OKLCH for 50% black background
+    background-color: oklch(0% 0 0 / 0.5);
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    font-size: map-get($font-sizes, "2xl");
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    transform: scale(0.8);
+    backdrop-filter: blur(2px);
+
+    @include respond-down-to("lg") {
+      opacity: 1;
+      transform: scale(1);
+      font-size: map-get($font-sizes, "xl");
+    }
+
+    &:hover {
+      // Updated: Perceptually darker (70%) black background
+      background-color: oklch(0% 0 0 / 0.7);
+      transform: scale(1.1);
+    }
+  }
+
+  .swiper-slide:hover &__zoom-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

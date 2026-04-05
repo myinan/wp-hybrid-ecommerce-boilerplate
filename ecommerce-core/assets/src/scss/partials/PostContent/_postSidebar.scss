@@ -1,0 +1,132 @@
+@use "../../base/variables" as *;
+@use "../../base/mixins" as *;
+
+.post-sidebar {
+  position: sticky;
+  // Use a hardcoded value for the header height for now.
+  // We can create a token for this later if needed.
+  top: calc(80px + #{map-get($spacing, "8")});
+  font-family: var(--font-family-primary);
+
+  &__navigation {
+    background-color: var(--color-surface-primary);
+    padding: map-get($spacing, "6");
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "lg");
+    margin-bottom: map-get($spacing, "8");
+  }
+
+  &__title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "xl");
+    font-weight: map-get($font-weights, "semibold");
+    margin: 0 0 map-get($spacing, "4") 0;
+    padding-bottom: map-get($spacing, "3");
+    border-bottom: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+  }
+
+  &__nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__nav-item {
+    &.is-active a {
+      background-color: var(--color-primary);
+      color: var(--color-on-primary);
+      border-color: var(--color-primary);
+      font-weight: map-get($font-weights, "semibold");
+      i {
+        transform: translateX(5px);
+      }
+    }
+  }
+
+  &__nav-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: map-get($spacing, "3") map-get($spacing, "4");
+    margin-bottom: map-get($spacing, "2");
+    border: 1px solid var(--color-border-light);
+    border-radius: map-get($border-radius, "md");
+    text-decoration: none;
+    color: var(--color-text-secondary);
+    transition: all 0.2s ease-in-out;
+
+    i {
+      transition: transform 0.2s ease;
+    }
+
+    &:hover {
+      background-color: var(--color-background-muted);
+      color: var(--color-primary);
+      border-color: var(--color-border);
+    }
+  }
+
+  &__help-box {
+    position: relative;
+    border-radius: map-get($border-radius, "lg");
+    overflow: hidden;
+    color: var(--color-on-primary);
+    padding: map-get($spacing, "8") map-get($spacing, "6");
+    text-align: center;
+    background-color: var(--color-primary);
+  }
+
+  &__help-box-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.2;
+    z-index: 1;
+  }
+
+  &__help-box-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__help-box-icon {
+    max-width: 50px;
+    margin-bottom: map-get($spacing, "4");
+  }
+
+  &__help-box-title {
+    font-family: var(--font-family-secondary);
+    font-size: map-get($font-sizes, "2xl");
+    font-weight: map-get($font-weights, "bold");
+    margin: 0 0 map-get($spacing, "2") 0;
+  }
+
+  &__help-box-text {
+    margin: 0 0 map-get($spacing, "6") 0;
+    opacity: 0.9;
+  }
+
+  &__help-box-button {
+    display: inline-block;
+    padding: map-get($spacing, "3") map-get($spacing, "6");
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    border-radius: map-get($border-radius, "md");
+    font-weight: map-get($font-weights, "semibold");
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-background-light);
+      transform: translateY(-2px);
+    }
+  }
+}

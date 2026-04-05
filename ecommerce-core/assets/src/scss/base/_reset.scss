@@ -1,0 +1,106 @@
+@use "./variables" as *;
+
+// Updated import to include Afacad
+@import url("https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Inter:wght@300;400;500;700&family=Open+Sans:wght@700&display=swap");
+/*
+  1. Use a more intuitive box-sizing model on all elements.
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+  2. Remove default margin on the body and set sensible defaults.
+*/
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  line-height: map-get($line-heights, "normal");
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+}
+
+/*
+  3. Improve text wrapping and rendering.
+*/
+html {
+  overflow-wrap: break-word;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  cursor: default;
+}
+
+/*
+  4. Make images and other media responsive by default.
+*/
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  5. Remove default margin and padding from common block elements.
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+/* Apply secondary font to all headings by default */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-secondary);
+}
+
+/*
+  6. Remove default list styles from ordered and unordered lists.
+*/
+ul,
+ol {
+  list-style: none;
+}
+
+/*
+  7. Force form elements to inherit font styles for consistency.
+*/
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  border: 1px solid var(--color-input-border);
+  /*   border-radius: map-get($border-radius, "md"); */
+}
+
+/*
+  8. Remove default text decoration from links.
+*/
+a {
+  text-decoration: none;
+  color: inherit;
+}

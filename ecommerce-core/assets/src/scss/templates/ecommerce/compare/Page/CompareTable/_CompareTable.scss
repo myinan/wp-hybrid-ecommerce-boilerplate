@@ -1,0 +1,63 @@
+@use "../../../../../base/variables" as *;
+@use "../../../../../base/mixins" as *;
+@use "../../../../../common/components";
+
+// Import Consolidated Cells Styles
+@use "./CompareCells";
+
+// --- Scroll Container ---
+.compare-scroll-wrapper {
+  // 1. Dynamic Width Logic
+  width: fit-content; // Shrink to fit items when there are few
+  max-width: 100%; // STOP growing at parent width (Crucial for Mobile scrolling)
+  margin: 0 auto; // Center the table when it's smaller than the screen
+
+  // 2. Scroll Logic
+  overflow-x: auto;
+  @include components.custom-scrollbar;
+
+  // 3. Visuals
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border-light);
+  border-radius: map-get($border-radius, "lg");
+  box-shadow: map-get($shadows, "sm");
+
+  // 4. Drag & Scroll UX
+  cursor: grab;
+
+  // Class added by react-indiana-drag-scroll when mouse is down and moving
+  &.is-dragging {
+    cursor: grabbing;
+
+    // Optional: Prevent text selection while dragging
+    user-select: none;
+
+    // Ensure links inside don't trigger while dragging
+    a {
+      pointer-events: none;
+    }
+  }
+}
+
+// --- Main Layout Table ---
+.compare-table {
+  display: flex;
+  flex-direction: column;
+  min-width: 100%;
+  width: max-content;
+}
+
+// --- Row ---
+.compare-row {
+  display: flex;
+  align-items: stretch; // Height sync
+  border-bottom: 1px solid var(--color-border-light);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--header {
+    background-color: var(--color-surface-primary);
+  }
+}
